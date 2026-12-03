@@ -1,0 +1,452 @@
+/* Student portal · Direction B "Every Week Is a Story": soft daylight pastels, chunky rounded cards,
+   sun-yellow highlights, stickers and bouncy spring motion. */
+
+.sp--b {
+  --sp-bg: var(--paper);
+  --sp-fg: var(--ink);
+  --sp-muted: var(--muted);
+  --sp-line: rgba(19, 38, 29, 0.1);
+  --sp-card: var(--chalk);
+  --sp-accent: var(--green);
+  --sp-accent-fg: #fff;
+  --sp-link: var(--green-d);
+  --sp-focus: var(--orange);
+  --sp-primary: var(--orange);
+  --sp-primary-fg: var(--ink);
+  --sp-demo: var(--sun);
+  --sp-demo-fg: var(--ink);
+  --sp-display: var(--font-instrument), system-ui, sans-serif;
+  --sp-text: var(--font-figtree), system-ui, sans-serif;
+  --sp-label: var(--font-plex-mono), ui-monospace, monospace;
+  --sp-radius: var(--r-xl);
+  --sp-radius-sm: 16px;
+  --sp-ease: cubic-bezier(0.34, 1.3, 0.64, 1);
+  --sp-input: #fff;
+  --sp-input-line: rgba(19, 38, 29, 0.16);
+  --sp-ok: #0e7a4a;
+  --sp-bad: #c2410c;
+  --sp-warn: #94600b;
+  --sp-now-bg: #fdf1cf;
+  --sp-now-bar: var(--orange);
+  --sp-now-chip: var(--orange);
+  --sp-now-chip-fg: var(--ink);
+  --sp-soon-bg: var(--sun);
+  --sp-soon-fg: var(--ink);
+  --sp-ring-track: var(--mint);
+  --sp-ring-arc: var(--green);
+  --sp-ring-w: 18;
+  --sp-P: #cfe3d6;
+  --sp-P-fg: var(--ink);
+  --sp-A: var(--orange);
+  --sp-L: #f8e3b0;
+  --sp-L-fg: var(--ink);
+  --sp-L-line: #c99a2e;
+  --sp-H: rgba(86, 101, 92, 0.3);
+  --sp-prev: #8fa79a;
+  --sp-now: var(--orange);
+  --sp-bar: rgba(19, 38, 29, 0.14);
+  --sp-hover: rgba(242, 193, 78, 0.18);
+  font-size: 16.5px;
+}
+
+.sp--b .sp-aside__title,
+.sp--b .sp-signin__title {
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+.sp--b em {
+  font-style: normal;
+  background: var(--sun);
+  color: var(--ink);
+  padding: 0 0.18em;
+  border-radius: 0.22em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+/* eyebrow: mono + orange dot, like the homepage */
+.sp--b .sp-kicker {
+  letter-spacing: 0.14em;
+  color: var(--ink);
+}
+.sp--b .sp-kicker::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--orange);
+  box-shadow: 0 0 0 2px currentColor;
+  flex: none;
+}
+
+/* header: floating white pill */
+.sp--b .sp-top {
+  margin-top: 12px;
+  padding: 8px 10px 8px 14px;
+  width: calc(100% - 2 * var(--sp-gutter));
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: var(--soft);
+  border: var(--hair);
+}
+.sp--b .sp-top__name {
+  font-family: var(--font-instrument), sans-serif;
+  font-weight: 700;
+  color: var(--green-d);
+}
+.sp--b .sp-top__name small {
+  font-family: var(--font-plex-mono), monospace;
+  font-weight: 400;
+  color: var(--ink);
+}
+.sp--b .sp-top__back {
+  border: var(--hair);
+}
+.sp--b .sp-top__out {
+  background: var(--orange);
+  color: var(--ink);
+  font-weight: 600;
+}
+.sp--b .sp-top__back,
+.sp--b .sp-top__out {
+  transition: transform 0.35s var(--sp-ease), background-color 0.25s;
+}
+.sp--b .sp-top__back:hover,
+.sp--b .sp-top__out:hover {
+  transform: translateY(-2px);
+}
+.sp--b .sp-main {
+  padding-top: clamp(16px, 2vw, 28px);
+}
+@media (max-width: 459px) {
+  .sp--b .sp-top {
+    border-radius: 26px;
+  }
+}
+/* signed in, the tabs move to a second row below 900px (teacher.css): a two-row pill reads as a card */
+@media (max-width: 899px) {
+  .sp--b .sp-top:has(.tp-nav) {
+    border-radius: 26px;
+  }
+}
+
+/* sign-in */
+.sp--b .sp-aside {
+  background: var(--g-sky);
+  border: var(--hair);
+  min-height: 420px;
+}
+.sp--b .sp-aside__lede {
+  color: var(--ink-2);
+}
+.sp--b .sp-aside__list li::before {
+  background: var(--orange);
+  opacity: 1;
+}
+.sp--b .sp-stickers {
+  position: relative;
+  /* four stickers as a tidy 2 × 2 cluster (not 3 + a lone one): the round badge pairs with the
+     first sticker so both rows have one wide and one narrow sticker */
+  display: grid;
+  grid-template-columns: repeat(2, max-content);
+  gap: 12px;
+  align-items: center;
+  justify-items: start;
+}
+.sp--b .sp-sticker--sun {
+  order: 1;
+}
+.sp--b .sp-sticker--round {
+  order: 2;
+}
+.sp--b .sp-sticker--mint {
+  order: 3;
+}
+.sp--b .sp-sticker--peach {
+  order: 4;
+}
+.sp--b .sp-sticker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 18px;
+  border: 1.5px solid rgba(19, 38, 29, 0.12);
+  box-shadow: var(--soft);
+  font-size: 14px;
+  background: #fff;
+  animation: sp-b-pop 0.8s var(--sp-ease) both, sp-b-bob 5s ease-in-out 1s infinite alternate;
+}
+.sp--b .sp-sticker b {
+  font-family: var(--font-instrument), sans-serif;
+  font-size: 18px;
+}
+.sp--b .sp-sticker--sun {
+  background: var(--sun);
+  transform: rotate(-4deg);
+  animation-delay: 0.3s, 1s;
+}
+.sp--b .sp-sticker--mint {
+  background: #fff;
+  transform: rotate(3deg);
+  animation-delay: 0.42s, 1.6s;
+}
+.sp--b .sp-sticker--peach {
+  background: var(--peach);
+  transform: rotate(-2deg);
+  animation-delay: 0.54s, 2.2s;
+}
+.sp--b .sp-sticker--round {
+  width: 64px;
+  height: 64px;
+  padding: 0;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--green);
+  color: #fff;
+  font-family: var(--font-instrument), sans-serif;
+  font-weight: 700;
+  font-size: 20px;
+  border: 3px solid #fff;
+  outline: 1.5px dashed rgba(255, 255, 255, 0.7);
+  outline-offset: -8px;
+  animation: sp-b-pop 0.8s var(--sp-ease) 0.48s both, sp-b-spin 18s linear 1.2s infinite;
+}
+@keyframes sp-b-pop {
+  from {
+    opacity: 0;
+    scale: 0.6;
+  }
+}
+@keyframes sp-b-bob {
+  to {
+    translate: 0 -6px;
+  }
+}
+@keyframes sp-b-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+.sp--b .sp-signin {
+  border: var(--hair);
+  box-shadow: var(--soft-lg);
+}
+.sp--b .sp-btn {
+  min-height: 56px;
+  border: 1.5px solid rgba(16, 36, 26, 0.16);
+  box-shadow: var(--soft);
+  font-weight: 600;
+  transition: transform 0.35s var(--sp-ease), box-shadow 0.35s var(--sp-ease), background-color 0.25s;
+}
+.sp--b .sp-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: var(--soft-lg);
+}
+.sp--b .sp-btn:hover:not(:disabled) .sp-btn__in {
+  animation: b-squash 0.5s var(--ease-out);
+}
+.sp--b .sp-btn:active:not(:disabled) {
+  transform: translateY(1px) scale(0.98);
+}
+.sp--b .sp-btn--demo {
+  position: relative;
+}
+.sp--b .sp-btn--demo::after {
+  content: "1 tap";
+  position: absolute;
+  right: 14px;
+  top: -12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--green);
+  color: #fff;
+  font-family: var(--font-plex-mono), monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transform: rotate(6deg);
+  box-shadow: var(--soft);
+}
+.sp--b .sp-input {
+  border-radius: 16px;
+}
+.sp--b .sp-check__box {
+  border-radius: 8px;
+}
+
+/* dashboard */
+
+@keyframes sp-b-card {
+  from {
+    opacity: 0;
+    transform: translateY(26px) scale(0.96);
+  }
+}
+
+@keyframes sp-b-tick {
+  40% {
+    transform: scale(1.25) rotate(-8deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sp--b .sp-sticker,
+  .sp--b .sp-sticker--round {
+    animation: none;
+  }
+}
+
+/* ═════════ Dashboard bento · B: daylight pastels, chunky tiles, sun and sticker colour ═════════ */
+.sx--b {
+  --sx-fg: var(--ink);
+  --sx-muted: #56655c;
+  --sx-line: rgba(19, 38, 29, 0.1);
+  --sx-r: 30px;
+  --sx-display-w: 600;
+  --sx-tile: rgba(255, 255, 255, 0.86);
+  --sx-tile-solid: #fff;
+  --sx-tile-line: rgba(19, 38, 29, 0.07);
+  --sx-tile-shadow: 0 2px 4px rgba(19, 38, 29, 0.04), 0 30px 60px -34px rgba(19, 38, 29, 0.4);
+  --sx-blur: 10px;
+  --sx-accent: var(--green);
+  --sx-accent-2: var(--green-d);
+  --sx-on-accent: #fff;
+  --sx-link: var(--green-d);
+  --sx-orange: var(--orange);
+  --sx-orange-ink: #b8380f;
+  --sx-live: #12a05c;
+  --sx-ok: #0e7a4a;
+  --sx-bad: #c2410c;
+  --sx-glow: rgba(242, 193, 78, 0.28);
+  --sx-glow-line: rgba(239, 97, 54, 0.7);
+  --sx-mist-1: rgba(242, 193, 78, 0.42);
+  --sx-mist-2: rgba(140, 200, 230, 0.45);
+  --sx-mist-3: rgba(18, 160, 92, 0.22);
+  --sx-sweep: rgba(255, 255, 255, 0.6);
+  --sx-grain: 0.05;
+  --sx-chip: #f3ead6;
+  --sx-task: #f7f7f2;
+  --sx-task-hover: #fdf6e4;
+  --sx-due-bg: var(--sun);
+  --sx-due-fg: var(--ink);
+  --sx-due-line: #c99a2e;
+  --sx-paid: var(--green);
+  --sx-on-paid: #fff;
+  --sx-meter-track: rgba(19, 38, 29, 0.09);
+  --sx-orb-bg: var(--mint);
+  --sx-radar-fill: rgba(242, 193, 78, 0.35);
+  --sx-confetti-1: var(--orange);
+  --sx-confetti-2: var(--sun);
+  --sx-confetti-3: #12a05c;
+  --sx-kbd-bg: rgba(19, 38, 29, 0.06);
+  --sx-kbd-line: rgba(19, 38, 29, 0.16);
+  --sx-on-seg: var(--ink);
+  --sx-on-c: var(--ink);
+  --sx-P: #12a05c;
+  --sx-A: var(--orange);
+  --sx-L: var(--sun);
+  --sx-H: rgba(19, 38, 29, 0.07);
+  --sx-cell-r: 4px;
+  --s-eng: #ff7a4d;
+  --s-hin: #f2b630;
+  --s-math: #22b36b;
+  --s-sci: #5b9cf6;
+  --s-sst: #b47ae6;
+  --s-it: #2cc7b5;
+  --s-other: #c5cfc9;
+  /* hero: sun */
+  --sx-hello: radial-gradient(80% 120% at 100% 0%, #fff6d8 0%, transparent 60%), linear-gradient(160deg, #f7cd5d 0%, #f2c14e 60%, #eab63c 100%);
+  --sx-hello-fg: var(--ink);
+  --sx-hello-em: var(--green-d);
+  --sx-stat: rgba(255, 255, 255, 0.62);
+  --sx-stat-line: rgba(19, 38, 29, 0.06);
+  --sx-h-track: rgba(19, 38, 29, 0.12);
+  --sx-h-meter: var(--green-d);
+  --sx-h-avatar: var(--ink);
+  --sx-h-avatar-fg: var(--sun);
+  --sx-h-kbd: rgba(19, 38, 29, 0.08);
+  --sx-k-bg: rgba(255, 255, 255, 0.7);
+  --sx-k-line: rgba(19, 38, 29, 0.12);
+  --sx-k-hover: #fff;
+}
+.sx--b .sx-tile__t,
+.sx--b .sx-dial__subj,
+.sx--b .sx-stat__v,
+.sx--b .sx-exam__count,
+.sx--b .sx-news__title,
+.sx--b .sx-hw__big,
+.sx--b .sx-fees__big {
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+.sx--b .sx-tile__k {
+  font-family: var(--sx-text);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+/* sticker tiles */
+.sx--b .sx-tile--exams {
+  --sx-tile: linear-gradient(170deg, #eef6fb 0%, #dcebf5 100%);
+  --sx-count: #1d5f8f;
+}
+.sx--b .sx-tile--focus {
+  --sx-tile: radial-gradient(80% 90% at 0% 0%, #1f7a55 0%, transparent 60%), linear-gradient(165deg, #0e5c3e 0%, #0b4a32 100%);
+  --sx-tile-solid: #0b4a32;
+  --sx-fg: #fff;
+  --sx-muted: rgba(255, 255, 255, 0.74);
+  --sx-tile-line: rgba(255, 255, 255, 0.2);
+  --sx-meter-track: rgba(255, 255, 255, 0.18);
+  --sx-accent: var(--sun);
+  --sx-accent-2: #ffd56b;
+  --sx-on-accent: var(--ink);
+  --sx-glow: rgba(242, 193, 78, 0.22);
+  color: #fff;
+}
+.sx--b .sx-tile--fees {
+  --sx-tile: linear-gradient(170deg, #fbf3e4 0%, #f3e9d8 100%);
+}
+.sx--b .sx-tile,
+.sx--b .sx-hello {
+  transition: transform 0.6s var(--sx-spring);
+}
+@media (hover: hover) {
+  .sx--b .sx-tile.ux-is-near {
+    transform: rotate(-0.4deg) translateY(-3px);
+  }
+}
+.sx--b .sx-hello::after {
+  content: "GHS";
+  position: absolute;
+  right: clamp(16px, 3vw, 40px);
+  top: clamp(16px, 3vw, 36px);
+  display: grid;
+  place-items: center;
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  background: var(--orange);
+  color: var(--ink);
+  font-family: var(--sx-display);
+  font-weight: 700;
+  font-size: 24px;
+  transform: rotate(12deg);
+  box-shadow: 0 10px 24px -10px rgba(19, 38, 29, 0.5);
+}
+@media (max-width: 559px) {
+  .sx--b .sx-hello::after {
+    width: 54px;
+    height: 54px;
+    font-size: 18px;
+  }
+}
+.sx--b .sx-hello__id {
+  padding-right: 84px;
+}
+@media (max-width: 559px) {
+  .sx--b .sx-hello__id {
+    padding-right: 56px;
+  }
+  .sx--b .sx-hello__kicker {
+    letter-spacing: 0.1em;
+  }
+}

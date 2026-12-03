@@ -1,0 +1,71 @@
+{
+  "base": "http://127.0.0.1:3100",
+  "themes": [
+    {
+      "name": "light",
+      "colorScheme": "light"
+    }
+  ],
+  "widths": [
+    2560,
+    1920,
+    1536,
+    1440,
+    1280,
+    1097,
+    1024,
+    960,
+    820,
+    768,
+    430,
+    390,
+    360,
+    320
+  ],
+  "heights": {
+    "2560": 1440,
+    "1920": 1080,
+    "1024": 768,
+    "820": 1180,
+    "768": 1024,
+    "430": 932,
+    "390": 844,
+    "360": 780,
+    "320": 640
+  },
+  "reducedMotion": true,
+  "scrollThrough": true,
+  "fullPage": false,
+  "wait": 2500,
+  "minTarget": 24,
+  "routes": [
+    {
+      "name": "overview",
+      "path": "/"
+    },
+    {
+      "name": "a",
+      "path": "/a"
+    },
+    {
+      "name": "b",
+      "path": "/b"
+    },
+    {
+      "name": "c",
+      "path": "/c"
+    }
+  ],
+  "out": "/private/tmp/claude-501/-Users-mac-Projects-Testing-UNIVERSAL-ACADEMY/936ca8d5-630f-421b-a5dc-c59f71f596cd/scratchpad/responsive-scan",
+  "allow": [
+    "sr-only",
+    "This week",
+    "The Universal Gazette",
+    "years\" (",
+    "\"15\"",
+    "\u2192\" \u00d7 \"Universal Academy",
+    "section.a-wall.is-pinned",
+    "c-btn",
+    "c-header__apply"
+  ]
+}

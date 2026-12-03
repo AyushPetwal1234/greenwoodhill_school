@@ -1,0 +1,366 @@
+/* Student portal · Direction C "The Greenwood Standard": night green, gold hairlines, ivory paper,
+   Cormorant display, Golos wide-tracked labels, Hindi section marks. Formal, report-card feel. */
+
+.sp--c {
+  --sp-bg: var(--c-night);
+  --sp-fg: var(--c-ivory);
+  --sp-muted: rgba(244, 243, 236, 0.7);
+  --sp-line: rgba(226, 194, 127, 0.22);
+  --sp-card: var(--c-green);
+  --sp-accent: var(--c-leaf);
+  --sp-accent-fg: var(--c-ink);
+  --sp-link: var(--c-leaf);
+  --sp-focus: var(--c-orange);
+  --sp-primary: var(--c-orange);
+  --sp-primary-fg: #fff;
+  --sp-demo: transparent;
+  --sp-demo-fg: var(--c-gold-ink);
+  --sp-display: var(--f-display);
+  --sp-text: var(--f-text);
+  --sp-label: var(--f-label);
+  --sp-radius: 4px;
+  --sp-radius-sm: 3px;
+  --sp-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --sp-input-line: rgba(226, 194, 127, 0.4);
+  --sp-ok: #8fd3a8;
+  --sp-bad: #ff8a65;
+  --sp-warn: var(--c-leaf);
+  --sp-now-bg: rgba(226, 194, 127, 0.1);
+  --sp-now-bar: var(--c-leaf);
+  --sp-now-chip: var(--c-leaf);
+  --sp-now-chip-fg: var(--c-ink);
+  --sp-soon-bg: rgba(226, 194, 127, 0.16);
+  --sp-soon-fg: var(--c-leaf);
+  --sp-ring-track: rgba(226, 194, 127, 0.14);
+  --sp-ring-arc: var(--c-leaf);
+  --sp-ring-w: 3;
+  --sp-P: rgba(226, 194, 127, 0.5);
+  --sp-P-fg: var(--c-ink);
+  --sp-A: var(--c-orange);
+  --sp-L: transparent;
+  --sp-L-fg: var(--c-leaf);
+  --sp-L-line: var(--c-leaf);
+  --sp-H: rgba(244, 243, 236, 0.16);
+  --sp-prev: rgba(244, 243, 236, 0.55);
+  --sp-now: var(--c-leaf);
+  --sp-bar: rgba(226, 194, 127, 0.3);
+  --sp-hover: rgba(226, 194, 127, 0.06);
+  background:
+    radial-gradient(80% 50% at 50% 0%, rgba(14, 58, 44, 0.9), transparent 70%),
+    linear-gradient(180deg, var(--c-night) 0%, var(--c-deep) 100%);
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+.sp--c .sp-aside__title,
+.sp--c .sp-signin__title {
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.sp--c em {
+  font-style: italic;
+  color: var(--c-leaf);
+}
+.sp--c .sp-kicker {
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  color: var(--c-leaf);
+}
+.sp--c .sp-kicker__hi::after {
+  content: "";
+  display: inline-block;
+  width: 28px;
+  height: 1px;
+  margin-left: 12px;
+  vertical-align: middle;
+  background: currentColor;
+  opacity: 0.6;
+}
+
+/* header: hairline, Cormorant caps */
+.sp--c .sp-top {
+  border-bottom: 1px solid var(--hair-gold);
+  padding-block: 16px;
+}
+.sp--c .sp-top__name {
+  font-family: var(--f-display);
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.sp--c .sp-top__name small {
+  font-family: var(--f-label);
+  font-size: 10px;
+  letter-spacing: 0.26em;
+  color: var(--c-leaf);
+  opacity: 1;
+}
+.sp--c .sp-top__back,
+.sp--c .sp-top__out {
+  font-family: var(--f-label);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.sp--c .sp-top__back {
+  border: 1px solid rgba(244, 243, 236, 0.28);
+}
+.sp--c .sp-top__back:hover {
+  border-color: var(--c-leaf);
+  color: var(--c-leaf);
+}
+.sp--c .sp-top__out {
+  border: 1px solid var(--c-gold);
+  color: var(--c-leaf);
+}
+.sp--c .sp-top__out:hover {
+  background: var(--c-leaf);
+  color: var(--c-ink);
+}
+
+/* buttons: c-btn */
+.sp--c .sp-btn {
+  min-height: 54px;
+  font-family: var(--f-label);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.sp--c .sp-btn--primary {
+  box-shadow: 0 14px 40px -14px rgba(239, 97, 54, 0.7);
+}
+.sp--c .sp-btn--primary:hover:not(:disabled) {
+  background: #f2724a;
+}
+.sp--c .sp-btn--demo {
+  border: 1px solid var(--c-gold-ink);
+}
+.sp--c .sp-btn--demo:hover:not(:disabled) {
+  background: var(--c-green);
+  border-color: var(--c-green);
+  color: var(--c-ivory);
+}
+
+/* sign-in: dark panel with crest seal, ivory certificate card */
+.sp--c .sp-aside {
+  background:
+    radial-gradient(60% 50% at 80% 20%, rgba(201, 154, 75, 0.12), transparent 70%),
+    var(--c-green);
+  border: 1px solid var(--hair-gold);
+}
+.sp--c .sp-aside::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px solid var(--hair-gold);
+  pointer-events: none;
+  z-index: -1;
+}
+.sp--c .sp-aside__seal {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: clamp(110px, 12vw, 150px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid var(--c-gold);
+  box-shadow: 0 0 0 8px var(--c-green), 0 0 0 9px var(--hair-gold);
+}
+.sp--c .sp-aside__seal img {
+  width: 56%;
+  height: auto;
+}
+.sp--c .sp-aside__title {
+  font-size: clamp(40px, 5.4vw, 92px);
+}
+.sp--c .sp-aside__lede {
+  color: var(--sp-muted);
+}
+.sp--c .sp-aside__list li::before {
+  width: 10px;
+  height: 1px;
+  border-radius: 0;
+  background: var(--c-leaf);
+  opacity: 1;
+  transform: translateY(-4px);
+}
+.sp--c .sp-aside__foot {
+  font-family: var(--f-label);
+  font-size: 10.5px;
+  letter-spacing: 0.24em;
+  color: var(--c-leaf);
+}
+
+.sp--c .sp-signin {
+  --sp-card: var(--c-paper);
+  --sp-card-fg: var(--c-ink);
+  --sp-muted: rgba(15, 26, 21, 0.7);
+  --sp-line: rgba(15, 26, 21, 0.14);
+  --sp-accent: var(--c-gold-ink);
+  --sp-accent-fg: #fff;
+  --sp-link: var(--c-gold-ink);
+  --sp-input-line: rgba(15, 26, 21, 0.28);
+  --sp-input: #fff;
+  --sp-ok: #1f7a4a;
+  --sp-bad: #b4380f;
+  --sp-prev: rgba(15, 26, 21, 0.45);
+  --sp-now: var(--c-gold-ink);
+  --sp-bar: rgba(127, 92, 33, 0.3);
+  --sp-hover: rgba(127, 92, 33, 0.07);
+  position: relative;
+  outline: 1px solid rgba(127, 92, 33, 0.35);
+  outline-offset: -10px;
+}
+.sp--c .sp-signin .sp-kicker {
+  color: var(--c-gold-ink);
+}
+.sp--c .sp-signin__title {
+  font-size: clamp(34px, 3.4vw, 54px);
+}
+
+/* dashboard */
+
+@keyframes sp-c-rule {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+.sp--c .sp-check__box {
+  border-radius: 2px;
+}
+
+/* report card */
+
+/* ═════════ Dashboard bento · C: night-green glass, gold hairlines, an ivory report card ═════════ */
+.sx--c {
+  --sx-fg: var(--c-ivory);
+  --sx-muted: rgba(244, 243, 236, 0.68);
+  --sx-line: rgba(226, 194, 127, 0.18);
+  --sx-r: 6px;
+  --sx-display-w: 500;
+  --sx-hindi: var(--f-hindi);
+  --sx-tile: linear-gradient(180deg, rgba(14, 58, 44, 0.72), rgba(10, 46, 34, 0.62));
+  --sx-tile-solid: #0a2e22;
+  --sx-tile-line: rgba(226, 194, 127, 0.24);
+  --sx-tile-shadow: 0 30px 60px -40px rgba(0, 0, 0, 0.8);
+  --sx-accent: var(--c-leaf);
+  --sx-accent-2: var(--c-gold);
+  --sx-on-accent: var(--c-ink);
+  --sx-link: var(--c-leaf);
+  --sx-orange: #ff8a65;
+  --sx-orange-ink: #ff9c7c;
+  --sx-live: #8fd3a8;
+  --sx-ok: #8fd3a8;
+  --sx-bad: #ff8a65;
+  --sx-glow: rgba(226, 194, 127, 0.1);
+  --sx-glow-line: rgba(226, 194, 127, 0.75);
+  --sx-mist-1: rgba(1, 131, 73, 0.32);
+  --sx-mist-2: rgba(226, 194, 127, 0.12);
+  --sx-mist-3: rgba(14, 90, 64, 0.4);
+  --sx-sweep: rgba(226, 194, 127, 0.07);
+  --sx-grain: 0.1;
+  --sx-chip: rgba(226, 194, 127, 0.12);
+  --sx-task: rgba(6, 20, 15, 0.35);
+  --sx-task-hover: rgba(226, 194, 127, 0.08);
+  --sx-due-bg: rgba(255, 138, 101, 0.18);
+  --sx-due-fg: #ffb39b;
+  --sx-due-line: rgba(255, 138, 101, 0.7);
+  --sx-paid: rgba(226, 194, 127, 0.85);
+  --sx-on-paid: var(--c-ink);
+  --sx-meter-track: rgba(226, 194, 127, 0.16);
+  --sx-orb-bg: rgba(6, 20, 15, 0.5);
+  --sx-radar-fill: rgba(226, 194, 127, 0.18);
+  --sx-confetti-1: var(--c-leaf);
+  --sx-confetti-2: #ff8a65;
+  --sx-confetti-3: #8fd3a8;
+  --sx-kbd-bg: rgba(226, 194, 127, 0.12);
+  --sx-kbd-line: rgba(0, 0, 0, 0.4);
+  --sx-on-seg: var(--c-ink);
+  --sx-on-c: var(--c-ink);
+  --sx-count: var(--c-leaf);
+  --sx-bus: var(--c-leaf);
+  --sx-P: rgba(226, 194, 127, 0.78);
+  --sx-A: #ff8a65;
+  --sx-L: #8fd3a8;
+  --sx-H: rgba(244, 243, 236, 0.07);
+  --sx-cell-r: 1px;
+  --s-eng: #ff9a78;
+  --s-hin: #e2c27f;
+  --s-math: #6fd6a2;
+  --s-sci: #8cb8ff;
+  --s-sst: #c7adff;
+  --s-it: #6adbd4;
+  --s-other: rgba(244, 243, 236, 0.3);
+  --sx-hello: radial-gradient(60% 80% at 100% 0%, rgba(201, 154, 75, 0.2), transparent 70%), linear-gradient(170deg, #0e3a2c 0%, #0a2e22 100%);
+  --sx-hello-fg: var(--c-ivory);
+  --sx-hello-em: var(--c-leaf);
+  --sx-stat: rgba(6, 20, 15, 0.35);
+  --sx-stat-line: rgba(226, 194, 127, 0.2);
+  --sx-h-meter: var(--c-leaf);
+  --sx-h-avatar: transparent;
+  --sx-h-avatar-fg: var(--c-leaf);
+  --sx-k-bg: rgba(226, 194, 127, 0.06);
+  --sx-k-line: rgba(226, 194, 127, 0.36);
+  --sx-k-hover: rgba(226, 194, 127, 0.14);
+  --sx-pill: 3px;
+  --sx-on-bg: var(--c-leaf);
+  --sx-on-fg: var(--c-ink);
+}
+.sx--c .sx-avatar {
+  box-shadow: inset 0 0 0 1px var(--c-leaf), 0 0 0 4px rgba(226, 194, 127, 0.12);
+}
+.sx--c .sx-tile__k,
+.sx--c .sx-hello__kicker,
+.sx--c .sx-stat__l {
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  color: var(--c-leaf);
+}
+.sx--c .sx-tile__t {
+  font-size: clamp(24px, 1.9vw, 32px);
+  font-weight: 500;
+}
+.sx--c .sx-hello {
+  box-shadow: inset 0 0 0 1px rgba(226, 194, 127, 0.28), inset 0 0 0 6px rgba(10, 46, 34, 0.9), inset 0 0 0 7px rgba(226, 194, 127, 0.18), var(--sx-tile-shadow);
+}
+.sx--c .sx-hello__title {
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+.sx--c .sx-icon-btn {
+  border-radius: 3px;
+}
+/* the report card: ivory paper inside the night grid */
+.sx--c .sx-tile--results {
+  --sx-tile: var(--c-ivory);
+  --sx-tile-solid: var(--c-ivory);
+  --sx-fg: var(--c-ink);
+  --sx-muted: rgba(15, 26, 21, 0.68);
+  --sx-line: rgba(15, 26, 21, 0.12);
+  --sx-tile-line: rgba(15, 26, 21, 0.14);
+  --sx-accent: var(--c-gold-ink);
+  --sx-radar-fill: rgba(201, 154, 75, 0.22);
+  --sx-task: #fbfaf4;
+  --sx-chip: rgba(127, 92, 33, 0.1);
+  --sx-ok: #1b7a4b;
+  --sx-bad: #b4401b;
+  --sx-glow: rgba(201, 154, 75, 0.14);
+  --s-eng: #c9481f;
+  --s-hin: #9a6a1c;
+  --s-math: #0d7a45;
+  --s-sci: #2c5f9e;
+  --s-sst: #6a4cab;
+  --s-it: #0b7d86;
+  --sx-on-bg: var(--c-ink);
+  --sx-on-fg: var(--c-ivory);
+  color: var(--c-ink);
+}
+.sx--c .sx-tile--results .sx-tile__k,
+.sx--c .sx-tile--results .sx-tile__hi {
+  color: var(--c-gold-ink);
+}
+

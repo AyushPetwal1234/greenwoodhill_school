@@ -1,0 +1,98 @@
+{
+  "d-hero-bg": {
+    "illustrated": {
+      "src": "/media/slots/d-hero-bg.illustrated.webp",
+      "width": 2880,
+      "height": 1560,
+      "alt": "",
+      "generated": true
+    },
+    "realistic": {
+      "src": "/media/slots/d-hero-bg.realistic.webp",
+      "width": 2880,
+      "height": 1560,
+      "alt": "",
+      "generated": true
+    }
+  },
+  "d-sports-band-bg": {
+    "illustrated": {
+      "src": "/media/slots/d-sports-band-bg.illustrated.webp",
+      "width": 2880,
+      "height": 1520,
+      "alt": "",
+      "generated": true
+    },
+    "realistic": {
+      "src": "/media/slots/d-sports-band-bg.realistic.webp",
+      "width": 2880,
+      "height": 1520,
+      "alt": "",
+      "generated": true
+    }
+  },
+  "r2-writer-art": {
+    "illustrated": {
+      "src": "/media/slots/r2-writer-art.illustrated.webp",
+      "width": 2200,
+      "height": 460,
+      "alt": "",
+      "generated": true
+    },
+    "realistic": {
+      "src": "/media/slots/r2-writer-art.realistic.webp",
+      "width": 2200,
+      "height": 460,
+      "alt": "",
+      "generated": true
+    }
+  },
+  "r2-age-empty": {
+    "illustrated": {
+      "src": "/media/slots/r2-age-empty.illustrated.png",
+      "width": 168,
+      "height": 168,
+      "alt": "",
+      "generated": true
+    },
+    "realistic": {
+      "src": "/media/slots/r2-age-empty.realistic.png",
+      "width": 168,
+      "height": 168,
+      "alt": "",
+      "generated": true
+    }
+  },
+  "r2-sport-nophoto": {
+    "illustrated": {
+      "src": "/media/slots/r2-sport-nophoto.illustrated.webp",
+      "width": 1228,
+      "height": 982,
+      "alt": "",
+      "generated": true
+    },
+    "realistic": {
+      "src": "/media/slots/r2-sport-nophoto.realistic.webp",
+      "width": 1228,
+      "height": 982,
+      "alt": "",
+      "generated": true
+    }
+  },
+  "r2-sport-card-plain": {
+    "illustrated": {
+      "src": "/media/slots/r2-sport-card-plain.illustrated.webp",
+      "width": 480,
+      "height": 600,
+      "alt": "",
+      "generated": true
+    },
+    "realistic": {
+      "src": "/media/slots/r2-sport-card-plain.realistic.webp",
+      "width": 480,
+      "height": 600,
+      "alt": "",
+      "generated": true
+    }
+  }
+}

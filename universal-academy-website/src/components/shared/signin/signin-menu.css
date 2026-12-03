@@ -1,0 +1,86 @@
+/* Shared "Sign in as" popover for the three homepage navs (prefixed so direction resets can't override it). */
+.uasm {
+  position: relative;
+  display: inline-flex;
+}
+.uasm .uasm__pop {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 80;
+  width: min(300px, calc(100vw - 32px));
+  padding: 10px;
+  border-radius: 18px;
+  background: #fff;
+  color: #15201a;
+  box-shadow:
+    0 24px 60px -20px rgba(10, 30, 20, 0.45),
+    0 0 0 1px rgba(10, 30, 20, 0.08);
+  font-family: inherit;
+  text-align: left;
+  animation: uasm-in 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.uasm .uasm__pop[hidden] {
+  display: none;
+}
+@keyframes uasm-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+  }
+}
+.uasm .uasm__h {
+  margin: 4px 10px 6px;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #55625a;
+}
+.uasm .uasm__pop ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.uasm .uasm__pop a {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  color: inherit;
+  text-decoration: none;
+  transition: background-color 0.2s;
+}
+.uasm .uasm__pop a:hover,
+.uasm .uasm__pop a:focus-visible {
+  background: rgba(1, 131, 73, 0.09);
+  outline: none;
+}
+.uasm .uasm__pop strong {
+  font-size: 15px;
+  font-weight: 600;
+}
+.uasm .uasm__pop span {
+  font-size: 12.5px;
+  color: #55625a;
+}
+.uasm[data-dir="c"] .uasm__pop {
+  background: #0e3a2c;
+  color: #f4ecd8;
+  box-shadow:
+    0 24px 60px -20px rgba(0, 0, 0, 0.6),
+    0 0 0 1px rgba(201, 154, 75, 0.35);
+}
+.uasm[data-dir="c"] .uasm__h,
+.uasm[data-dir="c"] .uasm__pop span {
+  color: rgba(244, 236, 216, 0.7);
+}
+.uasm[data-dir="c"] .uasm__pop a:hover,
+.uasm[data-dir="c"] .uasm__pop a:focus-visible {
+  background: rgba(201, 154, 75, 0.16);
+}
+@media (prefers-reduced-motion: reduce) {
+  .uasm .uasm__pop {
+    animation: none;
+  }
+}

@@ -1,0 +1,627 @@
+/* Shared form modal. Each direction themes it through the tokens below. */
+.uaf {
+  --f-bg: #f8faf7;
+  --f-fg: #15201a;
+  --f-muted: #5b675f;
+  --f-line: rgba(21, 32, 26, 0.14);
+  --f-field: #ffffff;
+  --f-side-bg: #173f30;
+  --f-side-fg: #f3f6f3;
+  --f-side-muted: rgba(243, 246, 243, 0.68);
+  --f-accent: #ef6136;
+  --f-accent-fg: #ffffff;
+  --f-chip-on: #173f30;
+  --f-chip-on-fg: #ffffff;
+  --f-focus: #ef6136;
+  --f-radius: 22px;
+  --f-r-sm: 12px;
+  --f-display: var(--font-petrona), Georgia, serif;
+  --f-display-w: 300;
+  --f-body: var(--font-hanken), system-ui, sans-serif;
+  --f-ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  font-family: var(--f-body);
+  color: var(--f-fg);
+}
+.uaf[data-theme="b"] {
+  --f-bg: #fbfcf8;
+  --f-fg: #10241a;
+  --f-muted: #56655c;
+  --f-line: rgba(16, 36, 26, 0.12);
+  --f-side-bg: radial-gradient(120% 90% at 0% 0%, #2a9a63 0%, #0f6b43 45%, #0b3d28 100%);
+  --f-side-fg: #ffffff;
+  --f-side-muted: rgba(255, 255, 255, 0.72);
+  --f-accent: #ef6136;
+  --f-chip-on: #10241a;
+  --f-radius: 28px;
+  --f-r-sm: 14px;
+  --f-display: var(--font-bricolage), system-ui, sans-serif;
+  --f-display-w: 700;
+  --f-body: var(--font-figtree), system-ui, sans-serif;
+}
+.uaf[data-theme="c"] {
+  --f-bg: #f4f3ec;
+  --f-fg: #0f1a15;
+  --f-muted: #5d6660;
+  --f-line: rgba(15, 26, 21, 0.14);
+  --f-field: #fbfaf5;
+  --f-side-bg: linear-gradient(160deg, #0e3a2c 0%, #0a2e22 70%, #071f17 100%);
+  --f-side-fg: #f1efe6;
+  --f-side-muted: rgba(241, 239, 230, 0.66);
+  --f-accent: #c99a4b;
+  --f-accent-fg: #0a2e22;
+  --f-chip-on: #0e3a2c;
+  --f-focus: #c99a4b;
+  --f-radius: 6px;
+  --f-r-sm: 3px;
+  --f-display: var(--font-cormorant), Georgia, serif;
+  --f-display-w: 500;
+  --f-body: var(--font-source-sans), system-ui, sans-serif;
+}
+
+.uaf .uaf__scrim {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  background: rgba(8, 16, 12, 0.55);
+  backdrop-filter: blur(10px) saturate(1.1);
+  -webkit-backdrop-filter: blur(10px) saturate(1.1);
+  cursor: pointer;
+}
+.uaf__panel {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+  width: min(1040px, 100%);
+  max-height: min(760px, 100%);
+  overflow: hidden;
+  border-radius: var(--f-radius);
+  background: var(--f-bg);
+  box-shadow: 0 40px 120px rgba(0, 0, 0, 0.35);
+}
+
+/* side */
+.uaf__side {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 40px 34px;
+  background: var(--f-side-bg);
+  color: var(--f-side-fg);
+  overflow: hidden;
+}
+.uaf__side::after {
+  content: "";
+  position: absolute;
+  inset: auto -30% -40% -30%;
+  height: 70%;
+  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.14), transparent);
+  pointer-events: none;
+}
+.uaf[data-theme="c"] .uaf__side::after {
+  background: radial-gradient(closest-side, rgba(201, 154, 75, 0.22), transparent);
+}
+.uaf__eyebrow {
+  margin: 0;
+  font-family: var(--font-plex-mono), monospace;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--f-side-muted);
+}
+.uaf__title {
+  margin: 0;
+  font-family: var(--f-display);
+  font-weight: var(--f-display-w);
+  font-size: clamp(30px, 3vw, 40px);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+.uaf__intro {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--f-side-muted);
+}
+.uaf__steps {
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+.uaf__steps li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 15px;
+  color: var(--f-side-muted);
+  transition: color 0.4s var(--f-ease);
+}
+.uaf__steps li.is-on {
+  color: var(--f-side-fg);
+}
+.uaf__stepn {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  font-size: 12px;
+  box-shadow: inset 0 0 0 1px currentColor;
+  transition: background 0.4s var(--f-ease), color 0.4s var(--f-ease);
+}
+.uaf__steps li.is-on .uaf__stepn {
+  background: var(--f-side-fg);
+  color: #0e2a1f;
+  box-shadow: none;
+}
+.uaf__steps li.is-done .uaf__stepn {
+  background: var(--f-accent);
+  color: var(--f-accent-fg);
+  box-shadow: none;
+}
+.uaf__safe {
+  margin: auto 0 0;
+  padding-top: 24px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--f-side-muted);
+}
+
+/* main */
+.uaf__main {
+  position: relative;
+  min-width: 0;
+  overflow-y: auto;
+  padding: 44px clamp(22px, 4vw, 48px) 36px;
+  overscroll-behavior: contain;
+}
+.uaf__bar {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: var(--f-line);
+}
+.uaf__bar span {
+  display: block;
+  height: 100%;
+  background: var(--f-accent);
+  transform-origin: left;
+  transform: scaleX(0);
+}
+.uaf .uaf__close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 0;
+  background: transparent;
+  color: var(--f-fg);
+  cursor: pointer;
+  box-shadow: inset 0 0 0 1px var(--f-line);
+  transition: background 0.3s, transform 0.5s var(--f-ease);
+}
+.uaf .uaf__close:hover {
+  background: var(--f-line);
+  transform: rotate(90deg);
+}
+.uaf__count {
+  margin: 0;
+  font-family: var(--font-plex-mono), monospace;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--f-muted);
+}
+.uaf__restored {
+  color: var(--f-accent);
+}
+.uaf__step-t {
+  margin: 8px 0 0;
+  font-family: var(--f-display);
+  font-weight: var(--f-display-w);
+  font-size: clamp(26px, 2.4vw, 34px);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+}
+.uaf__blurb,
+.uaf__sample {
+  margin: 8px 0 0;
+  font-size: 14.5px;
+  color: var(--f-muted);
+}
+.uaf__sample {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(239, 97, 54, 0.1);
+  color: #b44526;
+  font-size: 12.5px;
+}
+.uaf__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 16px;
+  margin-top: 26px;
+}
+.uaf__field {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+.uaf__field.is-half {
+  grid-column: span 1;
+}
+.uaf__label {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--f-fg);
+}
+.uaf__label span {
+  color: var(--f-accent);
+}
+.uaf__input {
+  width: 100%;
+  min-height: 50px;
+  padding: 12px 16px;
+  border: 0;
+  border-radius: var(--f-r-sm);
+  background: var(--f-field);
+  color: var(--f-fg);
+  font: inherit;
+  font-size: 16px; /* 16px stops iOS zoom on focus */
+  box-shadow: inset 0 0 0 1px var(--f-line);
+  transition: box-shadow 0.3s var(--f-ease), background 0.3s;
+  appearance: none;
+}
+select.uaf__input {
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position: calc(100% - 22px) 22px, calc(100% - 16px) 22px;
+  background-size: 6px 6px;
+  background-repeat: no-repeat;
+  padding-right: 40px;
+}
+.uaf__input--area {
+  min-height: 112px;
+  resize: vertical;
+}
+.uaf__input:focus {
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--f-focus);
+}
+.has-err .uaf__input,
+.has-err .uaf__file {
+  box-shadow: inset 0 0 0 2px #c2412a;
+}
+.uaf__ferr,
+.uaf__err {
+  margin: 0;
+  font-size: 13px;
+  color: #b23a24;
+}
+.uaf__err {
+  margin-top: 18px;
+  padding: 12px 14px;
+  border-radius: var(--f-r-sm);
+  background: rgba(194, 65, 42, 0.08);
+}
+.uaf__hint {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--f-muted);
+}
+.uaf__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+/* Single-choice groups (time slot, relation…) are one even segmented row, the same height as the inputs. */
+.uaf__chips.is-seg {
+  display: grid;
+  grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr));
+  gap: 6px;
+}
+/* ".uaf" prefix: each direction resets bare buttons (e.g. .dir-c :where(button)) at equal specificity. */
+.uaf .uaf__chip {
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--f-field);
+  color: var(--f-fg);
+  font: inherit;
+  font-size: 14.5px;
+  line-height: 1.25;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: inset 0 0 0 1px var(--f-line);
+  transition: background 0.3s var(--f-ease), color 0.3s, transform 0.4s var(--f-ease), box-shadow 0.3s;
+}
+.uaf .uaf__chips.is-seg .uaf__chip {
+  min-height: 50px;
+  padding: 8px 6px;
+  border-radius: var(--f-r-sm);
+  font-size: 14px;
+  white-space: nowrap;
+}
+.uaf[data-theme="c"] .uaf__chip {
+  border-radius: 3px;
+}
+.uaf .uaf__chip:hover {
+  transform: translateY(-1px);
+  box-shadow: inset 0 0 0 1px var(--f-fg);
+}
+.uaf .uaf__chip.is-on {
+  background: var(--f-chip-on);
+  color: var(--f-chip-on-fg);
+  box-shadow: none;
+}
+.uaf__has-err .uaf__chips {
+  outline: 2px solid #c2412a;
+}
+.uaf .uaf__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--f-fg);
+  cursor: pointer;
+}
+.uaf__knob {
+  position: relative;
+  width: 52px;
+  height: 30px;
+  border-radius: 999px;
+  background: var(--f-line);
+  transition: background 0.35s var(--f-ease);
+}
+.uaf__knob::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  transition: transform 0.45s var(--f-ease);
+}
+.uaf .uaf__toggle.is-on .uaf__knob {
+  background: var(--f-chip-on);
+}
+.uaf .uaf__toggle.is-on .uaf__knob::after {
+  transform: translateX(22px);
+}
+.uaf__file {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 64px;
+  padding: 14px 18px;
+  border-radius: var(--f-r-sm);
+  background: var(--f-field);
+  box-shadow: inset 0 0 0 1px var(--f-line);
+  background-image: repeating-linear-gradient(90deg, var(--f-line) 0 8px, transparent 8px 14px);
+  background-size: 100% 1px;
+  background-repeat: no-repeat;
+  background-position: bottom;
+  cursor: pointer;
+  font-size: 14.5px;
+  color: var(--f-muted);
+}
+.uaf__file.is-on {
+  color: var(--f-fg);
+  font-weight: 600;
+}
+.uaf__file input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.uaf__file:focus-within {
+  box-shadow: inset 0 0 0 2px var(--f-focus);
+}
+.uaf__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 30px;
+}
+.uaf .uaf__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 52px;
+  padding: 0 26px;
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 15.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.5s var(--f-ease), background 0.3s, opacity 0.3s;
+}
+.uaf[data-theme="c"] .uaf__btn {
+  border-radius: 2px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 13px;
+}
+.uaf .uaf__btn--primary {
+  background: var(--f-accent);
+  color: var(--f-accent-fg);
+}
+.uaf .uaf__btn--primary:hover {
+  transform: translateY(-2px);
+}
+.uaf .uaf__btn--primary:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+.uaf .uaf__btn--ghost {
+  background: transparent;
+  color: var(--f-fg);
+  box-shadow: inset 0 0 0 1px var(--f-line);
+}
+.uaf__link {
+  font-size: 14px;
+  color: var(--f-muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* success */
+.uaf__done {
+  display: grid;
+  gap: 14px;
+  padding-top: 10px;
+}
+.uaf__tick {
+  width: 64px;
+  height: 64px;
+  fill: none;
+  stroke: var(--f-accent);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.uaf[data-theme="c"] .uaf__tick {
+  stroke: #9b7432;
+}
+.uaf__done-t {
+  margin: 6px 0 0;
+  font-family: var(--f-display);
+  font-weight: var(--f-display-w);
+  font-size: clamp(32px, 3vw, 44px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.uaf__done-p {
+  margin: 0;
+  font-size: 16px;
+  color: var(--f-muted);
+}
+.uaf__ref {
+  font-family: var(--font-plex-mono), monospace;
+  font-size: 14px;
+  color: var(--f-fg);
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--f-line);
+}
+.uaf__next-h {
+  margin: 14px 0 0;
+  font-family: var(--font-plex-mono), monospace;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--f-muted);
+}
+.uaf__next {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0;
+  border-top: 1px solid var(--f-line);
+}
+.uaf__next li {
+  display: flex;
+  gap: 16px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--f-line);
+  font-size: 15px;
+}
+.uaf__next li span {
+  font-family: var(--font-plex-mono), monospace;
+  font-size: 12px;
+  color: var(--f-accent);
+  padding-top: 2px;
+}
+.uaf[data-theme="c"] .uaf__next li span {
+  color: #9b7432;
+}
+
+/* phones: full-height sheet, the side panel becomes a compact header */
+@media (max-width: 760px) {
+  .uaf {
+    padding: 0;
+    align-items: end;
+  }
+  .uaf__panel {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    width: 100%;
+    max-height: 100dvh;
+    height: 100dvh;
+    border-radius: 0;
+  }
+  .uaf__side {
+    gap: 8px;
+    padding: max(18px, env(safe-area-inset-top)) 64px 18px 20px;
+  }
+  .uaf__title {
+    font-size: 24px;
+  }
+  .uaf__intro,
+  .uaf__steps,
+  .uaf__safe {
+    display: none;
+  }
+  .uaf__main {
+    padding: 26px 20px max(28px, env(safe-area-inset-bottom));
+  }
+  .uaf .uaf__close {
+    position: fixed;
+    top: max(12px, env(safe-area-inset-top));
+    right: 12px;
+    color: #fff;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+  }
+  .uaf__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .uaf__field.is-half {
+    grid-column: 1 / -1;
+  }
+  .uaf .uaf__chips.is-seg .uaf__chip {
+    white-space: normal;
+    font-size: 13.5px;
+  }
+  .uaf__actions {
+    position: sticky;
+    bottom: 0;
+    margin-inline: -20px;
+    padding: 14px 20px max(14px, env(safe-area-inset-bottom));
+    background: linear-gradient(transparent, var(--f-bg) 30%);
+  }
+  .uaf .uaf__btn--primary {
+    flex: 1;
+    justify-content: center;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .uaf * {
+    transition: none !important;
+  }
+}

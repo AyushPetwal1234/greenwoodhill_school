@@ -1,0 +1,595 @@
+/*
+ * "A day at Greenwood": the landing hero of Final 1. A full-bleed living campus (3D, one clock), the headline on a
+ * soft paper wash at the left, and a time scrubber along the bottom. Phone first: the rules below are the phone
+ * layout (copy, campus, scrubber stacked), widened with min-width. Uses the d.css tokens and the .d-hot / .d-card pieces.
+ */
+.dy-hero {
+  position: relative;
+  isolation: isolate;
+  background: var(--paper);
+}
+.dy-slotart {
+  display: none;
+}
+.dy-copy {
+  position: relative;
+  z-index: 5;
+  padding-block: 10px 8px;
+}
+.dy-copy .d-wrap {
+  pointer-events: none;
+}
+.dy-copy .d-h1 {
+  font-size: clamp(1.9rem, 8.4vw, 3.4rem);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+}
+.dy-copy .d-lead {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.dy-copy .d-ctas {
+  margin-top: 10px;
+  align-items: center;
+}
+.dy-copy .d-btn {
+  pointer-events: auto;
+  flex: 1 1 118px;
+}
+.dy-copy .d-btn--quiet {
+  border: 1.5px solid var(--ink);
+  background: rgba(255, 253, 247, 0.6);
+}
+
+/* the stage */
+.dy-wrap {
+  position: relative;
+  min-width: 0;
+  animation: d-explorer-in 1.3s var(--ease) 0.25s both;
+}
+.d-boot .dy-wrap {
+  animation: none;
+  opacity: 0;
+}
+.d-fast .dy-wrap {
+  animation-duration: 0.45s;
+  animation-delay: 0s;
+}
+.dy-view {
+  position: relative;
+  height: clamp(240px, 40svh, 520px);
+  overflow: hidden;
+  background: #cddbe1;
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.dy-view:active {
+  cursor: grabbing;
+}
+.dy-poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
+  pointer-events: none;
+}
+.dy-still {
+  opacity: 0;
+  transition: opacity 0.7s ease;
+}
+.dy-still.is-on {
+  opacity: 1;
+}
+.dy-gl {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+.is-ready .dy-gl {
+  opacity: 1;
+}
+.dy-canvas {
+  width: 100%;
+  height: 100%;
+}
+.dy-wash {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(251, 246, 234, 0.55), rgba(251, 246, 234, 0) 16%);
+}
+.dy-hint {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  padding: 6px 12px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  background: rgba(255, 253, 247, 0.9);
+  border-radius: 999px;
+  pointer-events: none;
+  transition: opacity 0.8s;
+}
+.dy-hint:empty,
+.dy-hint.is-gone {
+  opacity: 0;
+}
+.dy-hero .dy-ctl2 {
+  right: 10px;
+  top: 10px;
+  bottom: auto;
+}
+.dy-hero .dy-ctl2 button {
+  min-height: 40px;
+}
+@media (max-width: 767px) {
+  .dy-hint__more {
+    display: none;
+  }
+}
+.dy-card {
+  margin-inline: var(--gutter);
+}
+.dy-hero .d-card {
+  border: 1px solid var(--line);
+  box-shadow: 0 18px 50px -20px rgba(18, 40, 30, 0.5);
+}
+
+/* the dock: status line, play, scrubber, Now */
+.dy-bottom {
+  display: grid;
+  gap: 8px;
+  padding: 10px var(--gutter) 6px;
+}
+.dy-rail2 {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 2px;
+}
+.dy-rail2::-webkit-scrollbar {
+  display: none;
+}
+.dy-dock {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.dy-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 16px;
+  min-height: 24px;
+}
+.dy-status__line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 8px;
+  font-size: 0.95rem;
+  line-height: 1.35;
+}
+.dy-time {
+  min-width: 4.6em;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.dy-time::after {
+  content: " ·";
+  color: var(--muted);
+  font-weight: 400;
+}
+.dy-status__txt {
+  color: var(--ink-2);
+  font-weight: 600;
+}
+.dy-status__link {
+  color: var(--orange-d);
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.dy-status__link:hover {
+  text-decoration: underline;
+}
+.dy-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+.dy-note i {
+  width: 6px;
+  height: 6px;
+  background: #e8a317;
+  border-radius: 50%;
+}
+.dy-ctl {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+}
+.dy-play,
+.dy-start,
+.dy-now {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  font-size: 0.86rem;
+  font-weight: 800;
+  border-radius: 999px;
+}
+.dy-play {
+  width: 40px;
+  color: #fff;
+  background: var(--ink);
+  border: 0;
+}
+.dy-play:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.dy-start {
+  padding: 0 16px;
+  color: #fff;
+  background: var(--ink);
+  border: 0;
+  white-space: nowrap;
+}
+.dy-now {
+  padding: 0 14px;
+  background: rgba(255, 253, 247, 0.7);
+  border: 1.5px solid var(--ink);
+}
+.dy-play:hover,
+.dy-start:hover,
+.dy-now:hover {
+  transform: translateY(-1px);
+}
+.dy-trackwrap {
+  position: relative;
+  min-width: 0;
+}
+.dy-track {
+  position: relative;
+  height: 40px;
+  margin-inline: 10px;
+  cursor: pointer;
+  touch-action: pan-y;
+  outline: none;
+  --p: 0;
+}
+.dy-track:focus-visible .dy-thumb {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+.dy-rail {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 6px;
+  background: rgba(18, 40, 30, 0.16);
+  border-radius: 6px;
+  transform: translateY(-50%);
+}
+.dy-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: calc(var(--p) * 100%);
+  background: linear-gradient(90deg, #f2b632, var(--orange));
+  border-radius: 6px;
+}
+.dy-tick {
+  position: absolute;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  background: var(--card);
+  border: 2px solid rgba(18, 40, 30, 0.45);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+.dy-tick.is-on {
+  background: var(--orange);
+  border-color: var(--ink);
+}
+.dy-thumb {
+  position: absolute;
+  left: calc(var(--p) * 100%);
+  top: 50%;
+  width: 24px;
+  height: 24px;
+  background: var(--orange);
+  border: 3px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 2px 10px rgba(18, 40, 30, 0.45);
+  transform: translate(-50%, -50%);
+}
+.dy-marks {
+  display: none;
+  position: relative;
+  height: 20px;
+  margin-inline: 10px;
+}
+.dy-mark {
+  position: absolute;
+  top: 0;
+  padding: 2px 4px;
+  color: var(--muted);
+  font-size: 0.76rem;
+  font-weight: 600;
+  white-space: nowrap;
+  background: none;
+  border: 0;
+  transform: translateX(-50%);
+}
+.dy-mark:hover,
+.dy-mark.is-on {
+  color: var(--ink);
+}
+.dy-mark.is-on {
+  font-weight: 800;
+}
+
+/* phone and tablet: copy, campus, then the dock as three rows (status, rail with icon stops, small controls) */
+@media (max-width: 1023px) {
+  .dy-copy .d-ctas .d-btn {
+    min-height: 44px;
+  }
+  .dy-bottom {
+    padding-top: 8px;
+  }
+  .dy-dock {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: "line line line" "track track track" "play note now";
+    align-items: center;
+    gap: 2px 10px;
+  }
+  .dy-status,
+  .dy-ctl {
+    display: contents;
+  }
+  .dy-status__line {
+    grid-area: line;
+  }
+  .dy-note {
+    grid-area: note;
+    justify-self: center;
+  }
+  .dy-trackwrap {
+    grid-area: track;
+  }
+  .dy-play,
+  .dy-start {
+    grid-area: play;
+    min-height: 38px;
+  }
+  .dy-play {
+    width: 38px;
+  }
+  .dy-start {
+    position: static;
+    padding: 0 14px;
+  }
+  .dy-now {
+    grid-area: now;
+    min-height: 38px;
+  }
+  .dy-track {
+    height: 40px;
+  }
+  .dy-thumb {
+    width: 30px;
+    height: 30px;
+  }
+  .dy-marks {
+    display: block;
+    height: 30px;
+    margin-inline: 10px;
+  }
+  .dy-mark {
+    width: 32px;
+    padding: 2px 0;
+    text-align: center;
+  }
+  .dy-mark__t {
+    display: none;
+  }
+  .dy-mark__i {
+    font-size: 18px;
+    line-height: 1.4;
+    opacity: 0.7;
+  }
+  .dy-mark.is-on .dy-mark__i {
+    opacity: 1;
+    transform: scale(1.25);
+  }
+}
+.dy-mark__i {
+  display: none;
+}
+@media (max-width: 1023px) {
+  .dy-mark__i {
+    display: block;
+  }
+}
+
+/* tablets and up: the campus fills the hero, the headline sits on a paper wash */
+@media (min-width: 1024px) {
+  .dy-hero {
+    height: clamp(620px, calc(100svh - 109px), 900px);
+    overflow: hidden;
+  }
+  .dy-copy {
+    position: absolute;
+    inset: 0 auto 0 0;
+    display: flex;
+    align-items: center;
+    width: min(52%, 880px);
+    padding-block: 0 96px;
+    pointer-events: none;
+  }
+  .dy-copy .d-h1 {
+    font-size: clamp(2.5rem, 4.3vw, 4.8rem);
+  }
+  .dy-copy .d-lead {
+    margin-top: 16px;
+    font-size: 0.82rem;
+  }
+  .dy-copy .d-ctas {
+    margin-top: 24px;
+  }
+  .dy-copy .d-btn {
+    flex: 0 0 auto;
+  }
+  .dy-wrap {
+    position: absolute;
+    inset: 0;
+  }
+  .dy-view {
+    position: absolute;
+    inset: 0;
+    height: auto;
+  }
+  .dy-wash {
+    background: none;
+  }
+  .dy-wash::before,
+  .dy-wash::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transition: opacity 0.9s ease;
+  }
+  .dy-wash::before {
+    background:
+      linear-gradient(90deg, rgba(251, 246, 234, 0.95) 0, rgba(251, 246, 234, 0.9) 33vw, rgba(251, 246, 234, 0.5) 41vw, rgba(251, 246, 234, 0) 50vw),
+      linear-gradient(0deg, rgba(251, 246, 234, 0.5), rgba(251, 246, 234, 0) 20%);
+  }
+  .dy-wash::after {
+    opacity: 0;
+    background:
+      linear-gradient(90deg, rgba(10, 32, 23, 0.94) 0, rgba(10, 32, 23, 0.9) 33vw, rgba(10, 32, 23, 0.5) 41vw, rgba(10, 32, 23, 0) 50vw),
+      linear-gradient(0deg, rgba(10, 32, 23, 0.55), rgba(10, 32, 23, 0) 20%);
+  }
+  .dy-hero.is-dusk .dy-wash::before {
+    opacity: 0;
+  }
+  .dy-hero.is-dusk .dy-wash::after {
+    opacity: 1;
+  }
+  .dy-copy .d-h1,
+  .dy-copy .d-h1 em,
+  .dy-copy .d-lead,
+  .dy-copy .d-btn--quiet {
+    transition: color 0.9s ease, border-color 0.9s ease, background-color 0.9s ease;
+  }
+  .dy-copy .d-line {
+    white-space: nowrap;
+  }
+  .dy-hero.is-dusk .dy-copy .d-h1 {
+    color: #fbf6ea;
+  }
+  .dy-hero.is-dusk .dy-copy .d-h1 em {
+    color: #ff8a57;
+  }
+  .dy-hero.is-dusk .dy-copy .d-lead {
+    color: rgba(251, 246, 234, 0.85);
+  }
+  .dy-hero.is-dusk .dy-copy .d-btn--quiet {
+    color: #fbf6ea;
+    border-color: #fbf6ea;
+    background: transparent;
+  }
+  .dy-hint {
+    left: auto;
+    right: calc(var(--gutter) + 230px);
+    top: 22px;
+  }
+  .dy-hero .dy-ctl2 {
+    right: var(--gutter);
+    top: 14px;
+    bottom: auto;
+  }
+  .dy-card {
+    position: absolute;
+    right: var(--gutter);
+    bottom: 150px;
+    width: min(380px, calc(100% - 2 * var(--gutter)));
+    margin: 0;
+    z-index: 7;
+  }
+  .dy-bottom {
+    position: absolute;
+    left: var(--gutter);
+    right: var(--gutter);
+    bottom: 16px;
+    z-index: 6;
+    padding: 10px 18px 6px;
+    background: rgba(255, 253, 247, 0.88);
+    border: 1px solid rgba(18, 40, 30, 0.1);
+    border-radius: 22px;
+    box-shadow: 0 18px 50px -22px rgba(18, 40, 30, 0.5);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+  .dy-marks {
+    display: block;
+  }
+  .dy-track {
+    height: 28px;
+  }
+}
+@media (min-width: 1280px) {
+  .dy-bottom {
+    left: var(--gutter);
+    right: var(--gutter);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dy-wrap {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .dy-gl,
+  .dy-still {
+    transition: none;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .dy-view {
+    height: clamp(360px, 54svh, 560px);
+  }
+}
+@media (max-width: 420px) {
+  .dy-hint {
+    display: none;
+  }
+  .dy-copy .d-btn {
+    padding-inline: 12px;
+    font-size: 0.92rem;
+  }
+}

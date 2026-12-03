@@ -1,0 +1,584 @@
+/* Direction A · round 4: student login, newsletter, transport details, leadership team. */
+
+/* ---------- header: student login ---------- */
+.dir-a .a-nav__login {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition:
+    background-color 0.5s var(--ease),
+    color 0.5s var(--ease);
+}
+.dir-a .a-nav__login:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+.dir-a .a-nav.is-light:not(.is-open) .a-nav__login {
+  color: var(--ink);
+  background: rgba(238, 243, 239, 0.78);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.dir-a .a-nav.is-open .a-nav__login {
+  opacity: 0;
+  pointer-events: none;
+}
+/* icon-only between 1024 and 1279px so the bar never crowds; hidden on phones (it's in the menu) */
+@media (max-width: 1279px) {
+  .dir-a .a-nav__login {
+    padding: 0;
+    width: 44px;
+  }
+  .dir-a .a-nav__login-t {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
+@media (max-width: 1023px) {
+  .dir-a .a-nav__login {
+    display: none;
+  }
+}
+@media (min-width: 1920px) {
+  .dir-a .a-nav__login {
+    font-size: 16px;
+    min-height: 52px;
+    padding: 0 22px;
+  }
+}
+.dir-a .a-menu__login {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  margin-top: 28px;
+}
+
+/* ---------- day boarding: transport expander ---------- */
+.dir-a .a-dbc__more {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  margin-top: 12px;
+  padding: 0 14px 0 16px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--forest);
+  background: rgba(255, 255, 255, 0.92);
+  transition:
+    background-color 0.4s var(--ease),
+    color 0.4s var(--ease);
+}
+.dir-a .a-dbc__more span {
+  font-size: 18px;
+  line-height: 1;
+}
+.dir-a .a-dbc__more:hover,
+.dir-a .a-dbc__more.is-on {
+  background: var(--dawn);
+  color: var(--ink);
+}
+.dir-a .a-bus {
+  overflow: hidden;
+  margin-top: clamp(12px, 1.4vw, 22px);
+}
+.dir-a .a-bus__in {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr);
+  gap: clamp(24px, 4vw, 64px);
+  padding: clamp(24px, 3vw, 40px);
+  border-radius: 24px;
+  background: linear-gradient(135deg, #f8efe0 0%, #eef3ef 100%);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.dir-a .a-bus__k {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--green);
+}
+.dir-a .a-bus__intro {
+  margin: 12px 0 22px;
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(20px, 1.6vw, 26px);
+  line-height: 1.3;
+  max-width: 22em;
+}
+.dir-a .a-bus__fee {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.dir-a .a-bus__fee .a-mono {
+  color: var(--muted);
+}
+.dir-a .a-bus__fee-v {
+  font-family: var(--serif);
+  font-weight: 250;
+  font-size: clamp(34px, 3vw, 48px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--forest);
+}
+.dir-a .a-bus__fee-n {
+  font-size: 14px;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.dir-a .a-bus__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 18px;
+  align-content: start;
+  padding-right: 40px;
+}
+.dir-a .a-bus__list li {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+  font-size: 15px;
+  line-height: 1.45;
+}
+.dir-a .a-bus__n {
+  color: var(--orange);
+  flex: none;
+}
+.dir-a .a-bus__close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #fff;
+  color: var(--forest);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+@media (max-width: 860px) {
+  .dir-a .a-bus__in {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dir-a .a-bus__list {
+    padding-right: 0;
+  }
+  .dir-a .a-bus__head {
+    padding-right: 48px;
+  }
+}
+@media (max-width: 560px) {
+  .dir-a .a-bus__list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- discover: leadership team ---------- */
+.dir-a .a-team {
+  margin-top: 28px;
+}
+.dir-a .a-team__h {
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+.dir-a .a-team__list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+.dir-a .a-team__card {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  padding: 12px 16px 12px 12px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.55);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.dir-a .a-team__mono {
+  position: relative;
+  flex: none;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(180deg, #dbe7e3, #b9cfc8);
+}
+.dir-a .a-team__mono svg {
+  position: absolute;
+  inset: 0;
+  fill: rgba(23, 63, 48, 0.18);
+}
+.dir-a .a-team__mono b {
+  position: relative;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 24px;
+  letter-spacing: 0.02em;
+  color: var(--forest);
+}
+.dir-a .a-team__t {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 140px;
+}
+.dir-a .a-team__name {
+  font-family: var(--serif);
+  font-size: 20px;
+  line-height: 1.15;
+}
+.dir-a .a-team__role {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* ---------- footer: newsletter and login ---------- */
+.dir-a .a-news2 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(20px, 4vw, 64px);
+  align-items: end;
+  padding-block: clamp(30px, 4vw, 52px);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+.dir-a .a-news2__h {
+  font-family: var(--serif);
+  font-weight: 250;
+  font-size: clamp(30px, 3vw, 48px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+.dir-a .a-news2__h em {
+  color: var(--dawn);
+  font-weight: 300;
+}
+.dir-a .a-news2__p {
+  margin-top: 10px;
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.7);
+}
+.dir-a .a-news2__label {
+  display: block;
+  margin-bottom: 10px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.6);
+}
+.dir-a .a-news2__row {
+  display: flex;
+  gap: 8px;
+  padding: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+  transition: box-shadow 0.4s var(--ease);
+}
+.dir-a .a-news2__row:focus-within {
+  box-shadow: inset 0 0 0 1px var(--dawn);
+}
+.dir-a .a-news2__form.is-err .a-news2__row {
+  box-shadow: inset 0 0 0 1px #ff9b7d;
+}
+.dir-a .a-news2__row input {
+  flex: 1;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0 18px;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  font-size: 16px;
+  outline: none;
+}
+.dir-a .a-news2__row input::placeholder {
+  color: rgba(255, 255, 255, 0.4);
+}
+.dir-a .a-news2__row .a-btn {
+  flex: none;
+}
+.dir-a .a-news2__row .a-btn:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}
+.dir-a .a-news2__msg {
+  min-height: 22px;
+  margin-top: 8px;
+  padding-left: 18px;
+  font-size: 14px;
+  color: #ffb39b;
+}
+.dir-a .a-news2__ok {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 60px;
+  padding: 6px 22px 6px 6px;
+  border-radius: 999px;
+  background: rgba(1, 131, 73, 0.22);
+  box-shadow: inset 0 0 0 1px rgba(127, 214, 168, 0.45);
+  color: #fff;
+  font-size: 15px;
+  animation: a-news2-in 0.8s var(--ease) both;
+}
+.dir-a .a-news2__ok .a-mono {
+  color: var(--dawn);
+  letter-spacing: 0.08em;
+  margin-left: 4px;
+}
+.dir-a .a-news2__tick {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--green);
+}
+.dir-a .a-news2__tick svg {
+  width: 22px;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 24;
+  animation: a-news2-tick 0.7s 0.2s var(--ease) both;
+}
+@keyframes a-news2-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@keyframes a-news2-tick {
+  from {
+    stroke-dashoffset: 24;
+  }
+}
+.dir-a .a-f2__login {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+}
+.dir-a .a-f2__erp {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.7);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22);
+}
+.dir-a .a-f2__erp:hover {
+  color: #fff;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.5);
+}
+@media (max-width: 860px) {
+  .dir-a .a-news2 {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+}
+@media (max-width: 420px) {
+  .dir-a .a-news2__row .a-btn {
+    padding-left: 16px;
+  }
+  .dir-a .a-news2__row .a-btn__i {
+    display: none;
+  }
+  .dir-a .a-news2__ok {
+    border-radius: 20px;
+    padding-right: 14px;
+  }
+}
+
+/* ============ Layout symmetry pass ============
+   Button groups share equal cells, card rows share heights, footer columns balance. */
+
+/* Button groups of four: an even grid (4 across → 2 × 2 → 1 column) instead of a ragged wrap (3 + 1). */
+.dir-a .a-res2__ctas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.dir-a .a-db__ctas {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+@media (max-width: 1023px) {
+  .dir-a .a-db__ctas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.dir-a :is(.a-res2__ctas, .a-db__ctas) > .a-btn {
+  justify-content: space-between;
+  min-width: 0;
+}
+/* the four "placeholder" result chips: 2 × 2 at every width (never 3 + 1) */
+.dir-a .a-res2__pending {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.dir-a .a-res2__pending li {
+  justify-content: space-between;
+  min-width: 0;
+}
+
+/* Phones: every stacked button group fills the column, so the pills share one width. */
+@media (max-width: 560px) {
+  .dir-a :is(.a-hero__ctas, .a-res2__ctas, .a-db__ctas, .a-adm__row, .a-follow__forms, .a-f2__head-cta, .a-vmap__btns) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+  }
+  .dir-a :is(.a-hero__ctas, .a-res2__ctas, .a-db__ctas, .a-adm__row, .a-follow__forms, .a-f2__head-cta, .a-vmap__btns) > .a-btn {
+    justify-content: space-between;
+    width: 100%;
+  }
+  .dir-a .a-res2__pending {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Discover photo tiles, 641–1023px: five tiles go 3 + 2 with the last two sharing the row (no empty slot). */
+@media (min-width: 641px) and (max-width: 1023px) {
+  .dir-a .a-figs {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
+  }
+  .dir-a .a-figs > .a-fig {
+    grid-column: span 2;
+  }
+  .dir-a .a-figs > .a-fig:nth-child(n + 4) {
+    grid-column: span 3;
+    aspect-ratio: auto;
+  }
+}
+
+/* This week: every day card reserves two lines for its title, so the upper cards' photos share one top edge. */
+@media (min-width: 1024px) {
+  .dir-a .a-jcard__t {
+    min-height: calc(2em * 1.2);
+  }
+}
+
+/* Achievements swipe row (unpinned): snapping keeps the page gutter instead of pulling the intro to the edge. */
+.dir-a .a-sum:not(.is-pinned) .a-sum__vp {
+  scroll-padding-inline: var(--gutter);
+}
+
+/* Day boarding: the transport card's "Bus safety & fees" pill sits at the right end of its last line
+   instead of under it, so "Transport" and its line share the baseline of the other five cards. */
+.dir-a .a-dbc__txt .a-dbc__more {
+  position: absolute;
+  right: 0;
+  bottom: -8px;
+  margin-top: 0;
+}
+.dir-a .a-dbc__txt:has(.a-dbc__more) .a-dbc__p {
+  max-width: calc(100% - 172px);
+}
+
+/* Footer · map and contact cards: equal columns that end together. Side by side only from 1200px;
+   below that the map takes the full width and the cards sit under it in two columns. */
+.dir-a .a-f2__cards {
+  grid-template-rows: auto auto auto 1fr;
+  align-content: stretch;
+}
+.dir-a .a-vmap {
+  display: flex;
+  flex-direction: column;
+}
+.dir-a .a-vmap__svg {
+  margin-block: auto;
+}
+@media (max-width: 1199px) {
+  .dir-a .a-f2__main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dir-a .a-f2__cards {
+    grid-template-rows: none;
+  }
+}
+@media (min-width: 561px) and (max-width: 1199px) {
+  .dir-a :is(.a-f2__card--wide, .a-f2__card--enq) {
+    grid-column: auto;
+  }
+}
+
+/* Footer · newsletter: the eyebrow over the copy and the label over the field start on one line;
+   the (usually empty) message line no longer pushes the field up. */
+.dir-a .a-news2 {
+  align-items: start;
+}
+.dir-a .a-news2__label {
+  margin-bottom: 16px;
+}
+.dir-a .a-news2__form {
+  position: relative;
+}
+.dir-a .a-news2__msg {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  margin-top: 6px;
+}
+
+/* Footer · link columns: three balanced columns (the two short groups share the third), so no column ends
+   in a long empty run. Two columns on tablets, one on phones. */
+@media (min-width: 1024px) {
+  .dir-a .a-f2__links {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: auto 1fr;
+    row-gap: 30px;
+  }
+  .dir-a .a-f2__links > :nth-child(1),
+  .dir-a .a-f2__links > :nth-child(2) {
+    grid-row: span 2;
+  }
+  .dir-a .a-f2__links > :nth-child(3),
+  .dir-a .a-f2__links > :nth-child(4) {
+    grid-column: 3;
+  }
+}
+
+/* Achievements: the "01 / 06 · Institutional" readout sits clear of the last summit's year flag below it. */
+.dir-a .a-sum__now {
+  margin-bottom: 30px;
+}

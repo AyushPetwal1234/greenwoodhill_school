@@ -1,0 +1,322 @@
+/* E5 · Inline Statement. Base styles are the END state; .is-pre hides only what the intro will reveal. */
+.dir-e main > section.e5 {
+  margin-top: 0;
+}
+.e5 {
+  --g: 0.2;
+  --pa: 1.7;
+  --pb: 2.2;
+  --pad: clamp(16px, 3.2vw, 56px);
+  position: relative;
+  width: 100%;
+  background: var(--e-paper);
+  color: var(--e-ink-d);
+}
+@media (max-width: 700px) {
+  .e5 {
+    --g: 0.14;
+    --pa: 1.4;
+    --pb: 1.8;
+  }
+}
+.e5__stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: calc(100svh - var(--e-hdr));
+  min-height: 560px;
+  padding: clamp(20px, 4.4vh, 52px) var(--pad) var(--pad);
+}
+
+/* the sentence */
+.e5__sentence {
+  container-type: inline-size;
+  width: 100%;
+  flex: none;
+}
+.e5__h1 {
+  font-family: var(--e-display);
+  font-weight: 500;
+  font-variation-settings: "SOFT" 0, "opsz" 144;
+  font-size: var(--fs, calc(100cqw / 11.6));
+  line-height: 1;
+  letter-spacing: -0.034em;
+  white-space: nowrap;
+  color: var(--e-ink-d);
+}
+.e5__line {
+  display: flex;
+  align-items: baseline;
+  gap: var(--gap, 0.2em);
+  width: 100%;
+  padding-block: 0.02em;
+}
+.e5__line--2 {
+  font-style: italic;
+  color: var(--e-green);
+}
+.e5__w {
+  flex: none;
+  display: block;
+  overflow: hidden;
+  padding: 0.08em 0.06em 0.2em;
+  margin: -0.08em -0.06em -0.2em;
+}
+.e5__wi {
+  display: block;
+}
+
+/* pills: width opens through --k (0 to 1), so the words are pushed apart as it grows */
+.e5__pill {
+  --w: var(--pa);
+  position: relative;
+  flex: none;
+  display: block;
+  width: calc(var(--w) * 1em * var(--k, 1));
+  height: 0.7em;
+  margin-bottom: -0.012em;
+  border-radius: 999px;
+  overflow: hidden;
+  background: #cfd8d2;
+  transform: translateZ(0);
+  transition: scale 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.e5__pill--b {
+  --w: var(--pb);
+  background: transparent;
+}
+.e5__pill--a img {
+  object-fit: cover;
+  opacity: 0;
+  animation: e5-x 20s calc(var(--i) * 5s - 1.5s) infinite both;
+  transition: scale 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes e5-x {
+  0% {
+    opacity: 0;
+    scale: 1.14;
+  }
+  7% {
+    opacity: 1;
+  }
+  25% {
+    opacity: 1;
+  }
+  32% {
+    opacity: 0;
+  }
+  50% {
+    scale: 1;
+  }
+  100% {
+    opacity: 0;
+    scale: 1;
+  }
+}
+.e5__pill--a img:first-child {
+  opacity: 1;
+}
+@media (hover: hover) and (min-width: 860px) {
+  .e5__pill--a:hover {
+    scale: 1.07;
+  }
+}
+
+/* the film layer: sits at the pill B slot, grows to the whole viewport on scroll */
+.e5__film {
+  position: absolute;
+  z-index: 5;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #0d2a1d;
+  pointer-events: none;
+  transition: scale 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: left, top, width, height;
+}
+.e5[data-hb] .e5__film {
+  scale: 1.07;
+}
+.e5__poster,
+.e5__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.e5__video {
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+.e5__film[data-on] .e5__video {
+  opacity: 1;
+}
+.e5__film::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 55%, rgba(0, 24, 14, 0.62));
+  opacity: var(--shade, 0);
+}
+.e5[data-full] .e5__film::after,
+.e5__film {
+  --shade: 1;
+}
+.e5__cap {
+  position: absolute;
+  z-index: 6;
+  left: var(--pad);
+  bottom: calc(var(--pad) + 4px);
+  opacity: 0;
+  font-family: var(--e-display);
+  font-size: clamp(22px, 3vw, 44px);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  color: #fff;
+  pointer-events: none;
+}
+
+/* quiet row under the sentence */
+.e5__meta {
+  flex: none;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 10px 32px;
+  margin-top: clamp(24px, 5.2vh, 56px);
+  padding-top: clamp(12px, 2vh, 20px);
+  border-top: 1px solid var(--e-line);
+}
+.e5__facts {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--e-ink-d);
+}
+.e5__ctas {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  justify-content: flex-end;
+}
+.e5__ctas .e-btn {
+  min-height: 48px;
+  padding-inline: 24px;
+}
+.e5 .e5__creds {
+  grid-column: 1;
+  justify-content: flex-start;
+  color: var(--e-muted);
+}
+
+/* the thin row of four photographs fills what is left of the first screen */
+.e5__strip {
+  flex: 1 1 0;
+  display: flex;
+  gap: 3px;
+  min-height: 90px;
+  margin-top: clamp(14px, 2.6vh, 28px);
+}
+.e5__cell {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+}
+.e5__clip {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #cfd8d2;
+}
+.e5__clip img {
+  object-fit: cover;
+  transition: scale 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@media (hover: hover) {
+  .e5__cell:hover .e5__clip img {
+    scale: 1.04;
+  }
+}
+
+/* before the intro starts */
+.e5.is-pre .e5__wi {
+  opacity: 0;
+}
+.e5.is-pre .e5__pill {
+  --k: 0;
+}
+.e5.is-pre .e5__rest {
+  opacity: 0;
+}
+.e5.is-pre .e5__clip {
+  clip-path: inset(100% 0 0 0);
+}
+
+/* the header steps away once the film is full screen */
+.dir-e:has(.e5[data-full]) .e-header {
+  transform: translateY(-101%);
+}
+.e-header {
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (max-width: 700px) {
+  .e5__cap span {
+    display: block;
+  }
+  .e5__sep {
+    display: none !important;
+  }
+  .e5__meta {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-top: 16px;
+  }
+  .e5__facts {
+    font-size: 10.5px;
+    letter-spacing: 0.1em;
+  }
+  .e5__ctas {
+    grid-column: 1;
+    grid-row: auto;
+    justify-content: flex-start;
+    order: 2;
+  }
+  .e5 .e5__creds {
+    order: 3;
+  }
+  .e5__ctas .e-btn {
+    min-height: 46px;
+    padding-inline: 20px;
+  }
+  .e5__strip {
+    margin-top: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .e5 *,
+  .e5 *::before,
+  .e5 *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .e5.is-pre .e5__wi,
+  .e5.is-pre .e5__rest,
+  .e5.is-pre .e5__clip {
+    transform: none;
+    opacity: 1;
+    clip-path: none;
+  }
+  .e5.is-pre .e5__pill {
+    --k: 1;
+  }
+  .e5__pill--a img:not(:first-child) {
+    opacity: 0;
+  }
+}

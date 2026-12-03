@@ -1,0 +1,218 @@
+/* E3 · Drift */
+.e3 {
+  --d: 0.7s;
+  display: grid;
+  grid-template-rows: minmax(0, 24%) minmax(0, 1fr) minmax(0, 24%);
+  gap: 6px;
+  height: var(--mk-h);
+  min-height: 600px;
+  max-height: 1000px;
+  background: radial-gradient(120% 90% at 50% 45%, #0a6a44 0%, #00492f 55%, #003422 100%);
+  color: #fff;
+}
+.e3__core {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 0;
+  padding: clamp(18px, 4.5vh, 48px) var(--e-gut) clamp(16px, 3.5vh, 36px);
+  transform: translateY(calc(var(--p, 0) * -30px));
+  opacity: calc(1 - var(--p, 0) * 1.4);
+}
+.e3__mid {
+  display: grid;
+  justify-items: center;
+  gap: clamp(14px, 2.8vh, 28px);
+  width: 100%;
+}
+.e3__low {
+  display: grid;
+  justify-items: center;
+  gap: clamp(14px, 2.4vh, 22px);
+}
+.e3 .mk-h1 {
+  --mk-h1-max: 112px;
+}
+.e3 .mk-ln:nth-child(2) {
+  font-style: italic;
+}
+.e3__eyebrow {
+  color: rgba(255, 255, 255, 0.78);
+  animation: mk-fade 0.8s 0.9s both;
+}
+.e3__rule {
+  display: block;
+  width: 56px;
+  height: 2px;
+  background: var(--e-orange);
+  transform-origin: 50% 50%;
+  animation: e3-rule 0.8s 1.2s both;
+}
+@keyframes e3-rule {
+  from {
+    transform: scaleX(0);
+  }
+}
+.e3__ctas {
+  animation: mk-fade 0.8s 1.3s both;
+}
+.e3__creds {
+  animation: mk-fade 0.8s 1.5s both;
+}
+
+/* rails: phone = two horizontal rows (top, bottom) */
+.e3__rail {
+  position: relative;
+  overflow: hidden;
+  min-height: 0;
+  min-width: 0;
+}
+.e3__rail--l {
+  grid-row: 1;
+  animation: e3-open-l 1.3s 0.05s both;
+}
+.e3__rail--r {
+  grid-row: 3;
+  animation: e3-open-r 1.3s 0.05s both;
+}
+@keyframes e3-open-l {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes e3-open-r {
+  from {
+    clip-path: inset(0 0 0 100%);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+.e3__track {
+  display: flex;
+  gap: 6px;
+  height: 100%;
+  width: max-content;
+  will-change: transform;
+}
+.e3__rail--l .e3__track {
+  animation: e3-left 80s linear infinite;
+}
+.e3__rail--r .e3__track {
+  animation: e3-right 80s linear infinite;
+}
+.e3__shot {
+  position: relative;
+  flex: none;
+  height: 100%;
+  aspect-ratio: 5 / 4;
+  overflow: hidden;
+  background: #0d2a1d;
+}
+.e3__shot img {
+  object-fit: cover;
+}
+@keyframes e3-left {
+  to {
+    transform: translateX(calc(-50% - 3px));
+  }
+}
+@keyframes e3-right {
+  from {
+    transform: translateX(calc(-50% - 3px));
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* desktop: two vertical rails either side of the text, edge to edge */
+@media (min-width: 860px) {
+  .e3 {
+    grid-template-rows: none;
+    grid-template-columns: minmax(0, 20%) minmax(0, 1fr) minmax(0, 20%);
+    gap: 0;
+  }
+  .e3__rail--l,
+  .e3__rail--r {
+    grid-row: 1;
+  }
+  .e3__rail--l {
+    grid-column: 1;
+    animation-name: e3-open-lv;
+  }
+  .e3__rail--r {
+    grid-column: 3;
+    animation-name: e3-open-rv;
+  }
+  .e3__core {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .e3__track {
+    flex-direction: column;
+    width: 100%;
+    height: max-content;
+  }
+  .e3__shot {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+  }
+  .e3__rail--l .e3__track {
+    animation-name: e3-up;
+  }
+  .e3__rail--r .e3__track {
+    animation-name: e3-down;
+  }
+  .e3__rail--r {
+    border-left: 6px solid transparent;
+  }
+  .e3__rail--l {
+    border-right: 6px solid transparent;
+  }
+  @keyframes e3-open-lv {
+    from {
+      clip-path: inset(0 0 100% 0);
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+    }
+  }
+  @keyframes e3-open-rv {
+    from {
+      clip-path: inset(100% 0 0 0);
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+    }
+  }
+  @keyframes e3-up {
+    to {
+      transform: translateY(calc(-50% - 3px));
+    }
+  }
+  @keyframes e3-down {
+    from {
+      transform: translateY(calc(-50% - 3px));
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .e3__eyebrow,
+  .e3__ctas,
+  .e3__creds {
+    animation: none !important;
+  }
+  .e3__core {
+    transform: none;
+    opacity: 1;
+  }
+}

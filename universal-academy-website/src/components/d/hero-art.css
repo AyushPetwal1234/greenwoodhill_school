@@ -1,0 +1,17 @@
+.dy-hills {
+  z-index: -1;
+  object-fit: cover;
+  object-position: center bottom;
+  pointer-events: none;
+}
+
+@media (min-width: 1024px) {
+  .dy-hills {
+    mask-image: linear-gradient(to right, #000 42%, transparent 96%);
+    transition: opacity 0.9s ease;
+  }
+
+  .dy-hero.is-dusk .dy-hills {
+    opacity: 0.08;
+  }
+}

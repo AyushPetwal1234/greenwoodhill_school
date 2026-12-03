@@ -1,0 +1,82 @@
+/* Photo reel: slide 0 is the base and always there; each later slide fades in over it, holds, and leaves.
+   One slide every 6 s. Each photograph pushes in slowly while it is on screen. */
+.mk-reel {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  --step: 6s;
+}
+.mk-reel__s {
+  position: absolute;
+  inset: 0;
+  will-change: opacity, transform;
+}
+.mk-reel__s img {
+  object-fit: cover;
+}
+.mk-reel__s:first-child {
+  animation: mk-reel-base calc(var(--step) * var(--n) * 2) ease-in-out infinite alternate;
+}
+.mk-reel__s:not(:first-child) {
+  opacity: 0;
+  animation: mk-reel-over calc(var(--step) * var(--n)) linear infinite backwards;
+  animation-delay: calc(var(--step) * var(--i));
+}
+@keyframes mk-reel-base {
+  from {
+    transform: scale(1.02);
+  }
+  to {
+    transform: scale(1.1);
+  }
+}
+/* percentages are of the whole cycle (4 slides = 24 s): in over ~1.4 s, on screen for one step and a little more */
+@keyframes mk-reel-over {
+  0% {
+    opacity: 0;
+    transform: scale(1.02);
+  }
+  6% {
+    opacity: 1;
+  }
+  31% {
+    opacity: 1;
+  }
+  37% {
+    opacity: 0;
+    transform: scale(1.1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.1);
+  }
+}
+/* the last slide has nothing coming in over it, so it leaves on time and the base gets its full turn */
+.mk-reel__s:last-child:not(:first-child) {
+  animation-name: mk-reel-last;
+}
+@keyframes mk-reel-last {
+  0% {
+    opacity: 0;
+    transform: scale(1.02);
+  }
+  6% {
+    opacity: 1;
+  }
+  25% {
+    opacity: 1;
+  }
+  31% {
+    opacity: 0;
+    transform: scale(1.09);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.09);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mk-reel__s {
+    animation: none !important;
+  }
+}

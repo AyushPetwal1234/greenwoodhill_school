@@ -1,0 +1,65 @@
+/*
+ * The alumni area is shared by concepts A to E (D takes A's tint, E takes B's). src/proxy.ts remembers which one the visitor came
+ * from and the layout sets data-concept; each concept gets its own night colours and accent. With no
+ * concept (alumni opened directly) the original midnight navy + gold stays.
+ */
+.al-root[data-concept="a"],
+.al-root[data-concept="d"] {
+  --bg0: #06110c;
+  --bg1: #143627;
+  --gold: #f2a65a; /* A · dawn */
+  --gold-hi: #f7c48d;
+  background:
+    radial-gradient(60vw 50vw at 8% -6%, rgba(242, 166, 90, 0.15), transparent 60%),
+    radial-gradient(50vw 45vw at 100% 18%, rgba(157, 183, 192, 0.12), transparent 62%),
+    radial-gradient(70vw 60vw at 50% 110%, rgba(43, 53, 87, 0.35), transparent 60%),
+    linear-gradient(180deg, var(--bg0) 0%, var(--bg1) 55%, var(--bg0) 100%);
+}
+.al-root[data-concept="b"],
+.al-root[data-concept="e"] {
+  --bg0: #05241a;
+  --bg1: #0e5c3e;
+  --gold: #f2c14e; /* B · sun */
+  --gold-hi: #ffd97a;
+  background:
+    radial-gradient(60vw 50vw at 8% -6%, rgba(242, 193, 78, 0.16), transparent 60%),
+    radial-gradient(50vw 45vw at 100% 18%, rgba(239, 97, 54, 0.14), transparent 62%),
+    radial-gradient(70vw 60vw at 50% 110%, rgba(1, 131, 73, 0.3), transparent 60%),
+    linear-gradient(180deg, var(--bg0) 0%, var(--bg1) 55%, var(--bg0) 100%);
+}
+.al-root[data-concept="c"] {
+  --bg0: #050f0b;
+  --bg1: #0a2e22;
+  --gold: #c99a4b; /* C · gold leaf */
+  --gold-hi: #e2c27f;
+  background:
+    radial-gradient(60vw 50vw at 8% -6%, rgba(201, 154, 75, 0.16), transparent 60%),
+    radial-gradient(70vw 60vw at 50% 110%, rgba(14, 58, 44, 0.5), transparent 60%),
+    linear-gradient(180deg, var(--bg0) 0%, var(--bg1) 55%, var(--bg0) 100%);
+}
+
+/* Way back to the concept's homepage, in the public header and on the sign-in page. */
+.al-top__home {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: center;
+  padding: 0 10px;
+  color: var(--dim);
+  font-size: 14px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.al-top__home:hover {
+  color: var(--ink);
+}
+@media (max-width: 640px) {
+  .al-top__home {
+    display: none; /* the footer and the menu keep the way home on phones */
+  }
+}
+.al-loginpage__back {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+}

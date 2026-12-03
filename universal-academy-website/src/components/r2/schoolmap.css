@@ -1,0 +1,47 @@
+/* SchoolMap: the illustrated neighbourhood map. Uses --r2-* variables when set (see r2.css), with fallbacks. */
+.r2sm {
+  --sm-ink: var(--r2-ink, #12281e);
+  --sm-green: var(--r2-accent, #007046);
+  --sm-orange: var(--r2-accent-2, #fd4c0e);
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: #ecdcb8;
+  border: 2px solid var(--sm-ink);
+  border-radius: var(--r2-radius, 16px);
+  isolation: isolate;
+}
+.r2sm--footer { aspect-ratio: 460 / 260; }
+.r2sm--card { aspect-ratio: 3 / 2; }
+@media (max-width: 640px) { .r2sm--footer { aspect-ratio: auto; height: 200px; } }
+.r2sm-img, .r2sm-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.r2sm-img { display: none; object-fit: cover; }
+.r2sm-img--d { display: block; }
+.dir-e .r2sm-img--d { display: none; }
+.dir-e .r2sm-img--e { display: block; }
+.r2sm-svg { overflow: hidden; }
+.r2sm-svg text { fill: #3b2a14; paint-order: stroke; stroke: #f4e6c4; stroke-width: 6px; stroke-linejoin: round; }
+.r2sm-big { font-size: 44px; font-weight: 700; }
+.r2sm-mid { font-size: 34px; font-weight: 600; }
+.r2sm-road { font-size: 32px; font-weight: 600; letter-spacing: 0.06em; }
+.r2sm-school-name { font-size: 38px; font-weight: 700; fill: #12281e; }
+.r2sm-arrow { fill: none; stroke: #3b2a14; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.r2sm-ring { fill: none; stroke: #3b2a14; stroke-width: 3; stroke-dasharray: 4 7; }
+.r2sm-n { fill: var(--sm-orange); stroke: #3b2a14; stroke-width: 3; stroke-linejoin: round; }
+.r2sm-s { fill: #f4e6c4; stroke: #3b2a14; stroke-width: 3; stroke-linejoin: round; }
+.r2sm-shadow { fill: #3b2a14; opacity: 0.22; }
+.r2sm-wall { fill: #fffaf0; stroke: #3b2a14; stroke-width: 3.5; stroke-linejoin: round; }
+.r2sm-roof { fill: var(--sm-green); stroke: #3b2a14; stroke-width: 3.5; stroke-linejoin: round; }
+.r2sm-door { fill: var(--sm-green); }
+.r2sm-win { fill: #bcdcea; stroke: #3b2a14; stroke-width: 2.5; }
+.r2sm-pinbody { fill: var(--sm-orange); stroke: #3b2a14; stroke-width: 4; stroke-linejoin: round; }
+.r2sm-pinface { fill: #fff; stroke: #3b2a14; stroke-width: 3; }
+.r2sm-pin { transform-box: fill-box; transform-origin: 50% 100%; opacity: 0; transform: translateY(-120px); }
+.r2sm.is-seen .r2sm-pin { animation: r2sm-drop 0.9s 0.25s cubic-bezier(0.3, 1.45, 0.5, 1) both; }
+@keyframes r2sm-drop { 0% { opacity: 0; transform: translateY(-120px); } 40% { opacity: 1; } 70% { transform: translateY(6px) scaleY(0.94); } 100% { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .r2sm-pin, .r2sm.is-seen .r2sm-pin { animation: none; opacity: 1; transform: none; } }
+
+/* Footer: zoomed in on the school. The picture is rendered at 2x of a 1200 px frame, so it stays sharp. */
+.r2sm--footer .r2sm-img, .r2sm--footer .r2sm-svg { transform: scale(1.7); transform-origin: 55% 44%; }
+.r2sm--footer .r2sm-compass, .r2sm--footer .r2sm-isbt { display: none; }
+@media (max-width: 640px) { .r2sm--footer .r2sm-img, .r2sm--footer .r2sm-svg { transform: scale(1.5); transform-origin: 55% 36%; } }

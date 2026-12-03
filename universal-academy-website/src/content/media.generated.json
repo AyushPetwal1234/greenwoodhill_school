@@ -1,0 +1,1544 @@
+{
+ "campus-main": {
+  "src": "/media/campus-main.jpg",
+  "width": 1024,
+  "height": 768,
+  "alt": "The Greenwood Hills School buildings and lawn below the forested Shivalik hills",
+  "tags": [
+   "campus",
+   "hero"
+  ]
+ },
+ "campus-grounds": {
+  "src": "/media/campus-grounds.jpg",
+  "width": 1200,
+  "height": 800,
+  "alt": "A cricket match on the 60,000 sq ft school ground",
+  "tags": [
+   "campus"
+  ]
+ },
+ "campus-grounds-2": {
+  "src": "/media/campus-grounds-2.jpg",
+  "width": 1200,
+  "height": 800,
+  "alt": "Basketball practice on the school court beside the classroom blocks",
+  "tags": [
+   "campus"
+  ]
+ },
+ "campus-sportsday": {
+  "src": "/media/campus-sportsday.jpg",
+  "width": 1050,
+  "height": 700,
+  "alt": "The whole school in red at morning assembly on the field",
+  "tags": [
+   "campus",
+   "sports"
+  ]
+ },
+ "campus-sprint": {
+  "src": "/media/campus-sprint.jpg",
+  "width": 1050,
+  "height": 700,
+  "alt": "Teams line up at the DDPSA inter-school cricket tournament",
+  "tags": [
+   "campus",
+   "sports"
+  ]
+ },
+ "kg-hands": {
+  "src": "/media/kg-hands.jpg",
+  "width": 467,
+  "height": 700,
+  "alt": "Early-years children show the rakhi plate they made",
+  "tags": [
+   "kindergarten",
+   "art"
+  ]
+ },
+ "kg-hands-2": {
+  "src": "/media/kg-hands-2.jpg",
+  "width": 467,
+  "height": 700,
+  "alt": "Early-years children in festive costume on stage",
+  "tags": [
+   "kindergarten",
+   "art"
+  ]
+ },
+ "kg-jars": {
+  "src": "/media/kg-jars.jpg",
+  "width": 1050,
+  "height": 591,
+  "alt": "Early-years children show the rakhi plate they made",
+  "tags": [
+   "kindergarten",
+   "science"
+  ]
+ },
+ "kg-experiment": {
+  "src": "/media/kg-experiment.jpg",
+  "width": 467,
+  "height": 700,
+  "alt": "Early-years children in festive costume on stage",
+  "tags": [
+   "kindergarten",
+   "science"
+  ]
+ },
+ "kg-room": {
+  "src": "/media/kg-room.jpg",
+  "width": 2048,
+  "height": 1365,
+  "alt": "The colourful activity room for the youngest learners",
+  "tags": [
+   "kindergarten",
+   "campus"
+  ]
+ },
+ "kg-smile": {
+  "src": "/media/kg-smile.jpg",
+  "width": 467,
+  "height": 700,
+  "alt": "Early-years children show the rakhi plate they made",
+  "tags": [
+   "kindergarten"
+  ]
+ },
+ "kg-teacher": {
+  "src": "/media/kg-teacher.jpg",
+  "width": 1050,
+  "height": 700,
+  "alt": "Early-years children show the rakhi plate they made",
+  "tags": [
+   "kindergarten",
+   "science"
+  ]
+ },
+ "kg-activity": {
+  "src": "/media/kg-activity.jpg",
+  "width": 1050,
+  "height": 700,
+  "alt": "Early-years children in festive costume on stage",
+  "tags": [
+   "kindergarten"
+  ]
+ },
+ "kg-craft": {
+  "src": "/media/kg-craft.jpg",
+  "width": 2048,
+  "height": 1365,
+  "alt": "The colourful activity room for the youngest learners",
+  "tags": [
+   "kindergarten",
+   "art"
+  ]
+ },
+ "kg-lab-wide": {
+  "src": "/media/kg-lab-wide.jpg",
+  "width": 1050,
+  "height": 700,
+  "alt": "Early-years children in festive costume on stage",
+  "tags": [
+   "kindergarten",
+   "science"
+  ]
+ },
+ "kg-day": {
+  "src": "/media/kg-day.jpg",
+  "width": 1050,
+  "height": 700,
+  "alt": "Early-years children in festive costume on stage",
+  "tags": [
+   "kindergarten"
+  ]
+ },
+ "kg-room-2": {
+  "src": "/media/kg-room-2.jpg",
+  "width": 2048,
+  "height": 1365,
+  "alt": "The colourful activity room for the youngest learners",
+  "tags": [
+   "kindergarten"
+  ]
+ },
+ "kg-room-3": {
+  "src": "/media/kg-room-3.jpg",
+  "width": 1050,
+  "height": 700,
+  "alt": "Early-years children show the rakhi plate they made",
+  "tags": [
+   "kindergarten"
+  ]
+ },
+ "kg-paint": {
+  "src": "/media/kg-paint.jpg",
+  "width": 467,
+  "height": 700,
+  "alt": "Early-years children show the rakhi plate they made",
+  "tags": [
+   "kindergarten",
+   "art"
+  ]
+ },
+ "kg-class-wide": {
+  "src": "/media/kg-class-wide.jpg",
+  "width": 2048,
+  "height": 1365,
+  "alt": "The colourful activity room for the youngest learners",
+  "tags": [
+   "kindergarten"
+  ]
+ },
+ "class-writing": {
+  "src": "/media/class-writing.jpg",
+  "width": 1050,
+  "height": 700,
+  "alt": "Students at work in a bright classroom",
+  "tags": [
+   "academics"
+  ]
+ },
+ "class-seniors": {
+  "src": "/media/class-seniors.jpg",
+  "width": 2048,
+  "height": 1365,
+  "alt": "Students reading in the school library",
+  "tags": [
+   "academics"
+  ]
+ },
+ "class-primary": {
+  "src": "/media/class-primary.jpg",
+  "width": 1050,
+  "height": 700,
+  "alt": "Students at work in a bright classroom",
+  "tags": [
+   "academics"
+  ]
+ },
+ "lab-chemistry": {
+  "src": "/media/lab-chemistry.jpg",
+  "width": 683,
+  "height": 1024,
+  "alt": "Students in lab coats at work in the chemistry lab",
+  "tags": [
+   "academics",
+   "labs"
+  ]
+ },
+ "library": {
+  "src": "/media/library.jpg",
+  "width": 2048,
+  "height": 1365,
+  "alt": "The school library: shelves of books and long reading tables",
+  "tags": [
+   "academics",
+   "library"
+  ]
+ },
+ "library-books": {
+  "src": "/media/library-books.jpg",
+  "width": 911,
+  "height": 1365,
+  "alt": "The school library: shelves of books and long reading tables",
+  "tags": [
+   "academics",
+   "library"
+  ]
+ },
+ "smartclass": {
+  "src": "/media/smartclass.jpg",
+  "width": 1536,
+  "height": 1024,
+  "alt": "Students build circuits with their teacher in the physics lab",
+  "tags": [
+   "academics",
+   "technology"
+  ]
+ },
+ "smartclass-2": {
+  "src": "/media/smartclass-2.jpg",
+  "width": 2048,
+  "height": 1365,
+  "alt": "Students in blazers at the computers in the computer lab",
+  "tags": [
+   "academics",
+   "technology"
+  ]
+ },
+ "ict": {
+  "src": "/media/ict.jpg",
+  "width": 2048,
+  "height": 1365,
+  "alt": "The computer lab with networked computers",
+  "tags": [
+   "academics",
+   "technology"
+  ]
+ },
+ "speech": {
+  "src": "/media/speech.jpg",
+  "width": 1050,
+  "height": 700,
+  "alt": "Independence Day celebrations in front of the school",
+  "tags": [
+   "leadership",
+   "events"
+  ]
+ },
+ "sport-basketball": {
+  "src": "/media/sport-basketball.jpg",
+  "width": 600,
+  "height": 900,
+  "alt": "Basketball practice on the school court beside the classroom blocks",
+  "tags": [
+   "sports"
+  ]
+ },
+ "sport-dribble": {
+  "src": "/media/sport-dribble.jpg",
+  "width": 600,
+  "height": 900,
+  "alt": "Basketball practice on the school court beside the classroom blocks",
+  "tags": [
+   "sports"
+  ]
+ },
+ "sport-hurdles": {
+  "src": "/media/sport-hurdles.jpg",
+  "width": 1200,
+  "height": 800,
+  "alt": "Students in helmets and pads line up for roller skating",
+  "tags": [
+   "sports"
+  ]
+ },
+ "sport-longjump": {
+  "src": "/media/sport-longjump.jpg",
+  "width": 1200,
+  "height": 800,
+  "alt": "Taekwondo practice in white uniforms on the school court",
+  "tags": [
+   "sports"
+  ]
+ },
+ "sport-jump": {
+  "src": "/media/sport-jump.jpg",
+  "width": 600,
+  "height": 900,
+  "alt": "Taekwondo practice in white uniforms on the school court",
+  "tags": [
+   "sports"
+  ]
+ },
+ "sport-yoga": {
+  "src": "/media/sport-yoga.jpg",
+  "width": 1200,
+  "height": 800,
+  "alt": "Taekwondo practice in white uniforms on the school court",
+  "tags": [
+   "sports"
+  ]
+ },
+ "sport-pyramid": {
+  "src": "/media/sport-pyramid.jpg",
+  "width": 1050,
+  "height": 700,
+  "alt": "Cricket teams with their trophies at the DDPSA inter-school tournament",
+  "tags": [
+   "sports",
+   "hero"
+  ]
+ },
+ "sport-pyramid-2": {
+  "src": "/media/sport-pyramid-2.jpg",
+  "width": 1050,
+  "height": 700,
+  "alt": "Cricket teams with their trophies at the DDPSA inter-school tournament",
+  "tags": [
+   "sports"
+  ]
+ },
+ "sport-flag": {
+  "src": "/media/sport-flag.jpg",
+  "width": 1050,
+  "height": 700,
+  "alt": "The whole school in red at morning assembly on the field",
+  "tags": [
+   "sports"
+  ]
+ },
+ "sport-football": {
+  "src": "/media/sport-football.jpg",
+  "width": 581,
+  "height": 387,
+  "alt": "Girls' football on the school ground in front of the main building",
+  "tags": [
+   "sports"
+  ]
+ },
+ "sport-torch": {
+  "src": "/media/sport-torch.jpg",
+  "width": 1200,
+  "height": 750,
+  "alt": "A fencing bout at a Fencing Association of Uttarakhand event",
+  "tags": [
+   "sports",
+   "events"
+  ]
+ },
+ "sport-torchrun": {
+  "src": "/media/sport-torchrun.jpg",
+  "width": 1200,
+  "height": 800,
+  "alt": "Students in helmets and pads line up for roller skating",
+  "tags": [
+   "sports",
+   "events"
+  ]
+ },
+ "sport-volley": {
+  "src": "/media/sport-volley.jpg",
+  "width": 600,
+  "height": 900,
+  "alt": "A fencing bout at a Fencing Association of Uttarakhand event",
+  "tags": [
+   "sports"
+  ]
+ },
+ "sport-serve": {
+  "src": "/media/sport-serve.jpg",
+  "width": 600,
+  "height": 900,
+  "alt": "Students in helmets and pads line up for roller skating",
+  "tags": [
+   "sports"
+  ]
+ },
+ "sport-play": {
+  "src": "/media/sport-play.jpg",
+  "width": 600,
+  "height": 900,
+  "alt": "A cricket match on the 60,000 sq ft school ground",
+  "tags": [
+   "sports"
+  ]
+ },
+ "sport-yellow": {
+  "src": "/media/sport-yellow.jpg",
+  "width": 600,
+  "height": 900,
+  "alt": "Students in helmets and pads line up for roller skating",
+  "tags": [
+   "sports"
+  ]
+ },
+ "sport-field-girl": {
+  "src": "/media/sport-field-girl.jpg",
+  "width": 581,
+  "height": 387,
+  "alt": "Girls' football on the school ground in front of the main building",
+  "tags": [
+   "sports"
+  ]
+ },
+ "sport-yoga-2": {
+  "src": "/media/sport-yoga-2.jpg",
+  "width": 1200,
+  "height": 800,
+  "alt": "Taekwondo practice in white uniforms on the school court",
+  "tags": [
+   "sports"
+  ]
+ },
+ "sport-flag-2": {
+  "src": "/media/sport-flag-2.jpg",
+  "width": 1050,
+  "height": 700,
+  "alt": "Independence Day celebrations in front of the school",
+  "tags": [
+   "sports"
+  ]
+ },
+ "sport-hoop": {
+  "src": "/media/sport-hoop.jpg",
+  "width": 1200,
+  "height": 800,
+  "alt": "Students in helmets and pads line up for roller skating",
+  "tags": [
+   "sports"
+  ]
+ },
+ "sport-hoop-2": {
+  "src": "/media/sport-hoop-2.jpg",
+  "width": 1200,
+  "height": 800,
+  "alt": "Basketball practice on the school court beside the classroom blocks",
+  "tags": [
+   "sports"
+  ]
+ },
+ "march-past": {
+  "src": "/media/march-past.jpg",
+  "width": 1050,
+  "height": 700,
+  "alt": "The whole school in red at morning assembly on the field",
+  "tags": [
+   "sports",
+   "events"
+  ]
+ },
+ "march-past-2": {
+  "src": "/media/march-past-2.jpg",
+  "width": 1050,
+  "height": 700,
+  "alt": "The whole school in red at morning assembly on the field",
+  "tags": [
+   "sports",
+   "events"
+  ]
+ },
+ "march-flags": {
+  "src": "/media/march-flags.jpg",
+  "width": 1050,
+  "height": 700,
+  "alt": "Independence Day celebrations in front of the school",
+  "tags": [
+   "sports",
+   "events"
+  ]
+ },
+ "march-house": {
+  "src": "/media/march-house.jpg",
+  "width": 933,
+  "height": 700,
+  "alt": "Students and staff at the tree plantation drive",
+  "tags": [
+   "events"
+  ]
+ },
+ "sportsday-tent": {
+  "src": "/media/sportsday-tent.jpg",
+  "width": 581,
+  "height": 387,
+  "alt": "Girls' football on the school ground in front of the main building",
+  "tags": [
+   "sports",
+   "events"
+  ]
+ },
+ "sportsday-crowd": {
+  "src": "/media/sportsday-crowd.jpg",
+  "width": 1050,
+  "height": 700,
+  "alt": "Guests at the cricket tournament on the school lawn",
+  "tags": [
+   "events"
+  ]
+ },
+ "stage-red": {
+  "src": "/media/stage-red.jpg",
+  "width": 1050,
+  "height": 700,
+  "alt": "A folk dance in red and black at Experience Day",
+  "tags": [
+   "culture"
+  ]
+ },
+ "stage-green": {
+  "src": "/media/stage-green.jpg",
+  "width": 1050,
+  "height": 700,
+  "alt": "A Hindi Pakhwara performance in the school courtyard",
+  "tags": [
+   "culture"
+  ]
+ },
+ "stage-colour": {
+  "src": "/media/stage-colour.jpg",
+  "width": 1050,
+  "height": 700,
+  "alt": "Early-years children in festive costume on stage",
+  "tags": [
+   "culture"
+  ]
+ },
+ "stage-orange": {
+  "src": "/media/stage-orange.jpg",
+  "width": 1050,
+  "height": 700,
+  "alt": "Students perform on stage at Experience Day",
+  "tags": [
+   "culture"
+  ]
+ },
+ "stage-wide": {
+  "src": "/media/stage-wide.jpg",
+  "width": 1050,
+  "height": 700,
+  "alt": "Students in costume on the Greenwood Hills School stage",
+  "tags": [
+   "culture"
+  ]
+ },
+ "stage-glow": {
+  "src": "/media/stage-glow.jpg",
+  "width": 1050,
+  "height": 700,
+  "alt": "A folk dance in red and black at Experience Day",
+  "tags": [
+   "culture"
+  ]
+ },
+ "stage-ensemble": {
+  "src": "/media/stage-ensemble.jpg",
+  "width": 1050,
+  "height": 700,
+  "alt": "Students in costume on the Greenwood Hills School stage",
+  "tags": [
+   "culture"
+  ]
+ },
+ "stage-pink": {
+  "src": "/media/stage-pink.jpg",
+  "width": 1050,
+  "height": 700,
+  "alt": "Students perform on stage at Experience Day",
+  "tags": [
+   "culture"
+  ]
+ },
+ "stage-acro": {
+  "src": "/media/stage-acro.jpg",
+  "width": 1050,
+  "height": 700,
+  "alt": "A folk dance in red and black at Experience Day",
+  "tags": [
+   "culture"
+  ]
+ },
+ "stage-fire": {
+  "src": "/media/stage-fire.jpg",
+  "width": 1050,
+  "height": 700,
+  "alt": "Students in costume on the Greenwood Hills School stage",
+  "tags": [
+   "culture",
+   "hero"
+  ]
+ },
+ "stage-farewell": {
+  "src": "/media/stage-farewell.jpg",
+  "width": 1050,
+  "height": 700,
+  "alt": "A folk dance in red and black at Experience Day",
+  "tags": [
+   "culture"
+  ]
+ },
+ "stage-white": {
+  "src": "/media/stage-white.jpg",
+  "width": 1050,
+  "height": 700,
+  "alt": "A nukkad natak (street play) on cleanliness",
+  "tags": [
+   "culture"
+  ]
+ },
+ "stage-spot": {
+  "src": "/media/stage-spot.jpg",
+  "width": 1050,
+  "height": 700,
+  "alt": "A Hindi Pakhwara performance in the school courtyard",
+  "tags": [
+   "culture"
+  ]
+ },
+ "stage-yellow": {
+  "src": "/media/stage-yellow.jpg",
+  "width": 1050,
+  "height": 700,
+  "alt": "Early-years children in festive costume on stage",
+  "tags": [
+   "culture"
+  ]
+ },
+ "stage-yellow-2": {
+  "src": "/media/stage-yellow-2.jpg",
+  "width": 1050,
+  "height": 700,
+  "alt": "A Hindi Pakhwara performance in the school courtyard",
+  "tags": [
+   "culture"
+  ]
+ },
+ "stage-red-2": {
+  "src": "/media/stage-red-2.jpg",
+  "width": 1050,
+  "height": 700,
+  "alt": "A folk dance in red and black at Experience Day",
+  "tags": [
+   "culture"
+  ]
+ },
+ "stage-row": {
+  "src": "/media/stage-row.jpg",
+  "width": 1050,
+  "height": 700,
+  "alt": "Students in costume on the Greenwood Hills School stage",
+  "tags": [
+   "culture"
+  ]
+ },
+ "dance-solo": {
+  "src": "/media/dance-solo.jpg",
+  "width": 467,
+  "height": 700,
+  "alt": "Students perform on stage at Experience Day",
+  "tags": [
+   "culture"
+  ]
+ },
+ "dance-practice": {
+  "src": "/media/dance-practice.jpg",
+  "width": 1050,
+  "height": 700,
+  "alt": "A folk dance in red and black at Experience Day",
+  "tags": [
+   "culture"
+  ]
+ },
+ "band": {
+  "src": "/media/band.jpg",
+  "width": 1050,
+  "height": 700,
+  "alt": "Independence Day celebrations in front of the school",
+  "tags": [
+   "culture",
+   "events"
+  ]
+ },
+ "field-dance": {
+  "src": "/media/field-dance.jpg",
+  "width": 1050,
+  "height": 700,
+  "alt": "A folk dance in red and black at Experience Day",
+  "tags": [
+   "culture"
+  ]
+ },
+ "field-dance-2": {
+  "src": "/media/field-dance-2.jpg",
+  "width": 1050,
+  "height": 700,
+  "alt": "Students perform on stage at Experience Day",
+  "tags": [
+   "culture"
+  ]
+ },
+ "field-dance-3": {
+  "src": "/media/field-dance-3.jpg",
+  "width": 1050,
+  "height": 700,
+  "alt": "A Hindi Pakhwara performance in the school courtyard",
+  "tags": [
+   "culture"
+  ]
+ },
+ "field-dance-4": {
+  "src": "/media/field-dance-4.jpg",
+  "width": 1050,
+  "height": 700,
+  "alt": "A nukkad natak (street play) on cleanliness",
+  "tags": [
+   "culture"
+  ]
+ },
+ "field-dance-5": {
+  "src": "/media/field-dance-5.jpg",
+  "width": 1050,
+  "height": 700,
+  "alt": "Early-years children in festive costume on stage",
+  "tags": [
+   "culture"
+  ]
+ },
+ "award-podium": {
+  "src": "/media/award-podium.jpg",
+  "width": 933,
+  "height": 700,
+  "alt": "Two students receive a trophy at an awards ceremony",
+  "tags": [
+   "awards",
+   "sports"
+  ]
+ },
+ "award-certificate": {
+  "src": "/media/award-certificate.jpg",
+  "width": 933,
+  "height": 700,
+  "alt": "A student receives a certificate during Hindi Pakhwara",
+  "tags": [
+   "awards"
+  ]
+ },
+ "award-row": {
+  "src": "/media/award-row.jpg",
+  "width": 1050,
+  "height": 700,
+  "alt": "Chess competition players with their certificates",
+  "tags": [
+   "awards"
+  ]
+ },
+ "award-ranking": {
+  "src": "/media/award-ranking.jpg",
+  "width": 394,
+  "height": 700,
+  "alt": "A student receives a Times Achievers award 2026",
+  "tags": [
+   "awards"
+  ]
+ },
+ "award-conclave": {
+  "src": "/media/award-conclave.jpg",
+  "width": 1049,
+  "height": 700,
+  "alt": "A student is honoured at the Times Achievers awards 2026",
+  "tags": [
+   "awards"
+  ]
+ },
+ "award-conclave-2": {
+  "src": "/media/award-conclave-2.jpg",
+  "width": 1049,
+  "height": 700,
+  "alt": "A student receives a Times Achievers award 2026",
+  "tags": [
+   "awards"
+  ]
+ },
+ "award-stage": {
+  "src": "/media/award-stage.jpg",
+  "width": 1050,
+  "height": 700,
+  "alt": "A student is honoured at the Times Achievers awards 2026",
+  "tags": [
+   "awards"
+  ]
+ },
+ "award-stage-2": {
+  "src": "/media/award-stage-2.jpg",
+  "width": 1050,
+  "height": 700,
+  "alt": "A student receives a Times Achievers award 2026",
+  "tags": [
+   "awards"
+  ]
+ },
+ "award-class": {
+  "src": "/media/award-class.jpg",
+  "width": 1050,
+  "height": 700,
+  "alt": "Cricket teams with their trophies at the DDPSA inter-school tournament",
+  "tags": [
+   "awards"
+  ]
+ },
+ "award-class-2": {
+  "src": "/media/award-class-2.jpg",
+  "width": 1050,
+  "height": 700,
+  "alt": "Students and teachers after the media workshop",
+  "tags": [
+   "awards"
+  ]
+ },
+ "award-handshake": {
+  "src": "/media/award-handshake.jpg",
+  "width": 933,
+  "height": 700,
+  "alt": "A student receives a certificate during Hindi Pakhwara",
+  "tags": [
+   "awards"
+  ]
+ },
+ "award-staff": {
+  "src": "/media/award-staff.jpg",
+  "width": 1050,
+  "height": 700,
+  "alt": "Students and teachers after the media workshop",
+  "tags": [
+   "events"
+  ]
+ },
+ "farewell-pair": {
+  "src": "/media/farewell-pair.jpg",
+  "width": 1050,
+  "height": 700,
+  "alt": "Senior students present their maths models at Experience Day",
+  "tags": [
+   "events"
+  ]
+ },
+ "farewell-walk": {
+  "src": "/media/farewell-walk.jpg",
+  "width": 1050,
+  "height": 700,
+  "alt": "Students perform on stage at Experience Day",
+  "tags": [
+   "events"
+  ]
+ },
+ "farewell-friends": {
+  "src": "/media/farewell-friends.jpg",
+  "width": 1050,
+  "height": 700,
+  "alt": "Students with their satellite-communication model at Experience Day",
+  "tags": [
+   "events"
+  ]
+ },
+ "farewell-arch": {
+  "src": "/media/farewell-arch.jpg",
+  "width": 1050,
+  "height": 700,
+  "alt": "Students in lab coats run the mini lab",
+  "tags": [
+   "events"
+  ]
+ },
+ "farewell-stage": {
+  "src": "/media/farewell-stage.jpg",
+  "width": 467,
+  "height": 700,
+  "alt": "Students perform on stage at Experience Day",
+  "tags": [
+   "events"
+  ]
+ },
+ "farewell-saree": {
+  "src": "/media/farewell-saree.jpg",
+  "width": 467,
+  "height": 700,
+  "alt": "A Hindi Pakhwara performance in the school courtyard",
+  "tags": [
+   "events"
+  ]
+ },
+ "farewell-award": {
+  "src": "/media/farewell-award.jpg",
+  "width": 1050,
+  "height": 700,
+  "alt": "Two students receive a trophy at an awards ceremony",
+  "tags": [
+   "events",
+   "awards"
+  ]
+ },
+ "farewell-class": {
+  "src": "/media/farewell-class.jpg",
+  "width": 1050,
+  "height": 700,
+  "alt": "Cricket teams with their trophies at the DDPSA inter-school tournament",
+  "tags": [
+   "events"
+  ]
+ },
+ "farewell-hall": {
+  "src": "/media/farewell-hall.jpg",
+  "width": 1050,
+  "height": 700,
+  "alt": "Students listen to a talk by Major Abhimanyu",
+  "tags": [
+   "events"
+  ]
+ },
+ "student-tie": {
+  "src": "/media/student-tie.jpg",
+  "width": 965,
+  "height": 1448,
+  "alt": "Students at an English creative-writing and spell-bee competition",
+  "tags": [
+   "students"
+  ]
+ },
+ "student-bag": {
+  "src": "/media/student-bag.jpg",
+  "width": 600,
+  "height": 900,
+  "alt": "Security staff check students at the school gate",
+  "tags": [
+   "students"
+  ]
+ },
+ "students-line": {
+  "src": "/media/students-line.jpg",
+  "width": 2048,
+  "height": 1365,
+  "alt": "A teacher explains a model to students in the biology lab",
+  "tags": [
+   "students"
+  ]
+ },
+ "students-assembly": {
+  "src": "/media/students-assembly.jpg",
+  "width": 1050,
+  "height": 700,
+  "alt": "The whole school in red at morning assembly on the field",
+  "tags": [
+   "students",
+   "events"
+  ]
+ },
+ "guests": {
+  "src": "/media/guests.jpg",
+  "width": 1050,
+  "height": 700,
+  "alt": "Guests at the cricket tournament on the school lawn",
+  "tags": [
+   "events"
+  ]
+ },
+ "leader-principal-2": {
+  "src": "/media/leader-principal-2.jpg",
+  "width": 325,
+  "height": 324,
+  "alt": "Mr. Girish Ahuja, Principal",
+  "tags": [
+   "leadership"
+  ]
+ },
+ "leader-principal": {
+  "src": "/media/leader-principal.jpg",
+  "width": 948,
+  "height": 533,
+  "alt": "Mr. Girish Ahuja, Principal",
+  "tags": [
+   "leadership"
+  ]
+ },
+ "leader-director": {
+  "src": "/media/leader-director.jpg",
+  "width": 325,
+  "height": 488,
+  "alt": "Mrs. Nidhi Nanda, Academic Advisor",
+  "tags": [
+   "leadership"
+  ]
+ },
+ "leader-chairman": {
+  "src": "/media/leader-chairman.jpg",
+  "width": 1066,
+  "height": 1600,
+  "alt": "The Greenwood Hills School crest: Dedicated to Excellence",
+  "tags": [
+   "leadership"
+  ]
+ },
+ "leader-headmistress": {
+  "src": "/media/leader-headmistress.jpg",
+  "width": 1526,
+  "height": 1600,
+  "alt": "The Greenwood Hills School crest: Dedicated to Excellence",
+  "tags": [
+   "leadership"
+  ]
+ },
+ "leader-coordinator": {
+  "src": "/media/leader-coordinator.jpg",
+  "width": 720,
+  "height": 1600,
+  "alt": "The Greenwood Hills School crest: Dedicated to Excellence",
+  "tags": [
+   "leadership"
+  ]
+ },
+ "cbse-certificate": {
+  "src": "/media/cbse-certificate.jpg",
+  "width": 1130,
+  "height": 1600,
+  "alt": "The Greenwood Hills School crest: Dedicated to Excellence",
+  "tags": [
+   "awards"
+  ]
+ },
+ "film-campus": {
+  "src": "/media/film-campus.jpg",
+  "width": 1024,
+  "height": 576,
+  "alt": "The Greenwood Hills School buildings and lawn below the forested Shivalik hills",
+  "tags": [
+   "campus",
+   "film"
+  ]
+ },
+ "film-campus-2": {
+  "src": "/media/film-campus-2.jpg",
+  "width": 622,
+  "height": 350,
+  "alt": "Girls' football on the school ground in front of the main building",
+  "tags": [
+   "campus",
+   "film"
+  ]
+ },
+ "film-lab-teacher": {
+  "src": "/media/film-lab-teacher.jpg",
+  "width": 2048,
+  "height": 1152,
+  "alt": "A teacher explains a model to students in the biology lab",
+  "tags": [
+   "academics",
+   "labs",
+   "film"
+  ]
+ },
+ "film-drama": {
+  "src": "/media/film-drama.jpg",
+  "width": 1050,
+  "height": 591,
+  "alt": "A nukkad natak (street play) on cleanliness",
+  "tags": [
+   "culture",
+   "film"
+  ]
+ },
+ "film-kg": {
+  "src": "/media/film-kg.jpg",
+  "width": 1050,
+  "height": 591,
+  "alt": "Early-years children in festive costume on stage",
+  "tags": [
+   "kindergarten",
+   "film"
+  ]
+ },
+ "film-badminton": {
+  "src": "/media/film-badminton.jpg",
+  "width": 1200,
+  "height": 675,
+  "alt": "Basketball practice on the school court beside the classroom blocks",
+  "tags": [
+   "sports",
+   "film"
+  ]
+ },
+ "film-lab-hands": {
+  "src": "/media/film-lab-hands.jpg",
+  "width": 1536,
+  "height": 864,
+  "alt": "Students build circuits with their teacher in the physics lab",
+  "tags": [
+   "academics",
+   "labs",
+   "film"
+  ]
+ },
+ "film-lab-beaker": {
+  "src": "/media/film-lab-beaker.jpg",
+  "width": 1536,
+  "height": 864,
+  "alt": "Students in lab coats at work in the chemistry lab",
+  "tags": [
+   "academics",
+   "labs",
+   "film"
+  ]
+ },
+ "film-lab-pour": {
+  "src": "/media/film-lab-pour.jpg",
+  "width": 1050,
+  "height": 591,
+  "alt": "Students in lab coats run the mini lab",
+  "tags": [
+   "academics",
+   "labs",
+   "film"
+  ]
+ },
+ "film-guitar": {
+  "src": "/media/film-guitar.jpg",
+  "width": 1050,
+  "height": 591,
+  "alt": "Independence Day celebrations in front of the school",
+  "tags": [
+   "culture",
+   "music",
+   "film"
+  ]
+ },
+ "film-keys": {
+  "src": "/media/film-keys.jpg",
+  "width": 2048,
+  "height": 1152,
+  "alt": "Students in blazers at the computers in the computer lab",
+  "tags": [
+   "academics",
+   "technology",
+   "film"
+  ]
+ },
+ "film-badminton-2": {
+  "src": "/media/film-badminton-2.jpg",
+  "width": 1200,
+  "height": 675,
+  "alt": "A fencing bout at a Fencing Association of Uttarakhand event",
+  "tags": [
+   "sports",
+   "film"
+  ]
+ },
+ "film-cricket": {
+  "src": "/media/film-cricket.jpg",
+  "width": 1200,
+  "height": 675,
+  "alt": "A cricket match on the 60,000 sq ft school ground",
+  "tags": [
+   "sports",
+   "film"
+  ]
+ },
+ "film-header": {
+  "src": "/media/film-header.jpg",
+  "width": 1050,
+  "height": 591,
+  "alt": "Teams line up at the DDPSA inter-school cricket tournament",
+  "tags": [
+   "sports",
+   "film"
+  ]
+ },
+ "film-run": {
+  "src": "/media/film-run.jpg",
+  "width": 1200,
+  "height": 675,
+  "alt": "Students in helmets and pads line up for roller skating",
+  "tags": [
+   "sports",
+   "film"
+  ]
+ },
+ "film-football": {
+  "src": "/media/film-football.jpg",
+  "width": 622,
+  "height": 350,
+  "alt": "Girls' football on the school ground in front of the main building",
+  "tags": [
+   "sports",
+   "film"
+  ]
+ },
+ "film-play": {
+  "src": "/media/film-play.jpg",
+  "width": 1200,
+  "height": 675,
+  "alt": "Taekwondo practice in white uniforms on the school court",
+  "tags": [
+   "sports",
+   "film"
+  ]
+ },
+ "d-stage-kindergarten": {
+  "src": "/media/d-stage-kindergarten.jpg",
+  "width": 560,
+  "height": 700,
+  "alt": "Early-years children show the rakhi plate they made",
+  "tags": [
+   "kindergarten"
+  ]
+ },
+ "d-stage-primary": {
+  "src": "/media/d-stage-primary.jpg",
+  "width": 1200,
+  "height": 1500,
+  "alt": "Primary students writing at their desks",
+  "tags": [
+   "academics"
+  ]
+ },
+ "d-stage-middle": {
+  "src": "/media/d-stage-middle.jpg",
+  "width": 1086,
+  "height": 1358,
+  "alt": "Students at an English creative-writing and spell-bee competition",
+  "tags": [
+   "academics"
+  ]
+ },
+ "d-stage-senior": {
+  "src": "/media/d-stage-senior.jpg",
+  "width": 819,
+  "height": 1024,
+  "alt": "Students in lab coats at work in the chemistry lab",
+  "tags": [
+   "academics",
+   "labs"
+  ]
+ },
+ "e-adm-classroom": {
+  "src": "/media/e-adm-classroom.jpg",
+  "width": 1050,
+  "height": 525,
+  "alt": "Students at work in a bright classroom",
+  "tags": [
+   "academics"
+  ]
+ },
+ "day-study": {
+  "src": "/media/day-study.jpg",
+  "width": 1820,
+  "height": 1365,
+  "alt": "Students reading in the school library",
+  "tags": [
+   "academics",
+   "library"
+  ]
+ },
+ "e-day-study": {
+  "src": "/media/e-day-study.jpg",
+  "width": 1067,
+  "height": 1600,
+  "alt": "Primary students writing at their desks",
+  "tags": [
+   "academics"
+  ]
+ },
+ "bus-fleet": {
+  "src": "/media/bus-fleet.jpg",
+  "width": 1200,
+  "height": 800,
+  "alt": "The school's yellow bus fleet parked on campus",
+  "tags": [
+   "transport"
+  ]
+ },
+ "bus-gps": {
+  "src": "/media/bus-gps.jpg",
+  "width": 1200,
+  "height": 800,
+  "alt": "Live GPS tracking of a school bus on a phone",
+  "tags": [
+   "transport",
+   "safety"
+  ]
+ },
+ "cctv": {
+  "src": "/media/cctv.jpg",
+  "width": 1200,
+  "height": 800,
+  "alt": "A CCTV camera on the school campus",
+  "tags": [
+   "safety"
+  ]
+ },
+ "gate-security": {
+  "src": "/media/gate-security.jpg",
+  "width": 1200,
+  "height": 800,
+  "alt": "Security staff check students at the school gate",
+  "tags": [
+   "safety"
+  ]
+ },
+ "lab-chemistry-room": {
+  "src": "/media/lab-chemistry-room.jpg",
+  "width": 2048,
+  "height": 1365,
+  "alt": "The chemistry laboratory",
+  "tags": [
+   "academics",
+   "labs"
+  ]
+ },
+ "lab-biology": {
+  "src": "/media/lab-biology.jpg",
+  "width": 2048,
+  "height": 1365,
+  "alt": "A teacher explains a model to students in the biology lab",
+  "tags": [
+   "academics",
+   "labs"
+  ]
+ },
+ "lab-physics": {
+  "src": "/media/lab-physics.jpg",
+  "width": 1536,
+  "height": 1024,
+  "alt": "Students build circuits with their teacher in the physics lab",
+  "tags": [
+   "academics",
+   "labs"
+  ]
+ },
+ "lab-experiment": {
+  "src": "/media/lab-experiment.jpg",
+  "width": 476,
+  "height": 317,
+  "alt": "Students working at an experiment in the lab",
+  "tags": [
+   "academics",
+   "labs"
+  ]
+ },
+ "computer-lab": {
+  "src": "/media/computer-lab.jpg",
+  "width": 2048,
+  "height": 1365,
+  "alt": "Students in blazers at the computers in the computer lab",
+  "tags": [
+   "academics",
+   "technology"
+  ]
+ },
+ "sport-cricket": {
+  "src": "/media/sport-cricket.jpg",
+  "width": 1200,
+  "height": 800,
+  "alt": "A cricket match on the 60,000 sq ft school ground",
+  "tags": [
+   "sports"
+  ]
+ },
+ "sport-fencing": {
+  "src": "/media/sport-fencing.jpg",
+  "width": 1200,
+  "height": 800,
+  "alt": "A fencing bout at a Fencing Association of Uttarakhand event",
+  "tags": [
+   "sports"
+  ]
+ },
+ "sport-skating": {
+  "src": "/media/sport-skating.jpg",
+  "width": 1200,
+  "height": 800,
+  "alt": "Students in helmets and pads line up for roller skating",
+  "tags": [
+   "sports"
+  ]
+ },
+ "sport-taekwondo": {
+  "src": "/media/sport-taekwondo.jpg",
+  "width": 1200,
+  "height": 800,
+  "alt": "Taekwondo practice in white uniforms on the school court",
+  "tags": [
+   "sports"
+  ]
+ },
+ "sport-chess": {
+  "src": "/media/sport-chess.jpg",
+  "width": 1050,
+  "height": 700,
+  "alt": "A student plays at the school chess competition",
+  "tags": [
+   "sports"
+  ]
+ },
+ "sport-football-ground": {
+  "src": "/media/sport-football-ground.jpg",
+  "width": 580,
+  "height": 387,
+  "alt": "Girls' football on the school ground in front of the main building",
+  "tags": [
+   "sports",
+   "campus"
+  ]
+ },
+ "event-science": {
+  "src": "/media/event-science.jpg",
+  "width": 1050,
+  "height": 700,
+  "alt": "Visitors at the biology department's science exhibition",
+  "tags": [
+   "events",
+   "academics"
+  ]
+ },
+ "event-models": {
+  "src": "/media/event-models.jpg",
+  "width": 1050,
+  "height": 700,
+  "alt": "Senior students present their maths models at Experience Day",
+  "tags": [
+   "events",
+   "academics"
+  ]
+ },
+ "event-ptm": {
+  "src": "/media/event-ptm.jpg",
+  "width": 1050,
+  "height": 700,
+  "alt": "Parents at a parent–teacher meeting presentation",
+  "tags": [
+   "events"
+  ]
+ },
+ "event-trees": {
+  "src": "/media/event-trees.jpg",
+  "width": 1050,
+  "height": 700,
+  "alt": "Students and staff at the tree plantation drive",
+  "tags": [
+   "events"
+  ]
+ },
+ "event-talk": {
+  "src": "/media/event-talk.jpg",
+  "width": 1050,
+  "height": 700,
+  "alt": "Students listen to a talk by Major Abhimanyu",
+  "tags": [
+   "events"
+  ]
+ },
+ "event-hindi": {
+  "src": "/media/event-hindi.jpg",
+  "width": 1050,
+  "height": 700,
+  "alt": "A Hindi Pakhwara performance in the school courtyard",
+  "tags": [
+   "events",
+   "culture"
+  ]
+ },
+ "students-writing": {
+  "src": "/media/students-writing.jpg",
+  "width": 1086,
+  "height": 1448,
+  "alt": "Students at an English creative-writing and spell-bee competition",
+  "tags": [
+   "academics"
+  ]
+ },
+ "students-activity": {
+  "src": "/media/students-activity.jpg",
+  "width": 1536,
+  "height": 2048,
+  "alt": "Students at work during an activity in class",
+  "tags": [
+   "academics"
+  ]
+ },
+ "leader-advisor": {
+  "src": "/media/leader-advisor.jpg",
+  "width": 325,
+  "height": 488,
+  "alt": "Mrs. Nidhi Nanda, Academic Advisor",
+  "tags": [
+   "leadership"
+  ]
+ },
+ "crest": {
+  "src": "/media/crest.jpg",
+  "width": 1573,
+  "height": 1573,
+  "alt": "The Greenwood Hills School crest: Dedicated to Excellence",
+  "tags": [
+   "brand"
+  ]
+ }
+}

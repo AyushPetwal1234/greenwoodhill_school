@@ -1,0 +1,266 @@
+/* Direction B · items carried over from the old site: student login, newsletter, transport detail, leadership team. */
+
+/* Mobile menu sits under the floating nav bar so the close button stays reachable. */
+.dir-b .b-menu {
+  z-index: 79;
+}
+
+/* Student login (nav) */
+.dir-b .b-login {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 42px;
+  min-height: 42px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: var(--hair);
+  background: var(--sage);
+  color: var(--green-d);
+  font-weight: 500;
+  font-size: 14px;
+  white-space: nowrap;
+  transition:
+    background-color 0.25s,
+    transform 0.4s var(--ease-spring);
+}
+.dir-b .b-login:hover,
+.dir-b .b-login:focus-visible {
+  background: #cfe0d5;
+  transform: translateY(-1px);
+}
+
+/* Newsletter (footer) */
+.dir-b .nl {
+  display: grid;
+  /* one shrinkable column on phones: an auto column grew to the email field's min-content and pushed Subscribe past the card */
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px 40px;
+  align-items: center;
+  padding: clamp(20px, 2.4vw, 32px);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+@media (min-width: 900px) {
+  .dir-b .nl {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  }
+}
+.dir-b .nl-field {
+  display: flex;
+  gap: 8px;
+  padding: 6px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 12px 30px -18px rgba(0, 0, 0, 0.6);
+  transition: box-shadow 0.25s;
+}
+.dir-b .nl-field:focus-within {
+  box-shadow:
+    0 0 0 3px rgba(242, 193, 78, 0.55),
+    0 12px 30px -18px rgba(0, 0, 0, 0.6);
+}
+.dir-b .nl-field[data-invalid="true"] {
+  box-shadow: 0 0 0 3px rgba(239, 97, 54, 0.6);
+}
+.dir-b .nl-field input {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+  outline: none;
+}
+.dir-b .nl-field input::placeholder {
+  color: #7b8a81;
+}
+.dir-b .nl-done {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 16px 10px 10px;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+}
+.dir-b .nl-stamp {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--sun);
+  color: var(--green-d);
+  animation: nl-pop 0.7s var(--ease-spring) both;
+}
+@keyframes nl-pop {
+  0% {
+    transform: scale(0) rotate(-40deg);
+  }
+  100% {
+    transform: scale(1) rotate(0);
+  }
+}
+.dir-b .nl-confetti i {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 2px;
+  left: 22px;
+  top: 22px;
+  opacity: 0;
+  animation: nl-burst 0.9s ease-out forwards;
+}
+@keyframes nl-burst {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy)) rotate(200deg);
+  }
+}
+
+/* Transport detail strip (day boarding) */
+.dir-b .tp-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  margin-top: 8px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: var(--sage);
+  color: var(--green-d);
+  font-size: 13.5px;
+  font-weight: 500;
+}
+.dir-b .tp-toggle svg {
+  transition: transform 0.4s var(--ease-spring);
+}
+.dir-b .tp-toggle[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+.dir-b .tp-panel {
+  border-radius: 20px;
+  background: #fff;
+  border: var(--hair);
+  box-shadow: var(--soft);
+  overflow: hidden;
+}
+.dir-b .tp-grid {
+  display: grid;
+  gap: 20px 32px;
+  padding: clamp(18px, 2.2vw, 32px);
+}
+@media (min-width: 900px) {
+  .dir-b .tp-grid {
+    grid-template-columns: minmax(240px, 0.8fr) minmax(0, 2fr);
+  }
+}
+.dir-b .tp-safety {
+  display: grid;
+  gap: 10px 20px;
+}
+@media (min-width: 640px) {
+  .dir-b .tp-safety {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.dir-b .tp-safety li {
+  display: flex;
+  gap: 10px;
+  font-size: 14.5px;
+  line-height: 1.45;
+}
+.dir-b .tp-safety li::before {
+  content: "";
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+  border-radius: 50%;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230E5C3E' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12 4 4 8-8'/%3E%3C/svg%3E")
+      center / 12px no-repeat,
+    var(--sage);
+}
+
+/* Leadership team card (discover) */
+.dir-b .lt-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 16px 10px 10px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px dashed rgba(19, 38, 29, 0.18);
+}
+.dir-b .lt-mono {
+  flex: none;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(150deg, var(--sage), var(--sand));
+  color: var(--green-d);
+  font-family: var(--font-instrument), sans-serif;
+  font-weight: 600;
+  font-size: 18px;
+  letter-spacing: 0.02em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dir-b .nl-stamp,
+  .dir-b .nl-confetti i {
+    animation: none;
+  }
+  .dir-b .nl-confetti {
+    display: none;
+  }
+}
+
+/* ── Leader's desk message (native <dialog>, opened from Discover) ── */
+.dir-b .b-desk { font: inherit; color: inherit; cursor: pointer; width: 100%; }
+html.b-desk-open { overflow: hidden; }
+.dir-b .b-deskdlg {
+  width: min(880px, calc(100vw - 32px));
+  max-height: min(86svh, 760px);
+  margin: auto;
+  padding: 0;
+  border: 2px solid var(--ink);
+  border-radius: 28px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 8px 8px 0 var(--ink), var(--soft-lg);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.dir-b .b-deskdlg[open] { animation: b-deskdlg-in 0.42s cubic-bezier(0.22, 1.2, 0.36, 1) both; }
+.dir-b .b-deskdlg::backdrop { background: rgba(19, 38, 29, 0.55); backdrop-filter: blur(6px); }
+@keyframes b-deskdlg-in { from { opacity: 0; transform: translateY(24px) scale(0.97); } }
+@media (prefers-reduced-motion: reduce) { .dir-b .b-deskdlg[open] { animation: none; } }
+.dir-b .b-deskdlg__in { position: relative; display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 32px; padding: 32px; }
+.dir-b .b-deskdlg__img { position: relative; aspect-ratio: 4 / 5; overflow: hidden; border: 2px solid var(--ink); border-radius: 20px; align-self: start; background: var(--sage); }
+.dir-b .b-deskdlg__q { margin: 22px 0 18px; padding-left: 16px; border-left: 4px solid var(--sun); font-size: clamp(18px, 1.6vw, 22px); line-height: 1.35; font-weight: 500; }
+.dir-b .b-deskdlg__p { margin-top: 12px; line-height: 1.6; color: var(--ink-2); max-width: 60ch; }
+.dir-b .b-deskdlg__x {
+  position: absolute; top: 14px; right: 14px; width: 44px; height: 44px; border-radius: 999px;
+  border: 2px solid var(--ink); background: var(--chalk); font-size: 26px; line-height: 1; cursor: pointer;
+}
+.dir-b .b-deskdlg__x:hover { background: var(--sun); }
+.dir-b .b-deskdlg__x:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+@media (max-width: 760px) {
+  .dir-b .b-deskdlg__in { grid-template-columns: 1fr; gap: 20px; padding: 22px 20px 26px; }
+  .dir-b .b-deskdlg__img { width: 132px; }
+  .dir-b .b-deskdlg__txt { padding-right: 0; }
+}

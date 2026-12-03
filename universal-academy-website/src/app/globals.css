@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+/* Shared base. Each direction scopes its own tokens under .dir-a / .dir-b / .dir-c. */
+@theme inline {
+  --font-mono: var(--font-plex-mono);
+  --color-ua-green: #018349;
+  --color-ua-orange: #ef6136;
+  --color-ua-gold: #d39550;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: #0c1210;
+  color: #f4f6f4;
+  overflow-x: clip;
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+:focus-visible {
+  outline: 2px solid #ef6136;
+  outline-offset: 3px;
+}
+
+img,
+video {
+  max-width: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,53 @@
+/**
+ * Cloudflare Workers deploy of the demo (OpenNext). `npm run deploy` builds and deploys it to
+ * https://ua-demo.<account subdomain>.workers.dev. See docs/CLOUDFLARE.md.
+ */
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ua-demo",
+  // Wraps .open-next/worker.js: serves the campus film from KV, guards the inbox, adds X-Robots-Tag.
+  "main": "cloudflare/worker.js",
+  "compatibility_date": "2026-11-04",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    {
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "ua-demo"
+    }
+  ],
+  // Demo runtime data (homework, submissions, alumni, uploads): table `docs`, see src/lib/demo-store.ts and
+  // cloudflare/migrations/. Strongly consistent, so the teacher's homework is in the student portal on the next load.
+  "d1_databases": [
+    {
+      "binding": "UA_DB",
+      "database_name": "ua-demo-data",
+      "database_id": "8a91950d-758a-4814-ba5b-e894a4d9c49c",
+      "migrations_dir": "cloudflare/migrations"
+    }
+  ],
+  // The campus film in ≤20 MiB chunks (scripts/cf-upload-film.mjs), served by cloudflare/worker.js.
+  "kv_namespaces": [
+    {
+      "binding": "UA_DATA",
+      "id": "e95ed400e46d40f385e4b818f6096e4b"
+    }
+  ],
+  // next/image optimisation through Cloudflare Images (OpenNext handles /_next/image with this binding).
+  "images": {
+    "binding": "IMAGES"
+  },
+  "vars": {
+    "ALUMNI_SECURE_COOKIE": "1"
+  },
+  // Secrets (set with `npx wrangler secret put NAME`, never in this file): INBOX_PASSWORD,
+  // STUDENT_SESSION_SECRET, TEACHER_SESSION_SECRET, ALUMNI_SESSION_SECRET.
+  "observability": {
+    "enabled": true
+  }
+}

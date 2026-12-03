@@ -1,0 +1,238 @@
+/* Final 2 hero mockups: shared bits. Every mockup lives under .mk; base styles are the END state, keyframes only set the start. */
+.dir-e main > section.mk {
+  margin-top: 0;
+}
+.mk {
+  --mk-h: calc(100svh - var(--e-hdr));
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  isolation: isolate;
+}
+.mk [data-in] {
+  animation-fill-mode: both;
+  animation-timing-function: cubic-bezier(0.22, 0.8, 0.2, 1);
+}
+
+/* headline: two lines, sized from its own box so it never wraps */
+.mk-fit {
+  container-type: inline-size;
+  width: 100%;
+}
+.mk-h1 {
+  display: block;
+  font-family: var(--e-display);
+  font-weight: 500;
+  font-variation-settings: "SOFT" 0, "opsz" 144;
+  font-size: clamp(28px, calc(100cqw / 10.1), var(--mk-h1-max, 120px));
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  text-align: center;
+  white-space: nowrap;
+}
+.mk-ln {
+  display: block;
+  overflow: hidden;
+  padding-block: 0.04em 0.12em;
+  margin-block: -0.04em -0.12em;
+}
+.mk-ln > span {
+  display: block;
+  animation: mk-rise 0.9s var(--d, 0s) both;
+}
+.mk-ln:nth-child(2) > span {
+  animation-delay: calc(var(--d, 0s) + 0.12s);
+}
+@keyframes mk-rise {
+  from {
+    transform: translateY(105%);
+  }
+}
+@keyframes mk-fade {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+.mk-ctas {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.mk-ctas .e-btn {
+  min-height: 52px;
+  padding-inline: 26px;
+}
+
+/* credentials: one quiet line */
+.mk-creds {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: currentColor;
+  opacity: 0.8;
+}
+.mk-creds i {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.6;
+}
+.mk-dot {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin-left: 7px;
+  border-radius: 50%;
+  background: #f2a413;
+  vertical-align: 0.12em;
+}
+.mk-eyebrow span {
+  display: block;
+}
+@media (min-width: 700px) {
+  .mk-eyebrow span {
+    display: inline;
+  }
+  .mk-eyebrow span + span::before {
+    content: " · ";
+  }
+}
+@media (max-width: 519px) {
+  .mk-creds i {
+    display: none;
+  }
+}
+.mk-eyebrow {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+/* skip: end state straight away (looping motion is not marked data-in, so it keeps going) */
+.mk.is-skipped [data-in],
+.mk.is-skipped [data-in] > span {
+  animation-duration: 0.001s !important;
+  animation-delay: 0s !important;
+}
+.mk.is-skipped .mk-curtain {
+  display: none;
+}
+
+/* the page picks up here */
+.mk-continue {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding: 28px var(--e-gut);
+  background: var(--e-paper-2);
+  color: var(--e-muted);
+  font-size: 14px;
+}
+.mk-continue a {
+  font-weight: 700;
+  color: var(--e-green);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mk *,
+  .mk *::before,
+  .mk *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .mk-curtain {
+    display: none !important;
+  }
+}
+
+/* index page */
+.mk-index {
+  padding: clamp(32px, 6vw, 80px) var(--e-gut);
+  max-width: 1280px;
+  margin-inline: auto;
+}
+.mk-index h1 {
+  font-family: var(--e-display);
+  font-weight: 500;
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--e-ink-d);
+}
+.mk-index > p {
+  margin-top: 12px;
+  max-width: 60ch;
+  color: var(--e-muted);
+}
+.mk-round {
+  margin-top: 40px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--e-muted);
+}
+.mk-cards {
+  display: grid;
+  gap: 16px;
+  margin-top: 14px;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 860px) {
+  .mk-cards {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+.mk-cards > li {
+  display: grid;
+}
+.mk-card {
+  display: grid;
+  gap: 10px;
+  grid-template-rows: auto auto 1fr auto;
+  align-content: start;
+  height: 100%;
+  padding: 24px;
+  border: 1px solid var(--e-line);
+  background: #fff;
+  text-decoration: none;
+  transition: border-color 0.2s, transform 0.3s;
+}
+.mk-card:hover {
+  border-color: var(--e-green);
+  transform: translateY(-2px);
+}
+.mk-card b {
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--e-orange-d);
+}
+.mk-card h2 {
+  font-family: var(--e-display);
+  font-weight: 500;
+  font-size: 1.7rem;
+  line-height: 1.1;
+  color: var(--e-ink-d);
+}
+.mk-card p {
+  color: var(--e-muted);
+}
+.mk-card span {
+  margin-top: 6px;
+  font-weight: 700;
+  color: var(--e-green);
+}

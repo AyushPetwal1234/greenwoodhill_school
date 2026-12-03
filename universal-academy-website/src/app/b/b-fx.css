@@ -1,0 +1,194 @@
+/*
+ * Direction B · hover & focus effects ("Soft daylight": playful but calm).
+ * Works with the shared cursor engine: magnetic elements are moved with `translate` (never set it here);
+ * spot elements get --mx/--my (px) and --px/--py (−0.5…0.5) plus .ux-is-near while the pointer is over them.
+ * Transform and opacity only. Unlayered on purpose so it beats b.css (which sits in @layer components).
+ */
+
+@media (hover: hover) and (pointer: fine) {
+  /* ── Buttons: springy lift, squishy press, arrow nudge ── */
+  .dir-b :where(.b-btn, .b-round, .film-pill) {
+    transition:
+      transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
+      box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+      background-color 0.25s;
+  }
+  .dir-b .b-btn:is(:hover, :focus-visible),
+  .dir-b .film-pill:is(:hover, :focus-visible) {
+    transform: translateY(-2px) scale(1.02);
+  }
+  .dir-b .b-round:is(:hover, :focus-visible) {
+    transform: translateY(-2px) scale(1.06);
+  }
+  .dir-b :is(.b-btn, .b-round, .film-pill):active {
+    transform: translateY(1px) scale(0.95);
+    transition-duration: 0.12s;
+  }
+  .dir-b .b-btn svg,
+  .dir-b .film-pill i {
+    transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .dir-b .b-btn:is(:hover, :focus-visible) .b-btn-in > svg:last-child {
+    transform: translate(3px, -1px);
+  }
+  .dir-b .film-pill:is(:hover, :focus-visible) i {
+    transform: scale(1.12);
+  }
+
+  /* ── Cards: gentle 3D tilt toward the pointer + a glossy sheen that follows it ── */
+  .dir-b :is(.ach-card, .icard, .soc, .dcard, .ev-card, .b-desk, .gal-thumb, .bubble) {
+    transition:
+      transform 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .dir-b :is(.ach-card, .icard, .soc, .dcard, .ev-card, .b-desk, .bubble).ux-is-near {
+    transform: perspective(900px) rotateX(calc(var(--py, 0) * -7deg)) rotateY(calc(var(--px, 0) * 7deg)) translateY(-3px);
+    transition-duration: 0.25s;
+    box-shadow: var(--soft-lg);
+  }
+  .dir-b :is(.ach-card, .icard, .soc, .dcard, .ev-card, .b-desk, .bubble):focus-visible,
+  .dir-b :focus-visible > :is(.ach-card, .icard, .soc, .dcard, .ev-card) {
+    transform: translateY(-3px);
+    box-shadow: var(--soft-lg);
+  }
+
+  /* Sheen: a soft light disc moved by transform (no repaint of the card itself). */
+  .dir-b :is(.ach-card, .icard, .soc, .dcard, .ev-card, .b-desk, .gal-feature) {
+    position: relative;
+    overflow: hidden;
+  }
+  .dir-b :is(.ach-card, .soc, .dcard, .ev-card, .b-desk, .gal-feature, .icard)::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 5;
+    width: 360px;
+    height: 360px;
+    margin: -180px 0 0 -180px;
+    border-radius: 50%;
+    pointer-events: none;
+    background: radial-gradient(closest-side, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.12) 55%, transparent);
+    mix-blend-mode: soft-light;
+    opacity: 0;
+    transform: translate(var(--mx, 50%), var(--my, 50%));
+    transition: opacity 0.4s;
+  }
+  .dir-b :is(.ach-card, .soc, .dcard, .ev-card, .b-desk, .gal-feature, .icard).ux-is-near::after {
+    opacity: 1;
+  }
+  .dir-b :is(.soc, .dcard, .b-desk).ux-is-near::after {
+    mix-blend-mode: normal;
+    background: radial-gradient(closest-side, rgba(242, 193, 78, 0.16), transparent);
+  }
+  /* .icard already uses ::before for its legibility gradient; keep that under the sheen. */
+  .dir-b .icard > .icard-body {
+    z-index: 6;
+  }
+
+  /* Images inside cards breathe in a touch */
+  .dir-b :is(.ach-card, .icard, .ev-card, .rw-card, .gal-thumb) img {
+    transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .dir-b :is(.ach-card, .icard, .ev-card, .rw-card, .gal-thumb):is(.ux-is-near, :focus-visible) img,
+  .dir-b :focus-visible > .icard img {
+    transform: scale(1.04);
+  }
+  .dir-b .dcard .dcard-art svg {
+    transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .dir-b .dcard:is(.ux-is-near, :focus-within) .dcard-art svg {
+    transform: scale(1.04);
+  }
+
+  /* Rewards frames: motion owns their transform (drag + snap), so only the image and pin react. */
+  .dir-b .rw-card .rw-pin {
+    transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .dir-b .rw-card:is(.ux-is-near, :focus-visible) .rw-pin {
+    transform: scale(1.5);
+  }
+
+  /* ── Gallery: neighbours dim while one thumbnail is hovered ── */
+  .dir-b .gal-thumbs:has(.gal-thumb:is(:hover, :focus-visible)) .gal-thumb:not(:hover, :focus-visible) {
+    opacity: 0.4;
+  }
+  .dir-b .gal-thumb:is(:hover, :focus-visible) {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+  .dir-b .gal-feature.ux-is-near .gal-slide img {
+    transform: scale(1.04);
+    transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  /* ── Social tiles: icon pops ── */
+  .dir-b .soc-ico {
+    transition: transform 0.5s cubic-bezier(0.34, 1.8, 0.64, 1);
+  }
+  .dir-b .soc:is(:hover, :focus-visible) .soc-ico {
+    transform: scale(1.14) rotate(-8deg);
+  }
+  .dir-b .soc svg:last-child {
+    transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .dir-b .soc:is(:hover, :focus-visible) > svg:last-child {
+    transform: translate(2px, -2px);
+  }
+
+  /* ── Text links: a wavy underline that draws in ── */
+  .dir-b :is(.ft-link, .ft-btn, .b-wavy) {
+    position: relative;
+  }
+  .dir-b :is(.ft-link, .ft-btn, .b-wavy)::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 4px;
+    height: 6px;
+    pointer-events: none;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='6' viewBox='0 0 16 6'%3E%3Cpath d='M0 3 Q4 0 8 3 T16 3' fill='none' stroke='%23F2C14E' stroke-width='1.6'/%3E%3C/svg%3E")
+      repeat-x 0 50% / 16px 6px;
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .dir-b :is(.ft-link, .ft-btn, .b-wavy):is(:hover, :focus-visible)::after {
+    transform: scaleX(1);
+  }
+  /* The old nudge on footer links moved layout-adjacent text; keep them still now that the wave signals hover. */
+  .dir-b :is(.ft-link, .ft-btn):hover {
+    transform: none;
+  }
+  .dir-b .b-wavy-green::after {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='6' viewBox='0 0 16 6'%3E%3Cpath d='M0 3 Q4 0 8 3 T16 3' fill='none' stroke='%23018349' stroke-width='1.6'/%3E%3C/svg%3E");
+  }
+
+  /* Nav links: soft pill already; add a tiny lift */
+  .dir-b .b-nav-links :is(a, button) {
+    transition:
+      background-color 0.25s,
+      transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .dir-b .b-nav-links :is(a, button):is(:hover, :focus-visible) {
+    transform: translateY(-1px);
+  }
+
+  /* Map card: pin hops */
+  .dir-b .map-card svg g[transform] {
+    transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+}
+
+/* Off switch */
+@media (prefers-reduced-motion: reduce) {
+  .dir-b :is(.b-btn, .b-round, .film-pill, .ach-card, .icard, .soc, .dcard, .ev-card, .b-desk, .gal-thumb, .bubble, .soc-ico, .rw-pin),
+  .dir-b :is(.ach-card, .icard, .ev-card, .rw-card, .gal-thumb, .dcard-art) :is(img, svg) {
+    transition: none !important;
+    transform: none !important;
+  }
+  .dir-b :is(.ach-card, .soc, .dcard, .ev-card, .b-desk, .gal-feature, .icard)::after {
+    display: none;
+  }
+}

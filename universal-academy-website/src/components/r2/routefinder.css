@@ -1,0 +1,307 @@
+/* =========================================================
+   RouteFinder: the real map (MapLibre, lazy), its still picture, the bus, the boarding pass
+   Optional skin variables: --r2-route-1..5 (route colours)
+   The map colours come from --r2-bg --r2-ink --r2-accent ... read when the map starts (see map/palette.ts).
+   ========================================================= */
+.rfx {
+  --rf-land: color-mix(in srgb, var(--b) 52%, #ecdfc2);
+  --rf-bus: #f4b81d;
+}
+
+/* ---------- route chips ---------- */
+.rfx-chips {
+  margin: 0 -4px;
+  padding: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  scroll-snap-type: x proximity;
+}
+.rfx-chips::-webkit-scrollbar { display: none; }
+.rfx-chips-track {
+  --cw: 148px;
+  --gap: 8px;
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: var(--cw);
+  gap: var(--gap);
+  width: max-content;
+}
+@container r2m (min-width: 700px) {
+  .rfx-chips-track { --cw: calc((100% - 4 * var(--gap)) / 5); width: 100%; grid-auto-columns: 1fr; }
+}
+.rfx-chip-ind {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--i) * (var(--cw) + var(--gap)));
+  width: var(--cw);
+  background: color-mix(in srgb, var(--c) 15%, var(--b));
+  border-radius: var(--rad-s);
+  box-shadow: 0 0 0 1.5px var(--c), 0 12px 24px -14px var(--c);
+  transition: left 0.5s cubic-bezier(0.3, 1.25, 0.4, 1), background 0.3s, box-shadow 0.3s;
+}
+.rfx-chip {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 2px;
+  min-height: 80px;
+  padding: 10px 12px;
+  color: var(--i);
+  font: inherit;
+  text-align: left;
+  background: color-mix(in srgb, var(--b) 78%, transparent);
+  border: 1px solid var(--l);
+  border-radius: var(--rad-s);
+  cursor: pointer;
+  scroll-snap-align: center;
+  transition: transform 0.2s, border-color 0.2s, background 0.2s;
+}
+.rfx-chip:hover { transform: translateY(-2px); }
+.rfx-chip[aria-checked="true"] { background: transparent; border-color: transparent; }
+.rfx-chip i { display: block; width: 26px; height: 5px; margin-bottom: 3px; background: var(--c); border-radius: 99px; }
+.rfx-chip-code { font-family: var(--fd); font-size: 18px; font-weight: 650; line-height: 1.1; }
+.rfx-chip-name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; color: var(--m); font-size: 12.5px; line-height: 1.25; }
+.rfx-chip-n { color: var(--m); font-size: 12px; font-variant-numeric: tabular-nums; }
+.r2-rf--compact .rfx-chip { min-height: 60px; }
+.r2-rf--compact .rfx-chip-name { display: none; }
+
+/* ---------- the map ---------- */
+.r2.rfx .r2-rf-mapcol { display: flex; flex-direction: column; gap: 10px; }
+.rfx-map {
+  position: relative;
+  width: 100%;
+  min-height: clamp(400px, 56svh, 600px);
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--rf-land);
+  border: 1px solid var(--l);
+  border-radius: var(--rad);
+  box-shadow: var(--sh);
+}
+@container r2m (min-width: 820px) {
+  .r2.rfx:not(.r2-rf--compact) .r2-rf-grid { align-items: stretch; }
+  .rfx:not(.r2-rf--compact) .rfx-map { flex: 1 1 auto; min-height: 560px; }
+}
+.rfx-gl, .rfx-map > .rfx-gl.maplibregl-map { position: absolute; inset: 0; z-index: 0; }
+.rfx-gl .maplibregl-canvas { outline: none; }
+.rfx-gl .maplibregl-canvas-container:focus-visible,
+.rfx-gl .maplibregl-canvas:focus-visible { outline: 3px solid var(--a2); outline-offset: -3px; }
+.rfx-map[data-still] .rfx-bus-svg { transition: none; }
+
+/* the still picture, with the chosen route drawn over it */
+.rfx-poster { position: absolute; inset: 0; z-index: 1; overflow: hidden; background: var(--rf-land); transition: opacity 0.6s ease, visibility 0s 0.6s; }
+.rfx-poster[data-hidden] { opacity: 0; visibility: hidden; pointer-events: none; }
+.rfx-poster-in { position: absolute; left: 0; top: 0; width: 1200px; height: 1000px; transform-origin: 0 0; transition: transform 0.9s cubic-bezier(0.3, 0.7, 0.2, 1); }
+.rfx-pimg { position: absolute; left: 0; top: 0; display: none; width: 1200px; height: 1000px; max-width: none; user-select: none; }
+.rfx-pimg--dl { display: block; }
+.dir-e .rfx-pimg--dl { display: none; }
+.dir-e .rfx-pimg--el { display: block; }
+[data-r2-dark] .rfx-pimg { display: none !important; }
+[data-r2-dark] .rfx-pimg--dd { display: block !important; }
+.dir-e [data-r2-dark] .rfx-pimg--dd { display: none !important; }
+.dir-e [data-r2-dark] .rfx-pimg--ed { display: block !important; }
+.rfx-poster-svg { position: absolute; left: 0; top: 0; overflow: visible; }
+.rfx-poster:not([data-ready]) .rfx-poster-svg { opacity: 0; }
+.rfx-p-glow, .rfx-p-case, .rfx-p-line { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.rfx-p-glow { stroke-width: 12; stroke-opacity: 0.25; }
+.rfx-p-case { stroke: #fff; stroke-opacity: 0.95; stroke-width: 6.5; }
+.rfx-p-line { stroke-width: 3.6; }
+.rfx-p-stop { cursor: pointer; }
+.rfx-p-pin { stroke: #fff; stroke-width: 2; stroke-linejoin: round; filter: drop-shadow(0 2px 2px rgb(0 0 0 / 0.3)); }
+.rfx-p-n { fill: #fff; font-family: var(--ft); font-size: 11px; font-weight: 800; pointer-events: none; }
+.rfx-p-name { fill: var(--i); font-family: var(--ft); font-size: 12.5px; font-weight: 700; paint-order: stroke; stroke: var(--rf-land); stroke-width: 3.4px; stroke-linejoin: round; pointer-events: none; }
+.rfx-p-school { fill: #fff; stroke: var(--a); stroke-width: 2; filter: drop-shadow(0 3px 3px rgb(0 0 0 / 0.25)); }
+.rfx-p-schoolpt { fill: #fff; stroke: var(--a); stroke-width: 2; stroke-linejoin: round; }
+.rfx-p-school-name { fill: var(--i); font-family: var(--ft); font-size: 12px; font-weight: 750; paint-order: stroke; stroke: var(--rf-land); stroke-width: 3.4px; stroke-linejoin: round; }
+.rfx-p-bus rect:first-child { fill: var(--rf-bus); stroke: #b9820d; stroke-width: 1; }
+.rfx-p-glass { fill: #27414f; }
+
+.rfx-attrib { position: absolute; right: 0; bottom: 0; margin: 0; padding: 1px 6px; color: var(--m); font: 10px/1.5 var(--ft); background: color-mix(in srgb, var(--b) 78%, transparent); border-radius: 8px 0 0 0; }
+
+/* controls over the map */
+.rfx-ctrl { position: absolute; z-index: 4; bottom: 30px; left: 10px; right: 10px; display: flex; flex-wrap: wrap; gap: 6px; pointer-events: none; }
+.rfx-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 14px;
+  color: var(--i);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  background: color-mix(in srgb, var(--b) 92%, transparent);
+  border: 1px solid var(--l);
+  border-radius: 99px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  cursor: pointer;
+  pointer-events: auto;
+  box-shadow: 0 6px 16px -10px color-mix(in srgb, var(--i) 50%, transparent);
+  transition: transform 0.15s, background 0.15s;
+}
+.rfx-pill:hover { background: var(--b); transform: translateY(-1px); }
+.rfx-pill:focus-visible { outline: 3px solid var(--a2); outline-offset: 2px; }
+.rfx-morning {
+  position: absolute;
+  z-index: 4;
+  left: 10px;
+  top: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 5px 12px 5px 9px;
+  font-size: 12px;
+  font-weight: 600;
+  background: color-mix(in srgb, var(--b) 90%, transparent);
+  border: 1px solid var(--l);
+  border-radius: 99px;
+  pointer-events: none;
+}
+.rfx-sun { width: 11px; height: 11px; background: var(--a2); border-radius: 50%; box-shadow: 0 0 0 3px color-mix(in srgb, var(--a2) 30%, transparent); animation: rfx-sun 3s ease-in-out infinite; }
+@keyframes rfx-sun { 50% { box-shadow: 0 0 0 5px color-mix(in srgb, var(--a2) 14%, transparent); } }
+
+/* MapLibre's own controls, in the site's skin */
+.rfx-map .maplibregl-ctrl-top-right { z-index: 4; }
+.rfx-map .maplibregl-ctrl-group { background: color-mix(in srgb, var(--b) 94%, transparent); border: 1px solid var(--l); border-radius: 14px; box-shadow: 0 6px 16px -10px color-mix(in srgb, var(--i) 50%, transparent); overflow: hidden; }
+.rfx-map .maplibregl-ctrl-group:not(:empty) { box-shadow: 0 6px 16px -10px color-mix(in srgb, var(--i) 50%, transparent); }
+.rfx-map .maplibregl-ctrl-group button { width: 44px; height: 44px; }
+.rfx-map .maplibregl-ctrl-group button + button { border-top: 1px solid var(--l); }
+.rfx-map .maplibregl-ctrl-group button:focus-visible { outline: 3px solid var(--a2); outline-offset: -3px; }
+.rfx-map .maplibregl-ctrl-icon { filter: none; }
+.rfx-map .maplibregl-ctrl-attrib { margin: 0; padding: 1px 6px; color: var(--m); font: 10px/1.5 var(--ft); background: color-mix(in srgb, var(--b) 78%, transparent); border-radius: 8px 0 0 0; }
+.rfx-map .maplibregl-ctrl-attrib a { color: inherit; text-decoration: none; }
+.rfx-map .maplibregl-ctrl-attrib a:hover { text-decoration: underline; }
+.rfx-map .maplibregl-ctrl-bottom-right { z-index: 3; }
+.rfx-map .maplibregl-cooperative-gesture-screen { z-index: 5; font-family: var(--ft); font-size: 16px; background: color-mix(in srgb, var(--i) 66%, transparent); }
+
+/* stop pins (HTML, so they are real buttons) */
+.rfx-mk { z-index: 2; }
+.rfx-pin { position: relative; display: block; width: 34px; height: 34px; padding: 0; color: #fff; background: none; border: 0; cursor: pointer; transform-origin: 50% 100%; animation: rfx-pop 0.55s var(--d, 0ms) cubic-bezier(0.3, 1.6, 0.5, 1) both; -webkit-tap-highlight-color: transparent; }
+.rfx-pin::after { content: ""; position: absolute; inset: -6px -4px -2px; }
+@keyframes rfx-pop { from { transform: scale(0) translateY(-8px); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.rfx-pin-body { position: absolute; left: 5px; top: 5px; width: 24px; height: 24px; background: var(--c); border: 2px solid #fff; border-radius: 50% 50% 50% 0; box-shadow: 0 4px 8px -2px rgb(0 0 0 / 0.38); transform: rotate(-45deg); transition: transform 0.3s cubic-bezier(0.3, 1.6, 0.5, 1), background 0.2s; }
+.rfx-pin-body b { display: grid; place-items: center; width: 100%; height: 100%; font: 800 11px/1 var(--ft); transform: rotate(45deg); }
+.rfx-pin-body svg { display: none; position: absolute; inset: 3px; width: 14px; height: 14px; transform: rotate(45deg); }
+.rfx-pin:hover .rfx-pin-body, .rfx-pin[data-active] .rfx-pin-body { transform: rotate(-45deg) scale(1.2); }
+.rfx-pin:focus-visible { outline: none; }
+.rfx-pin:focus-visible .rfx-pin-body { box-shadow: 0 0 0 3px var(--a2), 0 4px 8px -2px rgb(0 0 0 / 0.38); }
+.rfx-pin[data-focus] .rfx-pin-body { background: var(--a2); }
+.rfx-pin[data-focus] b { display: none; }
+.rfx-pin[data-focus] svg { display: block; }
+.rfx-pin-tag { display: none; position: absolute; left: 50%; bottom: calc(100% + 2px); padding: 3px 8px; color: var(--b); font: 700 11px/1.2 var(--ft); white-space: nowrap; background: var(--i); border-radius: 99px; transform: translateX(-50%); pointer-events: none; }
+.rfx-pin[data-focus] .rfx-pin-tag { display: block; }
+.rfx-pin.rfx-drop { animation: rfx-drop 0.7s cubic-bezier(0.3, 1.5, 0.5, 1) both; }
+@keyframes rfx-drop { from { transform: translateY(-40px); opacity: 0; } 60% { opacity: 1; } to { transform: none; opacity: 1; } }
+
+/* the school */
+.rfx-school { display: grid; justify-items: center; gap: 3px; pointer-events: none; }
+.rfx-school-badge { position: relative; display: grid; place-items: center; width: 42px; height: 46px; background: #fff; border: 2px solid var(--a); border-radius: 12px; box-shadow: 0 8px 16px -6px rgb(0 0 0 / 0.4); }
+.rfx-school-badge::after { content: ""; position: absolute; left: 50%; bottom: -8px; width: 11px; height: 11px; background: #fff; border-right: 2px solid var(--a); border-bottom: 2px solid var(--a); transform: translateX(-50%) rotate(45deg); }
+.rfx-school-badge img { position: relative; z-index: 1; display: block; width: 22px; height: auto; }
+.rfx-school-name { order: -1; padding: 3px 9px; color: var(--i); font: 750 12px/1.2 var(--ft); white-space: nowrap; background: color-mix(in srgb, var(--b) 94%, transparent); border: 1px solid var(--l); border-radius: 99px; box-shadow: 0 4px 10px -6px rgb(0 0 0 / 0.4); }
+.rfx-school { padding-bottom: 8px; }
+
+/* the bus */
+.rfx-busmk { --bs: 1; z-index: 3; width: 24px; height: 48px; pointer-events: none; }
+.rfx-bus { position: absolute; inset: 0; display: block; transform: scale(var(--bs)); }
+.rfx-bus-svg { display: block; width: 24px; height: 48px; filter: drop-shadow(0 2px 2px rgb(0 0 0 / 0.25)); transform-origin: 50% 50%; }
+.rfx-bus-tag { position: absolute; left: 50%; bottom: calc(50% + 24px * var(--bs) + 8px); padding: 4px 10px; color: var(--b); font: 650 11.5px/1.25 var(--ft); white-space: nowrap; background: var(--i); border-radius: 99px; transform: translateX(-50%); box-shadow: 0 6px 12px -6px rgb(0 0 0 / 0.5); }
+.rfx-bus-tag::after { content: ""; position: absolute; left: 50%; top: 100%; border: 5px solid transparent; border-top-color: var(--i); border-bottom: 0; transform: translateX(-50%); }
+.rfx-bus-tag:empty { display: none; }
+
+/* a one-line summary of the chosen route (compact variant) */
+.rfx-sum { display: flex; align-items: center; gap: 12px; padding: 10px 12px; background: var(--b); border: 1px solid var(--l); border-left: 5px solid var(--c); border-radius: var(--rad-s, 12px); }
+.rfx-sum-code { display: grid; place-items: center; min-width: 40px; height: 40px; padding: 0 8px; color: #fff; font: 700 17px/1 var(--fd); background: var(--c); border-radius: 12px; }
+.rfx-sum-main { display: grid; min-width: 0; gap: 1px; }
+.rfx-sum-main b { font-weight: 650; }
+.rfx-sum-main span { color: var(--m); font-size: 13px; }
+
+/* the compact variant fills its column */
+.r2-rf--compact { height: 100%; }
+.r2-rf--compact .r2-rf-in { display: flex; flex-direction: column; height: 100%; }
+.r2.rfx.r2-rf--compact .r2-rf-grid { flex: 1 1 auto; display: flex; flex-direction: column; align-items: stretch; min-height: 0; }
+.r2-rf--compact .r2-rf-mapcol { flex: 1 1 auto; min-height: 0; }
+.r2-rf--compact .rfx-map { flex: 1 1 auto; min-height: clamp(300px, 46svh, 520px); }
+
+/* ---------- the boarding pass ---------- */
+.rfx-ticket {
+  position: relative;
+  display: grid;
+  align-self: start;
+  min-width: 0;
+  filter: drop-shadow(0 16px 20px color-mix(in srgb, var(--i) 16%, transparent));
+}
+.rfx-ticket-main,
+.rfx-ticket-stub {
+  position: relative;
+  display: grid;
+  gap: 12px;
+  background: var(--b);
+}
+.rfx-ticket-main {
+  padding: 16px 16px 20px 22px;
+  border-radius: var(--rad) var(--rad) 0 0;
+  -webkit-mask: radial-gradient(circle 11px at 0 100%, #0000 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle 11px at 100% 100%, #0000 98%, #000) right / 51% 100% no-repeat;
+  mask: radial-gradient(circle 11px at 0 100%, #0000 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle 11px at 100% 100%, #0000 98%, #000) right / 51% 100% no-repeat;
+}
+.rfx-ticket-main::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 7px; background: var(--c); }
+.rfx-ticket-stub {
+  padding: 20px 16px 16px 22px;
+  border-radius: 0 0 var(--rad) var(--rad);
+  -webkit-mask: radial-gradient(circle 11px at 0 0, #0000 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle 11px at 100% 0, #0000 98%, #000) right / 51% 100% no-repeat;
+  mask: radial-gradient(circle 11px at 0 0, #0000 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle 11px at 100% 0, #0000 98%, #000) right / 51% 100% no-repeat;
+}
+.rfx-ticket-stub::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 7px; background: var(--c); opacity: 0.55; }
+.rfx-ticket-stub::after { content: ""; position: absolute; left: 16px; right: 16px; top: 0; border-top: 2px dashed color-mix(in srgb, var(--i) 28%, transparent); }
+.rfx-ticket { grid-template-rows: auto auto; }
+.rfx-grab { display: none; width: 42px; height: 5px; margin: -6px auto 2px; background: color-mix(in srgb, var(--i) 22%, transparent); border-radius: 99px; }
+.rfx-ticket-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.rfx-ticket-title { margin: 2px 0 2px; font-family: var(--fd); font-size: 21px; font-weight: 600; line-height: 1.15; }
+.rfx-ticket-sub { font-size: 13px; }
+.rfx-ticket-code { display: grid; place-items: center; min-width: 52px; height: 52px; padding: 0 10px; color: #fff; font-family: var(--fd); font-size: 22px; font-weight: 700; background: var(--c); border-radius: 14px; text-shadow: 0 1px 0 color-mix(in srgb, #000 25%, transparent); transform: rotate(4deg); box-shadow: 0 8px 16px -8px var(--c); }
+.rfx-ticket-stats { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 6px 12px; margin: 0; padding: 10px 0; border-block: 1px dashed var(--l); }
+.rfx-ticket-stats dt { color: var(--m); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; }
+.rfx-ticket-stats dd { margin: 0; font-size: 13.5px; font-weight: 650; line-height: 1.3; }
+.rfx-stops { display: grid; }
+.rfx-stops li { position: relative; }
+.rfx-stops li::before { content: ""; position: absolute; left: 22px; top: 0; bottom: 0; border-left: 2px dotted color-mix(in srgb, var(--c) 65%, transparent); }
+.rfx-stops li:first-child::before { top: 50%; }
+.rfx-stops li:last-child::before { bottom: 50%; }
+.rfx-stops button { position: relative; display: grid; grid-template-columns: 24px 1fr auto; align-items: center; gap: 12px; width: 100%; min-height: 48px; padding: 4px 10px; color: inherit; font: inherit; text-align: left; background: transparent; border: 0; border-radius: var(--rad-s); cursor: pointer; transition: background 0.2s; }
+.rfx-stops button:disabled { cursor: default; opacity: 1; }
+.rfx-stops button:not(:disabled):hover { background: var(--wash); }
+.rfx-stop-dot { position: relative; z-index: 1; display: grid; place-items: center; justify-self: center; width: 24px; height: 24px; color: var(--c); font-size: 11px; font-weight: 800; background: var(--b); border: 2px solid var(--c); border-radius: 50%; transition: transform 0.25s, background 0.25s, color 0.25s; }
+.rfx-stops li[data-end] .rfx-stop-dot { color: #fff; background: var(--c); }
+.rfx-stops li[data-here] .rfx-stop-dot { color: #fff; background: var(--c); transform: scale(1.18); box-shadow: 0 0 0 5px color-mix(in srgb, var(--c) 22%, transparent); }
+.rfx-stops li[data-here] button { background: color-mix(in srgb, var(--c) 10%, transparent); }
+.rfx-stops li[data-focus] button { box-shadow: inset 0 0 0 1.5px var(--a2); background: color-mix(in srgb, var(--a2) 12%, transparent); }
+.rfx-stop-name { min-width: 0; font-weight: 600; }
+.rfx-stop-name em { color: var(--m); font-style: normal; font-weight: 400; font-size: 13px; }
+.rfx-stop-name .rfx-here { color: var(--c); font-weight: 650; }
+.rfx-stop-time { color: var(--m); font-size: 13px; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+@container r2m (max-width: 330px) { .rfx-stops button { grid-template-columns: 24px 1fr; } .rfx-stop-time { grid-column: 2; text-align: left; margin-top: -4px; } }
+.rfx-ticket-stub .r2-btn { flex: 1 1 auto; white-space: nowrap; }
+.rfx-ticket-stub .r2-btn:first-child { flex-basis: 100%; }
+.rfx-barcode { flex-basis: 100%; height: 26px; margin-top: 4px; opacity: 0.5; border-radius: 2px; background: repeating-linear-gradient(90deg, var(--i) 0 2px, transparent 2px 5px, var(--i) 5px 6px, transparent 6px 8px, var(--i) 8px 11px, transparent 11px 15px, var(--i) 15px 16px, transparent 16px 19px); }
+
+/* phones: the pass slides up over the map like a bottom sheet */
+@container r2m (max-width: 819px) {
+  .rfx-ticket { margin-top: -26px; z-index: 4; }
+  .rfx-ticket-main { border-radius: 26px 26px 0 0; padding-top: 12px; }
+  .rfx-grab { display: block; }
+}
+@container r2m (min-width: 820px) {
+  .rfx-ticket-stub .r2-btn:first-child { flex-basis: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rfx-pin, .rfx-pin.rfx-drop { animation: none; }
+  .rfx-sun { animation: none; }
+  .rfx-poster-in { transition: none; }
+}

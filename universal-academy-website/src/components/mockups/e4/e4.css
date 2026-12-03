@@ -1,0 +1,212 @@
+/* E4 · Split Wordmark. Base styles are the END state. */
+.e4 {
+  --e4-gut: clamp(16px, 3.2vw, 56px);
+  --e4-bg: #0b1f17;
+  --e4-cream: #f6f1e6;
+  position: relative;
+  background: var(--e4-bg);
+  color: var(--e4-cream);
+}
+.dir-e main > section.e4 {
+  margin-top: 0;
+}
+.e4__stage {
+  position: relative;
+  height: calc(100svh - var(--e-hdr));
+  min-height: 560px;
+  overflow: hidden;
+  isolation: isolate;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  grid-template-columns: minmax(0, 1fr) auto;
+  padding: var(--e4-gut);
+  background: var(--e4-bg);
+}
+
+/* film panel (clip-path is animated; this is the settled state) */
+.e4__film {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  clip-path: inset(0 0 0 0 round 0);
+  overflow: hidden;
+}
+.e4__media {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+.e4__poster,
+.e4__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.e4__video {
+  opacity: 0;
+  transition: opacity 0.8s;
+}
+.e4__video[data-on] {
+  opacity: 1;
+}
+.e4__shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(6, 20, 14, 0.62) 0%, rgba(6, 20, 14, 0.12) 30%, rgba(6, 20, 14, 0.2) 48%, rgba(6, 20, 14, 0.88) 100%),
+    linear-gradient(90deg, rgba(6, 20, 14, 0.5) 0%, rgba(6, 20, 14, 0) 55%);
+}
+
+/* the giant split wordmark */
+.e4__words {
+  display: contents;
+  font-weight: 450;
+}
+.e4__w {
+  position: relative;
+  z-index: 2;
+  display: block;
+  font-family: var(--e-display);
+  font-weight: 450;
+  font-variation-settings: "SOFT" 0, "opsz" 144;
+  font-size: var(--e4-fs, 7.2vw);
+  line-height: 0.86;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+  color: var(--e4-cream);
+  text-shadow: 0 2px 50px rgba(0, 20, 12, 0.35);
+  will-change: transform;
+}
+.e4__w1 {
+  grid-row: 1;
+  grid-column: 1 / -1;
+  justify-self: start;
+  padding-top: 0.06em;
+}
+.e4__w2 {
+  grid-row: 3;
+  grid-column: 2;
+  justify-self: end;
+  align-self: end;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+}
+.e4__ch {
+  will-change: transform;
+}
+
+/* tagline, CTAs, credentials: bottom-left */
+.e4__info {
+  position: relative;
+  z-index: 2;
+  grid-row: 3;
+  grid-column: 1;
+  align-self: end;
+  display: grid;
+  justify-items: start;
+  gap: clamp(14px, 2.2vh, 22px);
+  padding-right: 24px;
+  min-width: 0;
+}
+.e4__tag {
+  font-family: var(--e-display);
+  font-weight: 450;
+  font-variation-settings: "SOFT" 0, "opsz" 72;
+  font-size: clamp(24px, 2.5vw, 46px);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  text-shadow: 0 1px 24px rgba(0, 20, 12, 0.4);
+}
+.e4__tag span {
+  display: block;
+  white-space: nowrap;
+}
+.e4 .mk-ctas {
+  justify-content: flex-start;
+}
+.e4 .mk-creds {
+  justify-content: flex-start;
+  padding-top: clamp(10px, 1.6vh, 16px);
+  border-top: 1px solid rgba(255, 255, 255, 0.24);
+  min-width: min(100%, 360px);
+  color: var(--e4-cream);
+  opacity: 0.85;
+}
+
+/* statement */
+.e4__statement {
+  padding: clamp(96px, 20vh, 220px) var(--e4-gut);
+  background: var(--e4-bg);
+}
+.e4__st {
+  max-width: 1500px;
+  font-family: var(--e-display);
+  font-weight: 450;
+  font-variation-settings: "SOFT" 0, "opsz" 144;
+  font-size: clamp(32px, 5.6vw, 104px);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: var(--e4-cream);
+}
+.e4__st i {
+  font-style: normal;
+  opacity: 0.16;
+}
+
+/* pre-intro: nothing flashes before the script sets the start frame */
+.e4[data-s="intro"] .e4__film,
+.e4[data-s="intro"] .e4__w,
+.e4[data-s="intro"] .e4__info > * {
+  opacity: 0;
+}
+
+/* phones: stack the words, tagline sits above ACADEMY */
+@media (max-width: 640px) {
+  .e4__stage {
+    grid-template-rows: auto 1fr auto auto;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .e4__w1 {
+    grid-column: 1;
+    font-size: var(--e4-fs, 18.6vw);
+  }
+  .e4__w2 {
+    grid-row: 4;
+    grid-column: 1;
+    font-size: var(--e4-fs2, 21.6vw);
+    margin-top: clamp(18px, 3vh, 28px);
+  }
+  .e4__info {
+    grid-row: 3;
+    grid-column: 1;
+    padding-right: 0;
+    gap: 14px;
+  }
+  .e4__tag {
+    font-size: clamp(24px, 6.6vw, 30px);
+  }
+  .e4 .mk-creds {
+    min-width: 0;
+  }
+}
+@media (min-width: 641px) {
+  .e4__w1 {
+    font-size: var(--e4-fs, 8.9vw);
+  }
+  .e4__w2 {
+    font-size: var(--e4-fs, 10.1vw);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .e4[data-s] .e4__film,
+  .e4[data-s] .e4__w,
+  .e4[data-s] .e4__info > * {
+    opacity: 1;
+  }
+  .e4__st i {
+    opacity: 1;
+  }
+}

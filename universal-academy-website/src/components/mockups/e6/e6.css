@@ -1,0 +1,208 @@
+/* E6 · Through the Letters */
+.e6 {
+  --d: 1.25s;
+  --e6-green: #0a3a28;
+  height: var(--mk-h);
+  min-height: 600px;
+  max-height: 1000px;
+  background: #062b1c;
+  color: #fff;
+}
+.e6__media {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+.e6__poster,
+.e6__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.e6__video {
+  opacity: 0;
+  transition: opacity 0.6s;
+}
+.e6__video[data-on] {
+  opacity: 1;
+}
+/* lets the film read at full size, and keeps the end caption legible */
+.e6__shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 20, 12, 0) 55%, rgba(0, 20, 12, 0.62) 100%);
+  opacity: 0;
+  animation: none;
+}
+.e6__svg {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+.e6__word {
+  font-family: var(--font-archivo), "Archivo", Impact, sans-serif;
+  font-weight: 900;
+  font-stretch: 62%;
+  font-kerning: normal;
+}
+.e6__edge {
+  stroke: rgba(255, 255, 255, 0.5);
+  stroke-width: 1.25px;
+  vector-effect: non-scaling-stroke;
+}
+.e6__body {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: clamp(28px, 7vh, 72px) var(--e-gut) clamp(20px, 4vh, 40px);
+  pointer-events: none;
+}
+.e6__body a,
+.e6__body button {
+  pointer-events: auto;
+}
+.e6__mid {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-bottom: clamp(8px, 3vh, 32px);
+}
+.e6__slot {
+  --ar: 6.4;
+  flex: none;
+  width: 100%;
+  aspect-ratio: var(--ar);
+}
+.e6__sub {
+  margin-top: clamp(14px, 2.6vh, 28px);
+  font-size: clamp(11px, 1.05vw, 14px);
+  font-weight: 700;
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.72);
+  animation: mk-fade 0.9s 1.0s both;
+}
+.e6__sub-m {
+  display: none;
+}
+.e6__low {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "tag ctas" "creds creds";
+  align-items: end;
+  gap: clamp(16px, 3vh, 28px) 32px;
+}
+.e6__tag {
+  grid-area: tag;
+  width: min(100%, 700px);
+  --mk-h1-max: 88px;
+}
+.e6 .mk-h1 {
+  text-align: left;
+  color: var(--e-paper);
+}
+.e6 .mk-ln:nth-child(2) {
+  font-style: italic;
+}
+.e6__low .e6__ctas {
+  grid-area: ctas;
+  justify-content: flex-end;
+  animation: mk-fade 0.8s 1.7s both;
+}
+.e6__low .e6__creds {
+  grid-area: creds;
+  justify-content: flex-start;
+  padding-top: clamp(12px, 2vh, 18px);
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  animation: mk-fade 0.8s 1.9s both;
+}
+.e6.is-skipped .e6__sub,
+.e6.is-skipped .e6__ctas,
+.e6.is-skipped .e6__creds {
+  animation-duration: 0.001s;
+  animation-delay: 0s;
+}
+
+/* end of the fly-through: one true line and the two CTAs over the full film */
+.e6__end {
+  position: absolute;
+  z-index: 3;
+  inset: auto 0 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 32px;
+  padding: 0 var(--e-gut) clamp(20px, 4vh, 40px);
+  opacity: 0;
+  visibility: hidden;
+}
+.e6__cap {
+  font-family: var(--e-display);
+  font-size: clamp(22px, 2.6vw, 40px);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+  color: var(--e-paper);
+  text-shadow: 0 2px 24px rgba(0, 20, 12, 0.5);
+}
+.e6__end .mk-ctas {
+  justify-content: flex-end;
+}
+
+@media (max-width: 1023px) {
+  .e6__low {
+    grid-template-columns: 1fr;
+    grid-template-areas: "tag" "ctas" "creds";
+    gap: clamp(14px, 2.4vh, 22px);
+  }
+  .e6__low .e6__ctas {
+    justify-content: flex-start;
+  }
+  .e6__tag {
+    width: 100%;
+  }
+}
+@media (max-width: 640px) {
+  .e6__body {
+    padding-top: clamp(24px, 6vh, 56px);
+  }
+  .e6__sub {
+    letter-spacing: 0.22em;
+    font-size: 11px;
+  }
+  .e6__sub-d {
+    display: none;
+  }
+  .e6__sub-m {
+    display: inline;
+  }
+  .e6__low .mk-ctas .e-btn {
+    flex: 1 1 0;
+    padding-inline: 12px;
+  }
+  .e6__end {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .e6__end .mk-ctas .e-btn {
+    flex: 1 1 0;
+    padding-inline: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .e6__video {
+    display: none;
+  }
+}

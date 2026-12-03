@@ -1,0 +1,480 @@
+/* Direction B hero · "Tiffin Time": morphing blobs, school things in 3D, self-writing notes, and a pinned
+   "tip the bag out" sequence that ends in six section cards. Uses B's tokens (b.css); the hero only adds
+   its own hand font (--font-caveat) and the variable Bricolage (--font-bricolage), both from app/b/fonts.ts. */
+
+.t-hero {
+  --t-display: var(--font-bricolage), system-ui, sans-serif;
+  --t-text: var(--font-instrument), system-ui, sans-serif;
+  --t-mono: var(--font-plex-mono), ui-monospace, monospace;
+  --t-hand: var(--font-caveat), cursive;
+  --t-wobble: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --t-noise: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  position: relative;
+  background: var(--peach);
+  color: var(--ink);
+  font-family: var(--t-text);
+}
+.t-stage {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 600px;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--peach);
+}
+
+/* ── blobs ── */
+.t-blobs {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+.t-blobs--m {
+  display: none;
+}
+.t-bl--sun { fill: var(--sun); }
+.t-bl--or { fill: var(--orange); }
+.t-bl--green { fill: var(--green); }
+.t-bl--paper { fill: #f7f1e6; }
+
+/* ── corner captions (below the floating nav) ── */
+.t-c {
+  position: absolute;
+  z-index: 6;
+  top: 96px;
+  font: 500 11px/1 var(--t-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(19, 38, 29, 0.75);
+  white-space: nowrap;
+}
+.t-c--tl { left: var(--gutter); }
+.t-c { transition: opacity 0.3s; }
+.t-hero.is-row .t-c { opacity: 0; }
+.t-c--tr { right: var(--gutter); }
+
+/* ── headline block ── */
+.t-copy {
+  position: absolute;
+  z-index: 2;
+  left: var(--gutter);
+  top: 0;
+  bottom: 0;
+  display: grid;
+  align-content: center;
+  padding-top: 84px;
+  will-change: transform, opacity;
+}
+.t-h {
+  font: 800 clamp(64px, min(12.2vw, 21vh), 210px)/0.84 var(--t-display);
+  font-variation-settings: "opsz" 96;
+  letter-spacing: -0.055em;
+  color: var(--ink);
+}
+.t-ln {
+  display: block;
+  white-space: nowrap;
+}
+.t-w {
+  display: inline-block;
+}
+.t-story {
+  position: relative;
+}
+.t-story svg {
+  position: absolute;
+  left: -2%;
+  right: 0;
+  bottom: -0.14em;
+  width: 104%;
+  height: 0.26em;
+  overflow: visible;
+}
+.t-story path {
+  fill: none;
+  stroke: var(--orange);
+  stroke-width: 9;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 400;
+  stroke-dashoffset: 400;
+}
+.t-story.drawn path {
+  transition: stroke-dashoffset 1.1s cubic-bezier(0.6, 0, 0.2, 1) 0.2s;
+  stroke-dashoffset: 0;
+}
+.t-lead {
+  margin-top: clamp(22px, 3.4vh, 36px);
+  max-width: 34ch;
+  font: 500 clamp(17px, 1.35vw, 21px)/1.4 var(--t-text);
+  color: rgba(19, 38, 29, 0.86);
+}
+.t-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: clamp(20px, 3vh, 30px);
+}
+
+/* ── chunky buttons ── */
+.t-btn {
+  --sh: var(--ink);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font: 600 17px/1 var(--t-text);
+  padding: 19px 26px 18px;
+  border-radius: 999px;
+  text-decoration: none;
+  white-space: nowrap;
+  border: 2px solid var(--ink);
+  box-shadow: 0 5px 0 var(--sh);
+  cursor: pointer;
+  transition:
+    transform 0.45s var(--t-wobble),
+    box-shadow 0.45s var(--t-wobble),
+    background-color 0.2s;
+}
+.t-btn:hover {
+  transform: translateY(-3px) rotate(-1.5deg);
+  box-shadow: 0 8px 0 var(--sh);
+}
+.t-btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--sh);
+  transition-duration: 0.08s;
+}
+.t-btn--ink {
+  background: var(--ink);
+  color: var(--paper);
+  --sh: #000;
+}
+.t-btn--paper {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+/* ── row head + the six cards ── */
+.t-rowhead {
+  position: absolute;
+  z-index: 2;
+  left: var(--gutter);
+  right: var(--gutter);
+  top: clamp(92px, 11vh, 110px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  opacity: 0;
+  visibility: hidden;
+}
+.t-rowhead h2 {
+  font: 800 clamp(44px, min(6.4vw, 11vh), 112px)/0.86 var(--t-display);
+  font-variation-settings: "opsz" 96;
+  letter-spacing: -0.05em;
+}
+.t-rowhead p {
+  font: 500 16px/1.35 var(--t-text);
+  max-width: 24ch;
+  text-align: right;
+  padding-bottom: 6px;
+}
+.t-cards {
+  position: absolute;
+  z-index: 3;
+  left: var(--gutter);
+  right: var(--gutter);
+  bottom: clamp(24px, 5vh, 52px);
+  height: min(calc(100svh - 330px), 560px);
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(10px, 1.2vw, 20px);
+  pointer-events: none;
+}
+.t-cards.on {
+  pointer-events: auto;
+}
+.t-card {
+  position: relative;
+  display: block;
+  text-decoration: none;
+  color: var(--ink);
+  border-radius: 22px;
+}
+.t-slot {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 58%;
+  pointer-events: none;
+}
+.t-card-bg {
+  position: absolute;
+  inset: 0;
+  border-radius: 22px;
+  background: var(--c);
+  border: 2px solid var(--ink);
+  box-shadow: 0 6px 0 var(--ink);
+  transform-origin: 50% 100%;
+  transition:
+    box-shadow 0.4s var(--t-wobble),
+    transform 0.4s var(--t-wobble);
+}
+.t-card-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-image: var(--t-noise);
+  background-size: 200px;
+  opacity: 0.25;
+  mix-blend-mode: multiply;
+}
+.t-card-txt {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 16px 16px 18px;
+  display: grid;
+  gap: 4px;
+}
+.t-card-txt small {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font: 600 11px/1 var(--t-mono);
+  letter-spacing: 0.12em;
+  margin-bottom: 4px;
+}
+.t-card-txt small::after {
+  content: "→";
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  font: 600 15px/1 var(--t-text);
+  transition:
+    transform 0.4s var(--t-wobble),
+    background-color 0.2s;
+}
+.t-card:hover .t-card-txt small::after,
+.t-card:focus-visible .t-card-txt small::after {
+  transform: rotate(-45deg);
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+.t-card-txt b {
+  font: 800 clamp(19px, 1.75vw, 28px)/0.95 var(--t-display);
+  letter-spacing: -0.035em;
+}
+.t-card-txt em {
+  font: 500 13px/1.3 var(--t-text);
+  font-style: normal;
+  opacity: 0.8;
+}
+.t-card--dark {
+  color: var(--paper);
+}
+.t-card:hover .t-card-bg,
+.t-card:focus-visible .t-card-bg {
+  transform: translateY(-6px) rotate(-1.2deg);
+  box-shadow: 0 12px 0 var(--ink);
+}
+.dir-b .t-card:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 6px;
+  border-radius: 22px;
+}
+/* Hidden until the bag tips (JS takes over with inline styles); always visible with reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .t-card-bg,
+  .t-card-txt {
+    opacity: 0;
+  }
+}
+
+/* ── 3D layer, notes, cue, grain ── */
+.t-gl {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.8s var(--ease-out);
+}
+.t-gl.on {
+  opacity: 1;
+}
+.t-notes {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+.t-note {
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--ink);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+.t-note svg {
+  display: block;
+  overflow: visible;
+}
+.t-note text {
+  font: 700 30px var(--t-hand);
+  fill: currentColor;
+  fill-opacity: 0;
+  stroke: currentColor;
+  stroke-width: 0.9;
+  stroke-dasharray: 160;
+  stroke-dashoffset: 160;
+}
+.t-note .arrow {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 220;
+  stroke-dashoffset: 220;
+}
+.t-note.go text {
+  transition:
+    stroke-dashoffset 0.5s linear var(--d),
+    fill-opacity 0.35s ease calc(var(--d) + 0.3s);
+  stroke-dashoffset: 0;
+  fill-opacity: 1;
+}
+.t-note.go .arrow {
+  transition: stroke-dashoffset 0.6s cubic-bezier(0.6, 0, 0.3, 1) var(--ad);
+  stroke-dashoffset: 0;
+}
+.t-note svg.t-flip .arrow {
+  display: none;
+}
+.t-note--or { color: #b8401b; }
+.t-note--green { color: var(--green-d); }
+
+.t-cue {
+  position: absolute;
+  z-index: 6;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%) rotate(-2deg);
+  font: 700 24px/1 var(--t-hand);
+  color: var(--ink);
+  white-space: nowrap;
+}
+.t-cue span {
+  display: inline-block;
+  animation: t-bob 1.4s var(--t-wobble) infinite;
+}
+@keyframes t-bob {
+  50% {
+    transform: translateY(5px);
+  }
+}
+.t-grain {
+  position: absolute;
+  inset: -60%;
+  z-index: 40;
+  pointer-events: none;
+  background-image: var(--t-noise);
+  background-size: 240px;
+  opacity: 0.32;
+  mix-blend-mode: multiply;
+  filter: contrast(1.6) brightness(1.35);
+  animation: t-grain 0.8s steps(5) infinite;
+}
+@keyframes t-grain {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-7%, 4%); }
+  40% { transform: translate(5%, -8%); }
+  60% { transform: translate(-3%, 9%); }
+  80% { transform: translate(8%, -2%); }
+  100% { transform: translate(0, 0); }
+}
+
+/* ── phones: headline on top, buttons at the foot, cards in a 3 × 2 grid ── */
+@media (max-width: 760px) {
+  .t-blobs--d { display: none; }
+  .t-blobs--m { display: block; }
+  .t-c--tl { top: 96px; left: 16px; font-size: 10px; }
+  .t-c--tr { display: none; }
+  .t-copy { left: 16px; right: 16px; align-content: start; padding-top: 128px; }
+  .t-h { font-size: clamp(56px, 18.4vw, 84px); line-height: 0.86; }
+  .t-ln { white-space: normal; }
+  .t-lead { font-size: 16px; max-width: 30ch; margin-top: 18px; }
+  .t-ctas { position: absolute; left: 0; right: 0; bottom: 70px; margin: 0; gap: 10px; flex-wrap: nowrap; }
+  .t-ctas .t-btn { flex: 1 1 0; justify-content: center; padding: 16px 10px 15px; font-size: 15px; }
+  .t-cue { bottom: 22px; font-size: 21px; }
+  .t-rowhead { top: 122px; left: 16px; right: 16px; display: block; }
+  .t-rowhead p { text-align: left; margin-top: 8px; font-size: 14px; }
+  .t-cards { left: 12px; right: 12px; bottom: 16px; height: auto; top: 262px; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: 1fr 1fr; gap: 10px 8px; }
+  .t-card, .t-card-bg { border-radius: 16px; }
+  .t-slot { height: 52%; }
+  .t-card-txt { padding: 10px 10px 12px; gap: 3px; }
+  .t-card-txt b { font-size: 17px; }
+  .t-card-txt small::after { width: 22px; height: 22px; font-size: 12px; }
+  .t-card-txt em { font-size: 11px; line-height: 1.25; }
+  .t-card-txt small { font-size: 9.5px; }
+  .t-note text { font-size: 25px; }
+}
+@media (max-width: 760px) and (max-height: 700px) {
+  .t-card-txt em { display: none; }
+}
+
+/* ── reduced motion: one composed, unpinned frame: headline, then the row of cards with the things on them ── */
+@media (prefers-reduced-motion: reduce) {
+  .t-stage {
+    height: auto;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    padding: 132px var(--gutter) clamp(32px, 5vh, 56px);
+  }
+  .t-copy {
+    position: relative;
+    inset: auto;
+    padding-top: 0;
+  }
+  .t-rowhead {
+    position: relative;
+    inset: auto;
+    margin-top: clamp(64px, 10vh, 120px);
+    opacity: 1;
+    visibility: visible;
+  }
+  .t-cards {
+    position: relative;
+    inset: auto;
+    margin-top: 28px;
+    height: clamp(420px, 62vh, 560px);
+    pointer-events: auto;
+  }
+  .t-story path { stroke-dashoffset: 0; }
+  .t-notes, .t-cue { display: none; }
+  .t-grain, .t-cue span { animation: none; }
+  .t-btn, .t-card-bg, .t-card-txt small::after, .t-gl { transition: none; }
+}
+@media (prefers-reduced-motion: reduce) and (max-width: 760px) {
+  .t-stage { padding: 128px 16px 24px; }
+  .t-copy { left: auto; right: auto; }
+  .t-ctas { position: static; margin-top: 24px; }
+  .t-rowhead { top: auto; left: auto; right: auto; margin-top: 56px; }
+  .t-cards { top: auto; left: auto; right: auto; bottom: auto; height: 600px; margin-inline: -4px; }
+}

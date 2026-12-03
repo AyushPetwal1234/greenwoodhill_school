@@ -1,0 +1,192 @@
+/* ════════════════════════════════════════════════════════════════════
+   Direction C · hover effects (paired with the shared cursor engine, skin "c").
+   Formal and premium: gold fills from the pointer, hairlines that draw,
+   gold corner brackets on photographs, a soft spotlight on cards.
+   Only transform / opacity / background animate. Fine pointers only;
+   every effect is mirrored for :focus-visible; off for reduced motion.
+   The engine sets --mx / --my (px) on magnetic + spot elements while hovered.
+   ════════════════════════════════════════════════════════════════════ */
+
+@property --c-cb {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --c-spot {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  /* ── buttons: a fill that grows from the pointer ──────────────────── */
+  .dir-c .c-btn--gold,
+  .dir-c .c-btn--line,
+  .dir-c .c-btn--inkline,
+  .dir-c .c-header__apply {
+    transition: color 0.45s var(--ease), border-color 0.45s var(--ease);
+  }
+  .dir-c .c-btn--gold::before,
+  .dir-c .c-btn--line::before,
+  .dir-c .c-btn--inkline::before,
+  .dir-c .c-header__apply::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    left: var(--mx, 50%);
+    top: var(--my, 50%);
+    width: 260%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--c-leaf);
+    transform: translate(-50%, -50%) scale(0);
+    transition: transform 0.65s var(--ease);
+    pointer-events: none;
+  }
+  .dir-c .c-btn--line::before { background: rgba(226, 194, 127, 0.16); }
+  .dir-c .c-btn--inkline::before { background: var(--c-green); }
+  .dir-c :is(.c-btn--gold, .c-btn--line, .c-btn--inkline, .c-header__apply):is(:hover, :focus-visible)::before {
+    transform: translate(-50%, -50%) scale(1);
+  }
+  .dir-c :is(.c-btn--gold, .c-header__apply):is(:hover, :focus-visible) {
+    background: transparent;
+    color: var(--c-ink);
+    border-color: var(--c-leaf);
+  }
+  .dir-c .c-btn--line:is(:hover, :focus-visible) { color: var(--c-leaf); border-color: var(--c-gold); }
+  .dir-c .c-btn--inkline:is(:hover, :focus-visible) { color: var(--c-ivory); border-color: var(--c-green); }
+  .dir-c .c-invite .c-btn--gold:is(:hover, :focus-visible) { color: var(--c-ink); }
+  .dir-c .c-invite .c-btn--line:is(:hover, :focus-visible) { color: var(--c-gold-ink); }
+
+  /* ── text buttons: a hairline that draws left to right ────────────── */
+  .dir-c .c-textbtn,
+  .dir-c .c-foot__col li :is(a, button) {
+    background: linear-gradient(currentColor, currentColor) 0 calc(50% + 11px) / 0 1px no-repeat;
+    transition: background-size 0.55s var(--ease), letter-spacing 0.55s var(--ease), color 0.3s;
+  }
+  .dir-c .c-textbtn:is(:hover, :focus-visible),
+  .dir-c .c-foot__col li :is(a, button):is(:hover, :focus-visible) {
+    background-size: 100% 1px;
+  }
+  .dir-c .c-textbtn:is(:hover, :focus-visible) { letter-spacing: 0.205em; }
+
+  /* ── photographs: gold corner brackets draw in, slow zoom, slight lift ─ */
+  .dir-c :is(.c-ach__photo, .c-hist__photo, .c-gz__photo, .c-fac, .c-dbc, .c-leader, .c-frame-item__pic, .c-notice__thumb)::before {
+    --c-cb: 0px;
+    content: "";
+    position: absolute;
+    z-index: 5;
+    inset: 10px;
+    pointer-events: none;
+    background:
+      linear-gradient(var(--c-leaf), var(--c-leaf)) 0 0 / var(--c-cb) 1.5px no-repeat,
+      linear-gradient(var(--c-leaf), var(--c-leaf)) 0 0 / 1.5px var(--c-cb) no-repeat,
+      linear-gradient(var(--c-leaf), var(--c-leaf)) 100% 0 / var(--c-cb) 1.5px no-repeat,
+      linear-gradient(var(--c-leaf), var(--c-leaf)) 100% 0 / 1.5px var(--c-cb) no-repeat,
+      linear-gradient(var(--c-leaf), var(--c-leaf)) 0 100% / var(--c-cb) 1.5px no-repeat,
+      linear-gradient(var(--c-leaf), var(--c-leaf)) 0 100% / 1.5px var(--c-cb) no-repeat,
+      linear-gradient(var(--c-leaf), var(--c-leaf)) 100% 100% / var(--c-cb) 1.5px no-repeat,
+      linear-gradient(var(--c-leaf), var(--c-leaf)) 100% 100% / 1.5px var(--c-cb) no-repeat;
+    transition: --c-cb 0.6s var(--ease);
+  }
+  .dir-c .c-notice__thumb::before { inset: 4px; }
+  .dir-c :is(.c-ach__card, .c-hist__card, .c-gz__col, .c-fac, .c-dbc, .c-leader, .c-frame-item__btn, .c-notice__link):is(:hover, :focus-visible, :focus-within) :is(.c-ach__photo, .c-hist__photo, .c-gz__photo, .c-frame-item__pic, .c-notice__thumb)::before,
+  .dir-c :is(.c-fac, .c-dbc, .c-leader):is(:hover, :focus-visible, :focus-within)::before {
+    --c-cb: 26px;
+  }
+  .dir-c .c-notice__link:is(:hover, :focus-visible) .c-notice__thumb::before { --c-cb: 12px; }
+
+  .dir-c :is(.c-ach__photo, .c-hist__photo, .c-gz__photo) {
+    transition: transform 0.8s var(--ease), box-shadow 0.8s var(--ease);
+  }
+  .dir-c :is(.c-ach__card, .c-gz__col):is(:hover, :focus-within) :is(.c-ach__photo, .c-gz__photo),
+  .dir-c .c-hist__card.is-active:hover .c-hist__photo {
+    transform: translateY(-4px);
+    box-shadow: 0 22px 40px -22px rgba(0, 0, 0, 0.55);
+  }
+  .dir-c :is(.c-ach__photo, .c-hist__photo, .c-gz__photo, .c-frame-item__pic) img,
+  .dir-c :is(.c-fac, .c-dbc) :is(img, .c-art) {
+    transition: transform 1.6s var(--ease), filter 0.9s var(--ease);
+  }
+  .dir-c :is(.c-ach__card, .c-hist__card, .c-gz__col, .c-frame-item__btn):is(:hover, :focus-within) :is(.c-ach__photo, .c-hist__photo, .c-gz__photo, .c-frame-item__pic) img,
+  .dir-c :is(.c-fac, .c-dbc):is(:hover, :focus-within) :is(img, .c-art) {
+    transform: scale(1.04);
+  }
+  .dir-c :is(.c-fac, .c-dbc) {
+    transition: transform 0.8s var(--ease), box-shadow 0.8s var(--ease);
+  }
+  .dir-c :is(.c-fac, .c-dbc):is(:hover, :focus-within) {
+    transform: translateY(-4px);
+    box-shadow: 0 30px 50px -28px rgba(0, 0, 0, 0.6);
+  }
+
+  /* ── cards: a soft gold spotlight that follows the pointer ────────── */
+  .dir-c :is(.c-ach__card, .c-glance__fig, .c-topper, .c-gz__issue, .c-notice__link, .c-ev, .c-board, .c-gz__col)::after {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(226, 194, 127, 0.13), transparent 62%);
+    opacity: 0;
+    transition: opacity 0.5s var(--ease);
+  }
+  .dir-c :is(.c-gz__col, .c-gz__issue)::after {
+    background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgba(201, 154, 75, 0.12), transparent 62%);
+  }
+  .dir-c :is(.c-ach__card, .c-glance__fig, .c-topper, .c-gz__issue, .c-notice__link, .c-ev, .c-gz__col) { position: relative; }
+  .dir-c :is(.c-ach__card, .c-glance__fig, .c-topper, .c-gz__issue, .c-notice__link, .c-ev, .c-board, .c-gz__col):is(.ux-is-near, :focus-visible, :focus-within)::after {
+    opacity: 1;
+  }
+  /* photo cards carry their spotlight on the corner-bracket layer */
+  .dir-c :is(.c-fac, .c-dbc, .c-leader)::before {
+    background-image:
+      linear-gradient(var(--c-leaf), var(--c-leaf)), linear-gradient(var(--c-leaf), var(--c-leaf)), linear-gradient(var(--c-leaf), var(--c-leaf)), linear-gradient(var(--c-leaf), var(--c-leaf)),
+      linear-gradient(var(--c-leaf), var(--c-leaf)), linear-gradient(var(--c-leaf), var(--c-leaf)), linear-gradient(var(--c-leaf), var(--c-leaf)), linear-gradient(var(--c-leaf), var(--c-leaf)),
+      radial-gradient(300px circle at calc(var(--mx, 50%) - 10px) calc(var(--my, 50%) - 10px), rgba(255, 236, 190, calc(0.16 * var(--c-spot))), transparent 60%);
+    background-position: 0 0, 0 0, 100% 0, 100% 0, 0 100%, 0 100%, 100% 100%, 100% 100%, 0 0;
+    background-size:
+      var(--c-cb) 1.5px, 1.5px var(--c-cb), var(--c-cb) 1.5px, 1.5px var(--c-cb),
+      var(--c-cb) 1.5px, 1.5px var(--c-cb), var(--c-cb) 1.5px, 1.5px var(--c-cb),
+      100% 100%;
+    transition: --c-cb 0.6s var(--ease), --c-spot 0.5s var(--ease);
+  }
+  .dir-c :is(.c-fac, .c-dbc, .c-leader):is(.ux-is-near, :focus-visible, :focus-within)::before { --c-spot: 1; }
+  .dir-c .c-board > :not(.c-board__frame) { position: relative; z-index: 1; }
+
+  /* ── honours rows: a gold rule sweeps beneath the line ────────────── */
+  .dir-c .c-board__line { position: relative; }
+  .dir-c .c-board__line::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--c-leaf) 30%, var(--c-leaf) 70%, transparent);
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    transition: transform 0.7s var(--ease);
+  }
+  .dir-c .c-board__line:hover::after { transform: scaleX(1); }
+
+  /* ── gallery + wall: neighbours step back while one is hovered ────── */
+  .dir-c .c-gal__strip-track:has(.c-gal__thumb:is(:hover, :focus-visible)) .c-gal__thumb:not(:hover, :focus-visible) {
+    opacity: 0.22;
+    filter: grayscale(1);
+  }
+  .dir-c .c-gal__thumb { transition: opacity 0.5s var(--ease), filter 0.5s var(--ease); }
+  .dir-c .c-rw__wall:has(.c-frame-item__btn:is(:hover, :focus-visible)) .c-frame-item:not(:has(.c-frame-item__btn:is(:hover, :focus-visible))) {
+    opacity: 0.45;
+  }
+  .dir-c .c-frame-item { transition: opacity 0.6s var(--ease); }
+  .dir-c .c-facs__grid:has(.c-fac:hover) .c-fac:not(:hover) .c-fac__shade { background: rgba(5, 14, 10, 0.55); }
+  .dir-c .c-fac__shade { transition: background-color 0.6s var(--ease); }
+}
+
+/* reduced motion: the engine stays off and nothing moves; colour changes only */
+@media (prefers-reduced-motion: reduce) {
+  .dir-c :is(.c-btn, .c-header__apply)::before { display: none; }
+  .dir-c :is(.c-fac, .c-dbc, .c-ach__photo, .c-gz__photo, .c-hist__photo) { transform: none !important; }
+}

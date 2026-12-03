@@ -1,0 +1,124 @@
+/* ───────── A · hover layer (cursor engine: src/components/shared/cursor) ─────────
+   Mouse and trackpad only; keyboard focus gets the same treatment. Transform/opacity/background only.
+   --mx/--my (px) and --px/--py (−0.5…0.5) come from the cursor engine while the pointer is over the element. */
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  /* ── buttons: a dawn glow that follows the pointer, arrow turns to "go" ── */
+  .dir-a .a-btn:not(.a-btn--line) {
+    background-image: radial-gradient(
+      90px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(255, 236, 205, 0.34),
+      rgba(255, 236, 205, 0) 70%
+    );
+    background-repeat: no-repeat;
+    background-size: 0 0;
+    transition:
+      background-color 0.5s var(--ease),
+      background-size 0s 0.4s,
+      color 0.5s var(--ease),
+      border-color 0.5s var(--ease),
+      box-shadow 0.5s var(--ease),
+      transform 0.5s var(--ease),
+      translate 0.7s cubic-bezier(0.34, 1.5, 0.5, 1);
+  }
+  .dir-a .a-btn:not(.a-btn--line):is(.ux-is-near, :focus-visible) {
+    background-size: 100% 100%;
+    transition:
+      background-color 0.5s var(--ease),
+      color 0.5s var(--ease),
+      border-color 0.5s var(--ease),
+      box-shadow 0.5s var(--ease),
+      transform 0.5s var(--ease),
+      translate 0.25s var(--ease);
+  }
+  .dir-a .a-btn:is(:hover, :focus-visible) .a-btn__i {
+    transform: rotate(-45deg) scale(1.08);
+  }
+  .dir-a .a-btn--ghost:is(:hover, :focus-visible) .a-btn__i {
+    background: var(--green);
+  }
+  /* magnetic release springs back */
+  .dir-a :is(.a-round, .a-nav__apply, .a-tour, .a-player__btn) {
+    transition-property: background-color, color, box-shadow, transform, translate;
+    transition-duration: 0.5s, 0.5s, 0.5s, 0.5s, 0.7s;
+    transition-timing-function: var(--ease), var(--ease), var(--ease), var(--ease), cubic-bezier(0.34, 1.5, 0.5, 1);
+  }
+  .dir-a :is(.a-round, .a-nav__apply, .a-tour, .a-player__btn).ux-is-near {
+    transition-duration: 0.5s, 0.5s, 0.5s, 0.5s, 0.25s;
+  }
+
+  /* ── photos: sunlight through leaves — a warm glow follows the pointer, the picture drifts against it ── */
+  .dir-a :is(.a-stopcard__img, .a-wk__img, .a-sum__img, .a-event__img, .a-fig__img, .a-mos__tile, .a-dbc__media) {
+    isolation: isolate;
+  }
+  .dir-a :is(.a-stopcard__img, .a-wk__img, .a-sum__img, .a-event__img, .a-fig__img, .a-mos__tile, .a-dbc__media)::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background:
+      radial-gradient(240px circle at var(--mx, 50%) var(--my, 40%), rgba(255, 214, 150, 0.42), rgba(242, 166, 90, 0.12) 45%, transparent 72%);
+    mix-blend-mode: soft-light;
+    opacity: 0;
+    transition: opacity 0.6s var(--ease);
+  }
+  .dir-a :is(.a-stopcard__img, .a-wk__img, .a-sum__img, .a-event__img, .a-fig__img, .a-mos__tile).ux-is-near::before,
+  .dir-a .a-dbc.ux-is-near .a-dbc__media::before {
+    opacity: 1;
+  }
+  .dir-a :is(.a-stopcard__img, .a-wk__img, .a-sum__img, .a-event__img, .a-fig__img, .a-mos__tile) img,
+  .dir-a .a-dbc__media img {
+    translate: 0 0;
+    transition: translate 1.2s var(--ease);
+  }
+  .dir-a :is(.a-stopcard__img, .a-wk__img, .a-sum__img, .a-event__img, .a-fig__img, .a-mos__tile).ux-is-near img,
+  .dir-a .a-dbc.ux-is-near .a-dbc__media img {
+    translate: calc(var(--px, 0) * -14px) calc(var(--py, 0) * -14px);
+    transition: translate 0.9s var(--ease);
+  }
+  /* ── leadership desks and topper cards: lift with a soft contour shadow ── */
+  .dir-a :is(.a-desk, .a-tops__card, .a-f2__card) {
+    transition:
+      transform 0.7s var(--ease),
+      box-shadow 0.7s var(--ease),
+      background 0.4s var(--ease);
+  }
+  .dir-a :is(.a-desk, .a-tops__card):is(.ux-is-near, :focus-within) {
+    transform: translateY(-4px);
+    box-shadow:
+      0 1px 0 rgba(21, 32, 26, 0.04),
+      0 22px 50px -26px rgba(23, 63, 48, 0.45);
+  }
+  .dir-a :is(.a-desk, .a-tops__card, .a-f2__card).ux-is-near {
+    background-image: radial-gradient(320px circle at var(--mx) var(--my), rgba(242, 166, 90, 0.1), transparent 70%);
+  }
+
+  /* ── mosaic: the tile under the pointer stays bright, the rest settle back ── */
+  .dir-a .a-mos:has(.a-mos__tile.ux-is-near) .a-mos__tile:not(.ux-is-near) {
+    opacity: 0.72;
+    filter: saturate(0.75);
+  }
+
+  /* ── notices: a contour line runs under the row ── */
+  .dir-a .a-notice__a {
+    background-image: linear-gradient(90deg, var(--green), var(--dawn));
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 0 1px;
+    transition:
+      padding 0.6s var(--ease),
+      background-color 0.6s var(--ease),
+      background-size 0.8s var(--ease);
+  }
+  .dir-a .a-notice__a:is(:hover, :focus-visible) {
+    /* keeps a.css's soft green wash and adds the line */
+    background-image: linear-gradient(90deg, var(--green), var(--dawn)), linear-gradient(90deg, rgba(1, 131, 73, 0.06), transparent);
+    background-size: 100% 1px, 100% 100%;
+  }
+}
+
+/* the cursor carries the "View" label, so the tile's own corner tag would say it twice */
+html.ux-cur .dir-a .a-mos__view {
+  display: none;
+}

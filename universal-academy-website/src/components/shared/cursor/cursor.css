@@ -1,0 +1,312 @@
+/* ───────── Shared cursor engine (see Cursor.tsx). Skins: a · b · c ───────── */
+
+html.ux-cur,
+html.ux-cur * {
+  cursor: none !important;
+}
+html.ux-cur :is(input, textarea, [contenteditable="true"]) {
+  cursor: text !important;
+}
+html.ux-cur :is(input[type="range"], input[type="checkbox"], input[type="radio"], input[type="submit"], input[type="button"]) {
+  cursor: none !important;
+}
+html.ux-cur iframe {
+  cursor: auto !important;
+}
+
+.ux-cursor {
+  position: fixed;
+  inset: 0 auto auto 0;
+  z-index: 2147483000;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+.ux-cursor[data-on="1"] {
+  opacity: 1;
+}
+.ux-cursor[data-mode="hide"] {
+  opacity: 0;
+}
+
+.ux-cur__ring,
+.ux-cur__dot {
+  position: fixed;
+  left: 0;
+  top: 0;
+  will-change: transform;
+}
+.ux-cur__shape {
+  --size: 34px;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--w, var(--size));
+  height: var(--h, var(--size));
+  border-radius: var(--rad, 999px);
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  transition:
+    width 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    border-radius 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.3s,
+    border-color 0.3s,
+    opacity 0.3s;
+}
+.ux-cur__shape > * {
+  grid-area: 1 / 1;
+}
+.ux-cur__label,
+.ux-cur__arrow,
+.ux-cur__circle,
+.ux-cur__marquee {
+  opacity: 0;
+  transition:
+    opacity 0.25s,
+    transform 0.45s cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+.ux-cur__dot {
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 50%;
+  transition:
+    opacity 0.25s,
+    scale 0.3s;
+}
+.ux-cursor[data-down="1"] .ux-cur__shape {
+  scale: 0.86;
+}
+
+/* ═════════ A · Rooted in the Doon — compass ring, circling text over photos ═════════ */
+/* the blend sits on the root: a fixed, z-indexed element is its own isolated group, so children can't blend */
+.ux-cursor[data-skin="a"] {
+  mix-blend-mode: difference;
+}
+.ux-cursor[data-skin="a"] .ux-cur__dot {
+  background: #fff;
+}
+.ux-cursor[data-skin="a"] .ux-cur__shape {
+  --size: 38px;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  /* four compass ticks */
+  background:
+    linear-gradient(#fff, #fff) 50% 0 / 1px 6px no-repeat,
+    linear-gradient(#fff, #fff) 50% 100% / 1px 6px no-repeat,
+    linear-gradient(#fff, #fff) 0 50% / 6px 1px no-repeat,
+    linear-gradient(#fff, #fff) 100% 50% / 6px 1px no-repeat;
+  overflow: visible;
+}
+.ux-cursor[data-skin="a"][data-mode="link"] .ux-cur__shape {
+  --size: 58px;
+  background-size: 0 0;
+}
+.ux-cursor[data-skin="a"][data-stick="1"] .ux-cur__shape {
+  background-size: 0 0;
+  border-color: rgba(255, 255, 255, 0.55);
+}
+.ux-cursor[data-skin="a"][data-stick="1"] .ux-cur__dot {
+  scale: 0;
+}
+.ux-cursor[data-skin="a"]:is([data-mode="media"], [data-mode="label"]) {
+  mix-blend-mode: normal;
+}
+.ux-cursor[data-skin="a"]:is([data-mode="media"], [data-mode="label"]) .ux-cur__shape {
+  --size: 104px;
+  border-color: rgba(255, 255, 255, 0.5);
+  background: rgba(23, 63, 48, 0.42);
+  backdrop-filter: blur(6px) saturate(1.3);
+  -webkit-backdrop-filter: blur(6px) saturate(1.3);
+}
+.ux-cursor[data-skin="a"][data-mode="media"] .ux-cur__shape {
+  --size: 78px;
+  background: rgba(23, 63, 48, 0.18);
+  backdrop-filter: saturate(1.4) brightness(1.08);
+  -webkit-backdrop-filter: saturate(1.4) brightness(1.08);
+}
+.ux-cursor[data-skin="a"] .ux-cur__circle {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  animation: ux-spin 12s linear infinite;
+}
+.ux-cursor[data-skin="a"] .ux-cur__circle text {
+  fill: #fff;
+  font: 500 9.5px var(--mono, ui-monospace, monospace);
+  letter-spacing: 0.22em;
+}
+.ux-cursor[data-skin="a"][data-mode="label"] .ux-cur__circle,
+.ux-cursor[data-skin="a"]:is([data-mode="label"], [data-mode="media"]) .ux-cur__arrow {
+  opacity: 1;
+}
+.ux-cursor[data-skin="a"] .ux-cur__arrow {
+  color: #fff;
+  font: 300 22px var(--serif, Georgia, serif);
+  transform: rotate(-45deg) scale(0.4);
+}
+.ux-cursor[data-skin="a"]:is([data-mode="label"], [data-mode="media"]) .ux-cur__arrow {
+  transform: rotate(-45deg) scale(1);
+}
+.ux-cursor[data-skin="a"][data-mode="media"] .ux-cur__arrow {
+  transform: rotate(0deg) scale(0.9);
+}
+.ux-cursor[data-skin="a"] .ux-cur__label {
+  display: none;
+}
+@keyframes ux-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+/* ═════════ B · Every Week Is a Story — sticker disc that squashes with speed, marquee labels ═════════ */
+.ux-cursor[data-skin="b"] .ux-cur__dot {
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  background: var(--orange, #ef6136);
+}
+.ux-cursor[data-skin="b"] .ux-cur__shape {
+  --size: 30px;
+  border: 2px solid var(--ink, #13261d);
+  background: rgba(255, 255, 255, 0.25);
+  transform: rotate(var(--ang, 0rad)) scale(calc(1 + var(--spd, 0) * 0.45), calc(1 - var(--spd, 0) * 0.3)) rotate(calc(var(--ang, 0rad) * -1));
+  transition:
+    width 0.5s var(--ease-spring, cubic-bezier(0.34, 1.3, 0.64, 1)),
+    height 0.5s var(--ease-spring, cubic-bezier(0.34, 1.3, 0.64, 1)),
+    border-radius 0.45s,
+    background-color 0.25s,
+    border-color 0.25s;
+}
+.ux-cursor[data-skin="b"][data-mode="link"] .ux-cur__shape {
+  --size: 56px;
+  border-color: var(--orange, #ef6136);
+  border-width: 3px;
+  background: rgba(239, 97, 54, 0.08);
+}
+.ux-cursor[data-skin="b"][data-stick="1"] .ux-cur__shape {
+  border-width: 2px;
+  background: transparent;
+}
+.ux-cursor[data-skin="b"]:is([data-mode="link"], [data-mode="label"]) .ux-cur__dot,
+.ux-cursor[data-skin="b"][data-stick="1"] .ux-cur__dot {
+  scale: 0;
+}
+.ux-cursor[data-skin="b"][data-mode="media"] .ux-cur__shape {
+  --size: 64px;
+  border-color: var(--chalk, #fff);
+  background: rgba(242, 193, 78, 0.28);
+}
+.ux-cursor[data-skin="b"][data-mode="label"] .ux-cur__shape {
+  --size: 104px;
+  background: var(--sun, #f2c14e);
+  border: 2px solid var(--ink, #13261d);
+  box-shadow: 0 10px 30px -12px rgba(19, 38, 29, 0.5);
+}
+.ux-cursor[data-skin="b"] .ux-cur__marquee {
+  width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  font: 700 15px var(--font-instrument, system-ui), sans-serif;
+  letter-spacing: -0.01em;
+  color: var(--ink, #13261d);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+}
+.ux-cursor[data-skin="b"] .ux-cur__track {
+  display: inline-block;
+  animation: ux-marquee 4.5s linear infinite;
+}
+.ux-cursor[data-skin="b"][data-mode="label"] .ux-cur__marquee {
+  opacity: 1;
+}
+.ux-cursor[data-skin="b"] :is(.ux-cur__label, .ux-cur__circle) {
+  display: none;
+}
+.ux-cursor[data-skin="b"] .ux-cur__arrow {
+  font: 700 22px var(--font-instrument, system-ui), sans-serif;
+  color: var(--ink, #13261d);
+  transform: scale(0.3) rotate(-45deg);
+}
+.ux-cursor[data-skin="b"][data-mode="media"] .ux-cur__arrow {
+  opacity: 1;
+  transform: scale(1) rotate(-45deg);
+  color: #fff;
+}
+@keyframes ux-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ═════════ C · The Greenwood Standard — gold hairline, serif label, lens over photos ═════════ */
+.ux-cursor[data-skin="c"] .ux-cur__dot {
+  width: 5px;
+  height: 5px;
+  margin: -2.5px 0 0 -2.5px;
+  background: var(--c-gold, #c99a4b);
+}
+.ux-cursor[data-skin="c"] .ux-cur__shape {
+  --size: 40px;
+  border: 1px solid rgba(201, 154, 75, 0.7);
+  overflow: visible;
+}
+/* a second, finer ring that breathes */
+.ux-cursor[data-skin="c"] .ux-cur__shape::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: inherit;
+  border: 1px solid rgba(226, 194, 127, 0.22);
+  transition: inset 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s;
+}
+.ux-cursor[data-skin="c"][data-mode="link"] .ux-cur__shape {
+  --size: 64px;
+  border-color: var(--c-gold, #c99a4b);
+  background: rgba(201, 154, 75, 0.08);
+}
+.ux-cursor[data-skin="c"][data-mode="link"] .ux-cur__shape::before {
+  inset: -10px;
+}
+.ux-cursor[data-skin="c"][data-stick="1"] .ux-cur__shape {
+  background: transparent;
+}
+.ux-cursor[data-skin="c"][data-stick="1"] .ux-cur__shape::before {
+  inset: -5px;
+}
+.ux-cursor[data-skin="c"]:is([data-stick="1"], [data-mode="media"], [data-mode="label"]) .ux-cur__dot {
+  scale: 0;
+}
+.ux-cursor[data-skin="c"][data-mode="media"] .ux-cur__shape {
+  --size: 132px;
+  border-color: rgba(226, 194, 127, 0.85);
+  backdrop-filter: contrast(1.12) saturate(1.35) brightness(1.08) sepia(0.12);
+  -webkit-backdrop-filter: contrast(1.12) saturate(1.35) brightness(1.08) sepia(0.12);
+  box-shadow: inset 0 0 0 4px rgba(10, 46, 34, 0.18), 0 18px 40px -20px rgba(0, 0, 0, 0.6);
+}
+.ux-cursor[data-skin="c"][data-mode="label"] .ux-cur__shape {
+  --size: 96px;
+  background: rgba(10, 46, 34, 0.86);
+  border-color: var(--c-gold, #c99a4b);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+.ux-cursor[data-skin="c"] .ux-cur__label {
+  font: italic 500 19px var(--f-display, Georgia, serif);
+  color: var(--c-leaf, #e2c27f);
+  letter-spacing: 0.01em;
+  transform: translateY(6px);
+}
+.ux-cursor[data-skin="c"][data-mode="label"] .ux-cur__label {
+  opacity: 1;
+  transform: none;
+}
+.ux-cursor[data-skin="c"] :is(.ux-cur__circle, .ux-cur__marquee) {
+  display: none;
+}
+.ux-cursor[data-skin="c"] .ux-cur__arrow {
+  display: none;
+}

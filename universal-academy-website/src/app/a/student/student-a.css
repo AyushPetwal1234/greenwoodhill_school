@@ -1,0 +1,267 @@
+/* Student portal · Direction A "Rooted in the Doon": airy paper, forest ink, Petrona light, topo contours. */
+
+.sp--a {
+  --sp-bg: var(--paper);
+  --sp-fg: var(--ink);
+  --sp-muted: var(--muted);
+  --sp-line: var(--line);
+  --sp-card: #fff;
+  --sp-accent: var(--green);
+  --sp-accent-fg: #fff;
+  --sp-link: var(--forest);
+  --sp-focus: var(--orange);
+  --sp-primary: var(--orange);
+  --sp-primary-fg: #fff;
+  --sp-demo: var(--forest);
+  --sp-demo-fg: #fff;
+  --sp-display: var(--serif);
+  --sp-text: var(--sans);
+  --sp-label: var(--mono);
+  --sp-radius: 24px;
+  --sp-radius-sm: 14px;
+  --sp-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --sp-input-line: rgba(21, 32, 26, 0.2);
+  --sp-ok: #01733f;
+  --sp-bad: #c43d17;
+  --sp-warn: #9a5b12;
+  --sp-now-bg: var(--mist);
+  --sp-now-bar: var(--dawn);
+  --sp-now-chip: var(--forest);
+  --sp-now-chip-fg: #fff;
+  --sp-soon-bg: rgba(242, 166, 90, 0.2);
+  --sp-soon-fg: #7a3f0a;
+  --sp-ring-track: rgba(1, 131, 73, 0.12);
+  --sp-ring-arc: var(--green);
+  --sp-ring-w: 7;
+  --sp-contour: rgba(23, 63, 48, 0.22);
+  --sp-P: rgba(1, 131, 73, 0.16);
+  --sp-P-fg: var(--forest);
+  --sp-A: var(--orange);
+  --sp-L: rgba(211, 149, 80, 0.2);
+  --sp-L-fg: #6b4413;
+  --sp-L-line: var(--gold);
+  --sp-H: rgba(85, 98, 90, 0.28);
+  --sp-prev: var(--ridge);
+  --sp-now: var(--green);
+  --sp-bar: rgba(1, 131, 73, 0.3);
+  --sp-hover: rgba(1, 131, 73, 0.06);
+  background:
+    radial-gradient(60% 40% at 100% 0%, rgba(157, 183, 192, 0.25), transparent 70%),
+    radial-gradient(50% 40% at 0% 100%, rgba(242, 166, 90, 0.12), transparent 70%),
+    var(--paper);
+  font-size: 16px;
+}
+
+/* type */
+.sp--a .sp-aside__title,
+.sp--a .sp-signin__title {
+  font-weight: 300;
+  letter-spacing: -0.02em;
+}
+.sp--a .sp-aside__title {
+  font-weight: 250;
+}
+.sp--a em {
+  font-style: italic;
+  color: var(--green);
+}
+.sp--a .sp-kicker {
+  letter-spacing: 0.2em;
+}
+
+/* header */
+.sp--a .sp-top {
+  border-bottom: 1px solid var(--line);
+}
+.sp--a .sp-top__name {
+  font-family: var(--serif);
+  font-size: 19px;
+}
+.sp--a .sp-top__name small {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--green);
+  opacity: 1;
+}
+.sp--a .sp-top__back {
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.sp--a .sp-top__back:hover {
+  background: var(--forest);
+  color: #fff;
+}
+.sp--a .sp-top__out {
+  background: var(--forest);
+  color: #fff;
+}
+.sp--a .sp-top__out:hover {
+  background: var(--green);
+}
+
+/* sign-in: forest panel with contours */
+.sp--a .sp-aside {
+  background:
+    radial-gradient(70% 60% at 85% 85%, rgba(1, 131, 73, 0.45), transparent 70%),
+    linear-gradient(160deg, #1d4a39 0%, var(--forest) 60%, #10301f 100%);
+  color: #fff;
+}
+.sp--a .sp-aside__topo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+.sp--a .sp-aside__topo path {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.13);
+  stroke-width: 1;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: sp-a-draw 3.2s var(--sp-ease) forwards;
+}
+.sp--a .sp-aside__topo path:nth-child(3n) {
+  stroke: rgba(242, 166, 90, 0.28);
+}
+@keyframes sp-a-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.sp--a .sp-aside em {
+  color: var(--dawn);
+}
+.sp--a .sp-aside__kicker {
+  color: rgba(255, 255, 255, 0.72);
+}
+.sp--a .sp-aside__lede {
+  color: rgba(255, 255, 255, 0.82);
+}
+.sp--a .sp-aside__list li::before {
+  background: var(--dawn);
+  opacity: 1;
+}
+.sp--a .sp-signin {
+  border: 1px solid var(--line);
+  box-shadow: 0 30px 80px -50px rgba(23, 63, 48, 0.45);
+}
+.sp--a .sp-btn--primary:hover:not(:disabled) {
+  background: #d9502a;
+}
+.sp--a .sp-btn--demo:hover:not(:disabled) {
+  background: var(--green);
+}
+.sp--a .sp-btn:hover:not(:disabled) .sp-btn__in svg {
+  transform: rotate(-8deg);
+}
+.sp--a .sp-btn__in svg {
+  transition: transform 0.6s var(--sp-ease);
+}
+
+/* dashboard */
+
+@keyframes sp-a-breathe {
+  to {
+    transform: rotate(8deg) scale(1.015);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sp--a .sp-aside__topo path {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+  
+}
+
+/* ═════════ Dashboard bento · A: airy paper glass, forest hero, dawn light ═════════ */
+.sx--a {
+  --sx-fg: var(--ink);
+  --sx-muted: #55625a;
+  --sx-line: rgba(21, 32, 26, 0.1);
+  --sx-r: 28px;
+  --sx-display-w: 300;
+  --sx-tile: rgba(255, 255, 255, 0.66);
+  --sx-tile-solid: #fff;
+  --sx-tile-line: rgba(21, 32, 26, 0.08);
+  --sx-tile-shadow: 0 1px 2px rgba(21, 32, 26, 0.04), 0 28px 56px -36px rgba(23, 63, 48, 0.4);
+  --sx-accent: var(--green);
+  --sx-accent-2: var(--forest);
+  --sx-on-accent: #fff;
+  --sx-link: var(--forest);
+  --sx-orange: var(--orange);
+  --sx-orange-ink: #c43d17;
+  --sx-live: var(--green);
+  --sx-ok: #01733f;
+  --sx-bad: #c43d17;
+  --sx-glow: rgba(242, 166, 90, 0.16);
+  --sx-glow-line: rgba(1, 131, 73, 0.6);
+  --sx-mist-1: rgba(1, 131, 73, 0.14);
+  --sx-mist-2: rgba(157, 183, 192, 0.42);
+  --sx-mist-3: rgba(242, 166, 90, 0.2);
+  --sx-sweep: rgba(255, 255, 255, 0.55);
+  --sx-grain: 0.07;
+  --sx-chip: rgba(1, 131, 73, 0.08);
+  --sx-task: rgba(248, 250, 247, 0.85);
+  --sx-task-hover: #fff;
+  --sx-due-bg: rgba(242, 166, 90, 0.22);
+  --sx-due-fg: #7a3f0a;
+  --sx-due-line: rgba(239, 97, 54, 0.6);
+  --sx-paid: var(--forest);
+  --sx-on-paid: #fff;
+  --sx-meter-track: rgba(21, 32, 26, 0.09);
+  --sx-orb-bg: var(--mist);
+  --sx-radar-fill: rgba(1, 131, 73, 0.14);
+  --sx-confetti-1: var(--green);
+  --sx-confetti-2: var(--orange);
+  --sx-confetti-3: var(--gold);
+  --sx-kbd-bg: rgba(21, 32, 26, 0.06);
+  --sx-kbd-line: rgba(21, 32, 26, 0.14);
+  --sx-count: var(--forest);
+  --sx-bus: var(--forest);
+  --sx-P: rgba(1, 131, 73, 0.72);
+  --sx-A: var(--orange);
+  --sx-L: var(--gold);
+  --sx-H: rgba(21, 32, 26, 0.07);
+  /* subjects */
+  --s-eng: #e2572c;
+  --s-hin: #c28525;
+  --s-math: #018349;
+  --s-sci: #2f6fb3;
+  --s-sst: #7656c0;
+  --s-it: #0b8f9c;
+  --s-other: #9aa8a0;
+  /* hero (dark forest) */
+  --sx-hello: radial-gradient(70% 90% at 90% 110%, rgba(1, 131, 73, 0.55), transparent 70%), linear-gradient(155deg, #1d4a39 0%, #173f30 55%, #0f2c20 100%);
+  --sx-hello-fg: #fff;
+  --sx-hello-em: var(--dawn);
+  --sx-stat: rgba(255, 255, 255, 0.07);
+  --sx-stat-line: rgba(255, 255, 255, 0.12);
+  --sx-h-track: rgba(255, 255, 255, 0.16);
+  --sx-h-meter: var(--dawn);
+  --sx-h-avatar: var(--dawn);
+  --sx-h-avatar-fg: var(--forest);
+  --sx-h-kbd: rgba(255, 255, 255, 0.14);
+  --sx-k-bg: rgba(255, 255, 255, 0.08);
+  --sx-k-line: rgba(255, 255, 255, 0.22);
+  --sx-k-hover: rgba(255, 255, 255, 0.16);
+}
+.sx--a .sx-tile__t,
+.sx--a .sx-dial__subj,
+.sx--a .sx-stat__v,
+.sx--a .sx-exam__count,
+.sx--a .sx-news__title {
+  font-weight: 300;
+}
+.sx--a .sx-hello::before {
+  /* topo contour wash behind the greeting */
+  content: "";
+  position: absolute;
+  inset: -20% -10% auto auto;
+  width: 60%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: repeating-radial-gradient(circle at 50% 50%, transparent 0 22px, rgba(255, 255, 255, 0.06) 22px 23px);
+  pointer-events: none;
+  z-index: -1;
+}
